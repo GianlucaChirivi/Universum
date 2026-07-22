@@ -1,0 +1,1031 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Universum – Pianeti & Corpi Celesti</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
+ <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+    integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous" />
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bangers&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="animation.css">
+<link rel="stylesheet" href="footer.css">
+<link rel="stylesheet" href="pian.css">
+<link rel="stylesheet" href="pian-corp.css">
+<link rel="stylesheet" href="animation.css">
+<link rel="stylesheet" href="crediti.css">
+<link rel="stylesheet" href="sfondo.css" />
+<link rel="stylesheet" href="nav.css">
+  <link rel="shortcut icon" href="immagini/universum.png" type="image/x-icon" />
+
+  <style>
+   
+  </style>
+</head>
+<body>
+
+<style>
+a{
+text-decoration: none;
+
+}
+
+</style>
+
+<!-- NEBULA BACKGROUND -->
+<canvas id="nebula-canvas"></canvas>
+  <canvas id="outerspace" ></canvas>
+
+<!-- NAVBAR -->
+   <header>
+    <nav class="navbar navbar-dark fixed-top" style="background-color: #070010">
+      <div class="container-fluid">
+        <p class="logo bangers-regular" style="margin:0">
+          <a href="index.html" class="text-purple">
+            <img src="immagini/universum.png" alt="torna alla home" width="70px" height="70px" />
+            Universum
+          </a>
+        </p>
+        <button class="navbar-toggler" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasDarkNavbar"
+          aria-controls="offcanvasDarkNavbar" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="offcanvas offcanvas-end text-bg-dark" tabindex="-1" id="offcanvasDarkNavbar"
+          aria-labelledby="offcanvasDarkNavbarLabel">
+          <div class="offcanvas-header" style="background-color:#070010">
+            <h5 class="offcanvas-title" id="offcanvasDarkNavbarLabel">
+              <p class="logo bangers-regular" style="background-color:#070010; margin:0">
+                <a href="index.html" class="text-purple">
+                  <img src="immagini/universum.png" alt="torna alla home" width="70px" height="70px" />
+                  Universum
+                </a>
+              </p>
+            </h5>
+            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas"
+              aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body" style="background-color:#070010; overflow-x:hidden">
+            <ul class="navbar-nav justify-content-end flex-grow-1 pe-3">
+              <li class="nav-item"><a class="nav-link active text-purple link" href="index.html"><strong>Home
+                    <span class="exclamation"></span></strong></a></li>
+              <li class="nav-item dropdown">
+                <a class="nav-link dropdown-toggle text-purple link" href="esplorazioni-spaziali.html"
+                  role="button" data-bs-toggle="dropdown"><strong>Esplorazione spaziale<span
+                      class="exclamation"></span></strong></a>
+                <ul class="dropdown-menu dropdown-menu-dark">
+                  <li><a class="dropdown-item text-purple"
+                      href="esplorazioni-spaziali.html#miss-storiche"><strong>Missioni storiche</strong></a></li>
+                  <li><a class="dropdown-item text-purple"
+                      href="esplorazioni-spaziali.html#miss-attuali"><strong>Missioni attuali</strong></a></li>
+                  <li><a class="dropdown-item text-purple"
+                      href="esplorazioni-spaziali.html#prog-futuri"><strong>Progetti futuri</strong></a></li>
+                </ul>
+              </li>
+              <li class="nav-item dropdown">
+                <a class="nav-link dropdown-toggle text-purple link" href="#" role="button"
+                  data-bs-toggle="dropdown"><strong>Astronomia & Universo<span class="exclamation"></span></strong></a>
+                <ul class="dropdown-menu dropdown-menu-dark">
+                  <li><a class="dropdown-item text-purple" href="astromia-universo.html#stelle"><strong>Stelle e
+                        galassie</strong></a></li>
+                  <li><a class="dropdown-item text-purple" href="astromia-universo.html#origine"><strong>Origine
+                        dell'Universo</strong></a></li>
+                  <li><a class="dropdown-item text-purple" href="astromia-universo.html#cosmo"><strong>Fenomeni
+                        cosmici</strong></a></li>
+                </ul>
+              </li>
+              <li class="nav-item dropdown">
+                <a class="nav-link dropdown-toggle text-purple link" href="#" role="button"
+                  data-bs-toggle="dropdown"><strong>Pianeti & corpi celesti<span
+                      class="exclamation"></span></strong></a>
+                <ul class="dropdown-menu dropdown-menu-dark">
+                  <li><a class="dropdown-item text-purple" href="pianeti-corpi-celesti.html#pianeti"><strong>Pianeti del
+                        Sistema Solare</strong></a></li>
+                  <li><a class="dropdown-item text-purple" href="pianeti-corpi-celesti.html#corpi"><strong>Corpi
+                        minori</strong></a></li>
+                  <li><a class="dropdown-item text-purple" href="pianeti-corpi-celesti.html#luna"><strong>Lune e
+                        satelliti (naturali)</strong></a></li>
+                  <li><a class="dropdown-item text-purple" href="pianeti-corpi-celesti.html#extrasolari"><strong>Pianeti
+                        extrasolari</strong></a></li>
+                </ul>
+              </li>
+              <li class="nav-item dropdown">
+                <a class="nav-link dropdown-toggle text-purple link" href="#" role="button"
+                  data-bs-toggle="dropdown"><strong>Tecnologie spaziali<span class="exclamation"></span></strong></a>
+                <ul class="dropdown-menu dropdown-menu-dark">
+                  <li><a class="dropdown-item text-purple" href="tecnologie-spaziali.html#razzi"><strong>Razzi e veicoli
+                        spaziali</strong></a></li>
+                  <li><a class="dropdown-item text-purple" href="tecnologie-spaziali.html#satelliti"><strong>Satelliti
+                        (artificiali)</strong></a></li>
+                  <li><a class="dropdown-item text-purple" href="tecnologie-spaziali.html#spaziali"><strong>Stazioni
+                        spaziali</strong></a></li>
+                  <li><a class="dropdown-item text-purple" href="tecnologie-spaziali.html#strumenti"><strong>Strumenti
+                        scientifici</strong></a></li>
+                </ul>
+              </li>
+              <li class="nav-item"><a class="nav-link text-purple link"
+                  href="vita-universo.html"><strong>Vita nell'universo<span class="exclamation"></span></strong></a>
+              </li>
+             
+            </ul>
+          </div>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+<section class="hero">
+  <!-- floating bg planets -->
+  <div class="hero-planets" id="heroPlanets"></div>
+
+  <h1 class="hero-title bangers-regular" data-text="Pianeti &amp; Corpi Celesti">Pianeti &amp;<br>Corpi Celesti</h1>
+  <p class="hero-sub">Dal nucleo rovente di Mercurio alle lune ghiacciate di Saturno — un viaggio attraverso i mondi del Sistema Solare e oltre le stelle.</p>
+  <div class="hero-cta">
+    <a href="#pianeti" class="btn-cosmos"><span>Esplora i pianeti</span></a>
+    <a href="#sistema-solare" class="btn-cosmos btn-cosmos-ice"><span>Simulatore 3D</span></a>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════
+     PIANETI — SCROLL GALLERY
+══════════════════════════════════════ -->
+<section class="cosmos-section" id="pianeti">
+  <div class="container-fluid">
+    <div class="container mb-4 reveal">
+      <h2 class="section-title">Pianeti del Sistema Solare</h2>
+      <p class="section-desc">Otto mondi unici — clicca su ciascun pianeta per scoprirne i segreti.</p>
+    </div>
+    <div class="hscroll-track" id="planetsScroll"></div>
+  </div>
+</section>
+
+<section class="cosmos-section" id="sistema-solare" style="padding-top:40px">
+  <div class="container">
+    <div class="row align-items-center gy-5">
+      <div class="col-lg-4 reveal-left">
+        <h2 class="section-title">Il Sistema Solare</h2>
+        <p class="section-desc mb-4">Un modello interattivo delle orbite planetarie — le velocità sono proporzionali ai periodi orbitali reali.</p>
+        <div class="orrery-speed">
+          <label>VELOCITÀ</label>
+          <input type="range" id="speedCtrl" min="0.1" max="5" step="0.1" value="1" style="flex:1;accent-color:var(--violet-glow)">
+          <span id="speedVal" style="font-family:'Space Mono',monospace;font-size:.65rem;color:var(--ice);min-width:30px">1×</span>
+        </div>
+        <div class="mt-3">
+          <button class="btn-cosmos mt-2 w-100" id="pauseOrb"><span id="pauseLabel">⏸ PAUSA</span></button>
+        </div>
+      </div>
+      <div class="col-lg-8 d-flex justify-content-center reveal-right">
+        <div class="orrery-wrap">
+          <div class="orrery" id="orrery">
+            <div class="orrery-sun"></div>
+          </div>
+          <div class="orrery-tip" id="orreryTip"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<section class="cosmos-section" id="corpi" style="padding-top:40px">
+  <div class="container">
+    <div class="row mb-5 reveal">
+      <div class="col-lg-6">
+        <h2 class="section-title">Oltre i Pianeti</h2>
+        <p class="section-desc">Pianeti nani, asteroidi, comete, meteoroidi — frammenti della storia del Sistema Solare.</p>
+      </div>
+    </div>
+    <div class="row g-4" id="minorBodies"></div>
+  </div>
+</section>
+
+
+
+<section class="cosmos-section" id="luna" style="padding-top:40px">
+  <div class="container">
+    <div class="row mb-5 reveal">
+      <div class="col-lg-6">
+        <h2 class="section-title">Lune & Satelliti</h2>
+        <p class="section-desc">I mondi che orbitano intorno ai mondi — da oceani ghiacciati a vulcani attivi.</p>
+      </div>
+    </div>
+    <div class="row g-3" id="moonsGrid"></div>
+  </div>
+</section>
+
+
+
+<section class="cosmos-section" id="extrasolari" style="padding-top:40px">
+  <div class="container">
+    <div class="row mb-5 reveal">
+      <div class="col-lg-6">
+        <h2 class="section-title">Mondi lontani</h2>
+        <p class="section-desc">Oltre il nostro Sole — esopianeti con caratteristiche straordinarie, dall'acqua liquida alle piogge di vetro.</p>
+      </div>
+    </div>
+    <div id="exoContainer"></div>
+  </div>
+</section>
+
+<footer class="footer">
+    <div class="speigazione-sito">
+      <h3 class="logo bangers-regular text-purple">Universum</h3>
+      <p class="siegazione-desc">
+        Universum è un piccolo progetto dedicato alla scoperta dello spazio e dell'universo. Qui si esplorano missioni
+        storiche, stelle, pianeti e tecnologie spaziali, con spiegazioni accessibili a tutti. Un viaggio tra scienza,
+        misteri cosmici e innovazione per chi ama guardare oltre la Terra.
+      </p>
+    </div>
+    <div class="link-utili">
+      <h3 class="bangers-regular">Esplora ancora!</h3>
+      <ul>
+        <li><a href="index.html" class="link">Home<span class="exclamation"></span></a></li>
+        <li><a href="esplorazioni-spaziali.html" class="link">Esplorazione spaziale<span class="exclamation"></span></a>
+        </li>
+        <li><a href="astromia-universo.html" class="link">Astronomia & universo<span class="exclamation"></span></a>
+        </li>
+        <li><a href="pianeti-corpi-celesti.html" class="link">Pianeti & corpi celesti<span
+              class="exclamation"></span></a></li>
+        <li><a href="tecnologie-spaziali.html" class="link">Tecnologie spaziali<span class="exclamation"></span></a>
+        </li>
+        <li><a href="vita-universo.html" class="link">Vita nell'universo<span class="exclamation"></span></a></li>
+      </ul>
+    </div>
+    <div class="fonti">
+      <h3 class="bangers-regular">Fonti e crediti</h3>
+      <ul>
+        <li><a href="https://www.nasa.gov/" target="_blank" rel="noopener">NASA (pubblico dominio)</a></li>
+        <li><a href="https://images.nasa.gov/" target="_blank" rel="noopener">NASA Image Library</a></li>
+        <li><a href="https://www.esa.int/" target="_blank" rel="noopener">ESA</a></li>
+        <li><a href="https://www.nationalgeographic.com/" target="_blank" rel="noopener">National Geographic</a></li>
+        <li><a href="https://www.wikipedia.org/" target="_blank" rel="noopener">Wikipedia</a></li>
+      </ul>
+    </div>
+  </footer>
+
+<div id="modalsContainer">
+  <div class="modal fade" id="modal-mercury" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+      <div class="modal-content">
+        <div class="modal-header">
+          <div>
+            <span style="font-family:'Space Mono',monospace;font-size:.6rem;letter-spacing:4px;color:var(--ice);opacity:.7">PIANETA ROCCIOSO</span>
+            <h5 class="modal-title mt-1">MERCURIO</h5>
+          </div>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <div class="row align-items-center gy-4">
+            <div class="col-md-4 text-center">
+              <div class="planet-modal-sphere" style="background:radial-gradient(circle at 36% 30%,#e0dcd8,#8a8a8a 55%,#444 90%);--modal-glow:rgba(138,138,138,.5)"></div>
+            </div>
+            <div class="col-md-8">
+              <p class="modal-desc">Mercurio è il pianeta più piccolo e più vicino al Sole. La sua superficie è tormentata da crateri e sottoposta a sbalzi termici estremi — da -180°C di notte a +430°C di giorno. Non ha atmosfera significativa.</p>
+              <div class="mb-3">
+                <span class="modal-tag" style="color:var(--violet-glow);border-color:rgba(168,85,255,.3)">Pianeta interno</span>
+                <span class="modal-tag" style="color:var(--violet-glow);border-color:rgba(168,85,255,.3)">Nessuna atmosfera</span>
+                <span class="modal-tag" style="color:var(--violet-glow);border-color:rgba(168,85,255,.3)">Crateri</span>
+              </div>
+            </div>
+          </div>
+          <hr style="border-color:rgba(123,47,255,.15);margin:24px 0">
+          <div class="row g-3">
+            <div class="col-md-6">
+              <div class="planet-stat"><span class="stat-key">Periodo orbitale</span><span class="stat-val">87,97 giorni</span></div>
+              <div class="planet-stat"><span class="stat-key">Distanza dal Sole</span><span class="stat-val">57,9 Mkm</span></div>
+              <div class="planet-stat"><span class="stat-key">Raggio equatoriale</span><span class="stat-val">2.439 km</span></div>
+              <div class="planet-stat"><span class="stat-key">Temperatura</span><span class="stat-val">-180°C / +430°C</span></div>
+              <div class="planet-stat"><span class="stat-key">Satelliti noti</span><span class="stat-val">0</span></div>
+            </div>
+            <div class="col-md-6">
+              <p style="font-family:'Space Mono',monospace;font-size:.6rem;letter-spacing:3px;color:var(--ice);margin-bottom:12px;opacity:.7">// CURIOSITÀ</p>
+              <p style="font-size:.78rem;color:var(--text-muted);padding:8px 0;border-bottom:1px solid rgba(255,255,255,.05)">→ Un anno dura solo 88 giorni terrestri</p>
+              <p style="font-size:.78rem;color:var(--text-muted);padding:8px 0;border-bottom:1px solid rgba(255,255,255,.05)">→ Visibile a occhio nudo all'alba o al tramonto</p>
+              <p style="font-size:.78rem;color:var(--text-muted);padding:8px 0;border-bottom:1px solid rgba(255,255,255,.05)">→ Ha un nucleo di ferro enorme rispetto alle dimensioni</p>
+            </div>
+          </div>
+          <div class="mt-4">
+            <p style="font-family:'Space Mono',monospace;font-size:.6rem;letter-spacing:3px;color:var(--ice);margin-bottom:10px;opacity:.7">// DIMENSIONI RELATIVE</p>
+            <div class="planet-bar"><div class="planet-bar-fill" data-width="12%" style="width:0;--bar-color:#8a8a8a"></div></div>
+            <div style="display:flex;justify-content:space-between;font-family:'Space Mono',monospace;font-size:.55rem;color:var(--text-muted);margin-top:4px"><span>MERCURIO</span><span>GIOVE</span></div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <span style="font-family:'Space Mono',monospace;font-size:.58rem;color:var(--text-muted);letter-spacing:1px">Fonte: NASA / ESA</span>
+          <button type="button" class="btn-cosmos" data-bs-dismiss="modal"><span>CHIUDI</span></button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="modal fade" id="modal-venus" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+      <div class="modal-content">
+        <div class="modal-header">
+          <div>
+            <span style="font-family:'Space Mono',monospace;font-size:.6rem;letter-spacing:4px;color:var(--ice);opacity:.7">PIANETA INFERNALE</span>
+            <h5 class="modal-title mt-1">VENERE</h5>
+          </div>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <div class="row align-items-center gy-4">
+            <div class="col-md-4 text-center">
+              <div class="planet-modal-sphere" style="background:radial-gradient(circle at 36% 30%,#fff3c0,#e8c57a 50%,#c8892a 85%);--modal-glow:rgba(232,197,122,.5)"></div>
+            </div>
+            <div class="col-md-8">
+              <p class="modal-desc">Venere è il pianeta più caldo del Sistema Solare, più di Mercurio. La sua densa atmosfera di CO₂ crea un effetto serra estremo. Le nuvole d'acido solforico lo rendono il pianeta più luminoso nel cielo notturno.</p>
+              <div class="mb-3">
+                <span class="modal-tag" style="color:var(--violet-glow);border-color:rgba(168,85,255,.3)">Pianeta interno</span>
+                <span class="modal-tag" style="color:var(--violet-glow);border-color:rgba(168,85,255,.3)">Effetto serra</span>
+                <span class="modal-tag" style="color:var(--violet-glow);border-color:rgba(168,85,255,.3)">Il più caldo</span>
+              </div>
+            </div>
+          </div>
+          <hr style="border-color:rgba(123,47,255,.15);margin:24px 0">
+          <div class="row g-3">
+            <div class="col-md-6">
+              <div class="planet-stat"><span class="stat-key">Periodo orbitale</span><span class="stat-val">224,7 giorni</span></div>
+              <div class="planet-stat"><span class="stat-key">Distanza dal Sole</span><span class="stat-val">108,2 Mkm</span></div>
+              <div class="planet-stat"><span class="stat-key">Raggio equatoriale</span><span class="stat-val">6.051 km</span></div>
+              <div class="planet-stat"><span class="stat-key">Temperatura</span><span class="stat-val">+465°C (costante)</span></div>
+              <div class="planet-stat"><span class="stat-key">Satelliti noti</span><span class="stat-val">0</span></div>
+            </div>
+            <div class="col-md-6">
+              <p style="font-family:'Space Mono',monospace;font-size:.6rem;letter-spacing:3px;color:var(--ice);margin-bottom:12px;opacity:.7">// CURIOSITÀ</p>
+              <p style="font-size:.78rem;color:var(--text-muted);padding:8px 0;border-bottom:1px solid rgba(255,255,255,.05)">→ Ruota al contrario rispetto alla maggior parte dei pianeti</p>
+              <p style="font-size:.78rem;color:var(--text-muted);padding:8px 0;border-bottom:1px solid rgba(255,255,255,.05)">→ Un giorno venusiano è più lungo di un anno venusiano</p>
+              <p style="font-size:.78rem;color:var(--text-muted);padding:8px 0;border-bottom:1px solid rgba(255,255,255,.05)">→ La pressione atmosferica è 90 volte quella terrestre</p>
+            </div>
+          </div>
+          <div class="mt-4">
+            <p style="font-family:'Space Mono',monospace;font-size:.6rem;letter-spacing:3px;color:var(--ice);margin-bottom:10px;opacity:.7">// DIMENSIONI RELATIVE</p>
+            <div class="planet-bar"><div class="planet-bar-fill" data-width="45%" style="width:0;--bar-color:#e8c57a"></div></div>
+            <div style="display:flex;justify-content:space-between;font-family:'Space Mono',monospace;font-size:.55rem;color:var(--text-muted);margin-top:4px"><span>MERCURIO</span><span>GIOVE</span></div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <span style="font-family:'Space Mono',monospace;font-size:.58rem;color:var(--text-muted);letter-spacing:1px">Fonte: NASA / ESA</span>
+          <button type="button" class="btn-cosmos" data-bs-dismiss="modal"><span>CHIUDI</span></button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="modal fade" id="modal-earth" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+      <div class="modal-content">
+        <div class="modal-header">
+          <div>
+            <span style="font-family:'Space Mono',monospace;font-size:.6rem;letter-spacing:4px;color:var(--ice);opacity:.7">PIANETA ABITABILE</span>
+            <h5 class="modal-title mt-1">TERRA</h5>
+          </div>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <div class="row align-items-center gy-4">
+            <div class="col-md-4 text-center">
+              <div class="planet-modal-sphere" style="background:radial-gradient(circle at 36% 30%,#9fd8ff,#3a86c8 45%,#1e5a8a 80%);--modal-glow:rgba(58,134,200,.6)"></div>
+            </div>
+            <div class="col-md-8">
+              <p class="modal-desc">La Terra è l'unico pianeta confermato con vita nell'Universo conosciuto. Il 71% della superficie è coperta d'acqua. L'atmosfera ricca di azoto e ossigeno, e il campo magnetico, ci proteggono dalle radiazioni solari.</p>
+              <div class="mb-3">
+                <span class="modal-tag" style="color:var(--violet-glow);border-color:rgba(168,85,255,.3)">Zona abitabile</span>
+                <span class="modal-tag" style="color:var(--violet-glow);border-color:rgba(168,85,255,.3)">Acqua liquida</span>
+                <span class="modal-tag" style="color:var(--violet-glow);border-color:rgba(168,85,255,.3)">Vita confermata</span>
+              </div>
+            </div>
+          </div>
+          <hr style="border-color:rgba(123,47,255,.15);margin:24px 0">
+          <div class="row g-3">
+            <div class="col-md-6">
+              <div class="planet-stat"><span class="stat-key">Periodo orbitale</span><span class="stat-val">365,25 giorni</span></div>
+              <div class="planet-stat"><span class="stat-key">Distanza dal Sole</span><span class="stat-val">149,6 Mkm</span></div>
+              <div class="planet-stat"><span class="stat-key">Raggio equatoriale</span><span class="stat-val">6.371 km</span></div>
+              <div class="planet-stat"><span class="stat-key">Temperatura</span><span class="stat-val">-89°C / +57°C</span></div>
+              <div class="planet-stat"><span class="stat-key">Satelliti noti</span><span class="stat-val">1 (Luna)</span></div>
+            </div>
+            <div class="col-md-6">
+              <p style="font-family:'Space Mono',monospace;font-size:.6rem;letter-spacing:3px;color:var(--ice);margin-bottom:12px;opacity:.7">// CURIOSITÀ</p>
+              <p style="font-size:.78rem;color:var(--text-muted);padding:8px 0;border-bottom:1px solid rgba(255,255,255,.05)">→ L'unico pianeta con piastra tettonica attiva nel Sistema Solare</p>
+              <p style="font-size:.78rem;color:var(--text-muted);padding:8px 0;border-bottom:1px solid rgba(255,255,255,.05)">→ Il campo magnetico è generato dal nucleo di ferro liquido</p>
+              <p style="font-size:.78rem;color:var(--text-muted);padding:8px 0;border-bottom:1px solid rgba(255,255,255,.05)">→ Circa 8 milioni di specie vivono su questo pianeta</p>
+            </div>
+          </div>
+          <div class="mt-4">
+            <p style="font-family:'Space Mono',monospace;font-size:.6rem;letter-spacing:3px;color:var(--ice);margin-bottom:10px;opacity:.7">// DIMENSIONI RELATIVE</p>
+            <div class="planet-bar"><div class="planet-bar-fill" data-width="68%" style="width:0;--bar-color:#3a86c8"></div></div>
+            <div style="display:flex;justify-content:space-between;font-family:'Space Mono',monospace;font-size:.55rem;color:var(--text-muted);margin-top:4px"><span>MERCURIO</span><span>GIOVE</span></div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <span style="font-family:'Space Mono',monospace;font-size:.58rem;color:var(--text-muted);letter-spacing:1px">Fonte: NASA / ESA</span>
+          <button type="button" class="btn-cosmos" data-bs-dismiss="modal"><span>CHIUDI</span></button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="modal fade" id="modal-mars" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+      <div class="modal-content">
+        <div class="modal-header">
+          <div>
+            <span style="font-family:'Space Mono',monospace;font-size:.6rem;letter-spacing:4px;color:var(--ice);opacity:.7">PIANETA ROSSO</span>
+            <h5 class="modal-title mt-1">MARTE</h5>
+          </div>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <div class="row align-items-center gy-4">
+            <div class="col-md-4 text-center">
+              <div class="planet-modal-sphere" style="background:radial-gradient(circle at 36% 30%,#ffaa80,#d35f2a 50%,#8a3010 85%);--modal-glow:rgba(211,95,42,.5)"></div>
+            </div>
+            <div class="col-md-8">
+              <p class="modal-desc">Marte ospita l'Olympus Mons, il vulcano più alto del Sistema Solare (21 km). Il suo colore rosso è dovuto all'ossido di ferro sulla superficie. È la prossima meta dell'esplorazione umana.</p>
+              <div class="mb-3">
+                <span class="modal-tag" style="color:var(--violet-glow);border-color:rgba(168,85,255,.3)">Pianeta esterno</span>
+                <span class="modal-tag" style="color:var(--violet-glow);border-color:rgba(168,85,255,.3)">Vulcani giganti</span>
+                <span class="modal-tag" style="color:var(--violet-glow);border-color:rgba(168,85,255,.3)">Futura colonizzazione</span>
+              </div>
+            </div>
+          </div>
+          <hr style="border-color:rgba(123,47,255,.15);margin:24px 0">
+          <div class="row g-3">
+            <div class="col-md-6">
+              <div class="planet-stat"><span class="stat-key">Periodo orbitale</span><span class="stat-val">687 giorni</span></div>
+              <div class="planet-stat"><span class="stat-key">Distanza dal Sole</span><span class="stat-val">227,9 Mkm</span></div>
+              <div class="planet-stat"><span class="stat-key">Raggio equatoriale</span><span class="stat-val">3.389 km</span></div>
+              <div class="planet-stat"><span class="stat-key">Temperatura</span><span class="stat-val">-125°C / +20°C</span></div>
+              <div class="planet-stat"><span class="stat-key">Satelliti noti</span><span class="stat-val">2 (Fobos, Deimos)</span></div>
+            </div>
+            <div class="col-md-6">
+              <p style="font-family:'Space Mono',monospace;font-size:.6rem;letter-spacing:3px;color:var(--ice);margin-bottom:12px;opacity:.7">// CURIOSITÀ</p>
+              <p style="font-size:.78rem;color:var(--text-muted);padding:8px 0;border-bottom:1px solid rgba(255,255,255,.05)">→ Olympus Mons è 3 volte più alto dell'Everest</p>
+              <p style="font-size:.78rem;color:var(--text-muted);padding:8px 0;border-bottom:1px solid rgba(255,255,255,.05)">→ Ha le stagioni più simili alla Terra</p>
+              <p style="font-size:.78rem;color:var(--text-muted);padding:8px 0;border-bottom:1px solid rgba(255,255,255,.05)">→ Evidenze di antichi fiumi e oceani sulla superficie</p>
+            </div>
+          </div>
+          <div class="mt-4">
+            <p style="font-family:'Space Mono',monospace;font-size:.6rem;letter-spacing:3px;color:var(--ice);margin-bottom:10px;opacity:.7">// DIMENSIONI RELATIVE</p>
+            <div class="planet-bar"><div class="planet-bar-fill" data-width="35%" style="width:0;--bar-color:#d35f2a"></div></div>
+            <div style="display:flex;justify-content:space-between;font-family:'Space Mono',monospace;font-size:.55rem;color:var(--text-muted);margin-top:4px"><span>MERCURIO</span><span>GIOVE</span></div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <span style="font-family:'Space Mono',monospace;font-size:.58rem;color:var(--text-muted);letter-spacing:1px">Fonte: NASA / ESA</span>
+          <button type="button" class="btn-cosmos" data-bs-dismiss="modal"><span>CHIUDI</span></button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="modal fade" id="modal-jupiter" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+      <div class="modal-content">
+        <div class="modal-header">
+          <div>
+            <span style="font-family:'Space Mono',monospace;font-size:.6rem;letter-spacing:4px;color:var(--ice);opacity:.7">GIGANTE GASSOSO</span>
+            <h5 class="modal-title mt-1">GIOVE</h5>
+          </div>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <div class="row align-items-center gy-4">
+            <div class="col-md-4 text-center">
+              <div class="planet-modal-sphere" style="background:radial-gradient(circle at 36% 30%,#f5e0a0,#c8a05a 40%,#9a6820 75%);--modal-glow:rgba(200,160,90,.5)"></div>
+            </div>
+            <div class="col-md-8">
+              <p class="modal-desc">Giove è il pianeta più grande del Sistema Solare — 2,5 volte la massa di tutti gli altri pianeti messi insieme. La Grande Macchia Rossa è una tempesta che dura da oltre 350 anni.</p>
+              <div class="mb-3">
+                <span class="modal-tag" style="color:var(--violet-glow);border-color:rgba(168,85,255,.3)">Gigante gassoso</span>
+                <span class="modal-tag" style="color:var(--violet-glow);border-color:rgba(168,85,255,.3)">95 lune</span>
+                <span class="modal-tag" style="color:var(--violet-glow);border-color:rgba(168,85,255,.3)">Grande Macchia Rossa</span>
+              </div>
+            </div>
+          </div>
+          <hr style="border-color:rgba(123,47,255,.15);margin:24px 0">
+          <div class="row g-3">
+            <div class="col-md-6">
+              <div class="planet-stat"><span class="stat-key">Periodo orbitale</span><span class="stat-val">11,9 anni</span></div>
+              <div class="planet-stat"><span class="stat-key">Distanza dal Sole</span><span class="stat-val">778,5 Mkm</span></div>
+              <div class="planet-stat"><span class="stat-key">Raggio equatoriale</span><span class="stat-val">69.911 km</span></div>
+              <div class="planet-stat"><span class="stat-key">Temperatura</span><span class="stat-val">-110°C (nubi)</span></div>
+              <div class="planet-stat"><span class="stat-key">Satelliti noti</span><span class="stat-val">95 note</span></div>
+            </div>
+            <div class="col-md-6">
+              <p style="font-family:'Space Mono',monospace;font-size:.6rem;letter-spacing:3px;color:var(--ice);margin-bottom:12px;opacity:.7">// CURIOSITÀ</p>
+              <p style="font-size:.78rem;color:var(--text-muted);padding:8px 0;border-bottom:1px solid rgba(255,255,255,.05)">→ La Grande Macchia Rossa è grande quanto 2 Terre</p>
+              <p style="font-size:.78rem;color:var(--text-muted);padding:8px 0;border-bottom:1px solid rgba(255,255,255,.05)">→ Ha il giorno più corto del Sistema Solare (9h 56m)</p>
+              <p style="font-size:.78rem;color:var(--text-muted);padding:8px 0;border-bottom:1px solid rgba(255,255,255,.05)">→ Il suo campo gravitazionale protegge la Terra dagli asteroidi</p>
+            </div>
+          </div>
+          <div class="mt-4">
+            <p style="font-family:'Space Mono',monospace;font-size:.6rem;letter-spacing:3px;color:var(--ice);margin-bottom:10px;opacity:.7">// DIMENSIONI RELATIVE</p>
+            <div class="planet-bar"><div class="planet-bar-fill" data-width="88%" style="width:0;--bar-color:#c8a05a"></div></div>
+            <div style="display:flex;justify-content:space-between;font-family:'Space Mono',monospace;font-size:.55rem;color:var(--text-muted);margin-top:4px"><span>MERCURIO</span><span>GIOVE</span></div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <span style="font-family:'Space Mono',monospace;font-size:.58rem;color:var(--text-muted);letter-spacing:1px">Fonte: NASA / ESA</span>
+          <button type="button" class="btn-cosmos" data-bs-dismiss="modal"><span>CHIUDI</span></button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="modal fade" id="modal-saturn" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+      <div class="modal-content">
+        <div class="modal-header">
+          <div>
+            <span style="font-family:'Space Mono',monospace;font-size:.6rem;letter-spacing:4px;color:var(--ice);opacity:.7">IL PIANETA DEGLI ANELLI</span>
+            <h5 class="modal-title mt-1">SATURNO</h5>
+          </div>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <div class="row align-items-center gy-4">
+            <div class="col-md-4 text-center">
+              <div class="planet-modal-sphere" style="background:radial-gradient(circle at 36% 30%,#f5e0a0,#d4b86a 45%,#a88030 80%);--modal-glow:rgba(212,184,106,.5)"></div>
+            </div>
+            <div class="col-md-8">
+              <p class="modal-desc">Gli anelli di Saturno sono composti da ghiaccio e roccia, estesi per 282.000 km ma spessi solo poche centinaia di metri. È il pianeta meno denso del Sistema Solare — galleggerebbe sull'acqua.</p>
+              <div class="mb-3">
+                <span class="modal-tag" style="color:var(--violet-glow);border-color:rgba(168,85,255,.3)">Anelli spettacolari</span>
+                <span class="modal-tag" style="color:var(--violet-glow);border-color:rgba(168,85,255,.3)">146 lune</span>
+                <span class="modal-tag" style="color:var(--violet-glow);border-color:rgba(168,85,255,.3)">Meno denso dell'acqua</span>
+              </div>
+            </div>
+          </div>
+          <hr style="border-color:rgba(123,47,255,.15);margin:24px 0">
+          <div class="row g-3">
+            <div class="col-md-6">
+              <div class="planet-stat"><span class="stat-key">Periodo orbitale</span><span class="stat-val">29,5 anni</span></div>
+              <div class="planet-stat"><span class="stat-key">Distanza dal Sole</span><span class="stat-val">1.432 Mkm</span></div>
+              <div class="planet-stat"><span class="stat-key">Raggio equatoriale</span><span class="stat-val">58.232 km</span></div>
+              <div class="planet-stat"><span class="stat-key">Temperatura</span><span class="stat-val">-140°C (nubi)</span></div>
+              <div class="planet-stat"><span class="stat-key">Satelliti noti</span><span class="stat-val">146 note</span></div>
+            </div>
+            <div class="col-md-6">
+              <p style="font-family:'Space Mono',monospace;font-size:.6rem;letter-spacing:3px;color:var(--ice);margin-bottom:12px;opacity:.7">// CURIOSITÀ</p>
+              <p style="font-size:.78rem;color:var(--text-muted);padding:8px 0;border-bottom:1px solid rgba(255,255,255,.05)">→ Gli anelli potrebbero sparire in 100 milioni di anni</p>
+              <p style="font-size:.78rem;color:var(--text-muted);padding:8px 0;border-bottom:1px solid rgba(255,255,255,.05)">→ Titano è l'unica luna con atmosfera densa nel Sistema Solare</p>
+              <p style="font-size:.78rem;color:var(--text-muted);padding:8px 0;border-bottom:1px solid rgba(255,255,255,.05)">→ Saturno emette più calore di quanto ne riceve dal Sole</p>
+            </div>
+          </div>
+          <div class="mt-4">
+            <p style="font-family:'Space Mono',monospace;font-size:.6rem;letter-spacing:3px;color:var(--ice);margin-bottom:10px;opacity:.7">// DIMENSIONI RELATIVE</p>
+            <div class="planet-bar"><div class="planet-bar-fill" data-width="72%" style="width:0;--bar-color:#d4b86a"></div></div>
+            <div style="display:flex;justify-content:space-between;font-family:'Space Mono',monospace;font-size:.55rem;color:var(--text-muted);margin-top:4px"><span>MERCURIO</span><span>GIOVE</span></div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <span style="font-family:'Space Mono',monospace;font-size:.58rem;color:var(--text-muted);letter-spacing:1px">Fonte: NASA / ESA</span>
+          <button type="button" class="btn-cosmos" data-bs-dismiss="modal"><span>CHIUDI</span></button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="modal fade" id="modal-uranus" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+      <div class="modal-content">
+        <div class="modal-header">
+          <div>
+            <span style="font-family:'Space Mono',monospace;font-size:.6rem;letter-spacing:4px;color:var(--ice);opacity:.7">GIGANTE DI GHIACCIO</span>
+            <h5 class="modal-title mt-1">URANO</h5>
+          </div>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <div class="row align-items-center gy-4">
+            <div class="col-md-4 text-center">
+              <div class="planet-modal-sphere" style="background:radial-gradient(circle at 36% 30%,#c0f8f4,#7de8e0 50%,#3ab8b0 85%);--modal-glow:rgba(125,232,224,.5)"></div>
+            </div>
+            <div class="col-md-8">
+              <p class="modal-desc">Urano ruota su un fianco con un asse inclinato di 97.7°, probabilmente per via di una collisione miliardi di anni fa. Emette pochissimo calore interno — è il pianeta più freddo del Sistema Solare.</p>
+              <div class="mb-3">
+                <span class="modal-tag" style="color:var(--violet-glow);border-color:rgba(168,85,255,.3)">Gigante di ghiaccio</span>
+                <span class="modal-tag" style="color:var(--violet-glow);border-color:rgba(168,85,255,.3)">Asse inclinato</span>
+                <span class="modal-tag" style="color:var(--violet-glow);border-color:rgba(168,85,255,.3)">Il più freddo</span>
+              </div>
+            </div>
+          </div>
+          <hr style="border-color:rgba(123,47,255,.15);margin:24px 0">
+          <div class="row g-3">
+            <div class="col-md-6">
+              <div class="planet-stat"><span class="stat-key">Periodo orbitale</span><span class="stat-val">84 anni</span></div>
+              <div class="planet-stat"><span class="stat-key">Distanza dal Sole</span><span class="stat-val">2.871 Mkm</span></div>
+              <div class="planet-stat"><span class="stat-key">Raggio equatoriale</span><span class="stat-val">25.362 km</span></div>
+              <div class="planet-stat"><span class="stat-key">Temperatura</span><span class="stat-val">-195°C</span></div>
+              <div class="planet-stat"><span class="stat-key">Satelliti noti</span><span class="stat-val">27 note</span></div>
+            </div>
+            <div class="col-md-6">
+              <p style="font-family:'Space Mono',monospace;font-size:.6rem;letter-spacing:3px;color:var(--ice);margin-bottom:12px;opacity:.7">// CURIOSITÀ</p>
+              <p style="font-size:.78rem;color:var(--text-muted);padding:8px 0;border-bottom:1px solid rgba(255,255,255,.05)">→ Ruota su un fianco — un polo è rivolto al Sole per 42 anni</p>
+              <p style="font-size:.78rem;color:var(--text-muted);padding:8px 0;border-bottom:1px solid rgba(255,255,255,.05)">→ Le sue lune portano nomi di personaggi shakespeariani</p>
+              <p style="font-size:.78rem;color:var(--text-muted);padding:8px 0;border-bottom:1px solid rgba(255,255,255,.05)">→ Scoperto nel 1781 da William Herschel</p>
+            </div>
+          </div>
+          <div class="mt-4">
+            <p style="font-family:'Space Mono',monospace;font-size:.6rem;letter-spacing:3px;color:var(--ice);margin-bottom:10px;opacity:.7">// DIMENSIONI RELATIVE</p>
+            <div class="planet-bar"><div class="planet-bar-fill" data-width="52%" style="width:0;--bar-color:#7de8e0"></div></div>
+            <div style="display:flex;justify-content:space-between;font-family:'Space Mono',monospace;font-size:.55rem;color:var(--text-muted);margin-top:4px"><span>MERCURIO</span><span>GIOVE</span></div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <span style="font-family:'Space Mono',monospace;font-size:.58rem;color:var(--text-muted);letter-spacing:1px">Fonte: NASA / ESA</span>
+          <button type="button" class="btn-cosmos" data-bs-dismiss="modal"><span>CHIUDI</span></button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="modal fade" id="modal-neptune" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+      <div class="modal-content">
+        <div class="modal-header">
+          <div>
+            <span style="font-family:'Space Mono',monospace;font-size:.6rem;letter-spacing:4px;color:var(--ice);opacity:.7">IL PIÙ LONTANO</span>
+            <h5 class="modal-title mt-1">NETTUNO</h5>
+          </div>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <div class="row align-items-center gy-4">
+            <div class="col-md-4 text-center">
+              <div class="planet-modal-sphere" style="background:radial-gradient(circle at 36% 30%,#80a0ff,#3a5fc8 50%,#1a2a8a 85%);--modal-glow:rgba(58,95,200,.6)"></div>
+            </div>
+            <div class="col-md-8">
+              <p class="modal-desc">Nettuno ha i venti più veloci del Sistema Solare — fino a 2.100 km/h. La Grande Macchia Scura è una tempesta simile a quella di Giove. Non è ancora stato visitato da missioni spaziali con orbiter.</p>
+              <div class="mb-3">
+                <span class="modal-tag" style="color:var(--violet-glow);border-color:rgba(168,85,255,.3)">Il più lontano</span>
+                <span class="modal-tag" style="color:var(--violet-glow);border-color:rgba(168,85,255,.3)">Venti estremi</span>
+                <span class="modal-tag" style="color:var(--violet-glow);border-color:rgba(168,85,255,.3)">Solo Voyager 2</span>
+              </div>
+            </div>
+          </div>
+          <hr style="border-color:rgba(123,47,255,.15);margin:24px 0">
+          <div class="row g-3">
+            <div class="col-md-6">
+              <div class="planet-stat"><span class="stat-key">Periodo orbitale</span><span class="stat-val">164,8 anni</span></div>
+              <div class="planet-stat"><span class="stat-key">Distanza dal Sole</span><span class="stat-val">4.495 Mkm</span></div>
+              <div class="planet-stat"><span class="stat-key">Raggio equatoriale</span><span class="stat-val">24.622 km</span></div>
+              <div class="planet-stat"><span class="stat-key">Temperatura</span><span class="stat-val">-200°C</span></div>
+              <div class="planet-stat"><span class="stat-key">Satelliti noti</span><span class="stat-val">16 note</span></div>
+            </div>
+            <div class="col-md-6">
+              <p style="font-family:'Space Mono',monospace;font-size:.6rem;letter-spacing:3px;color:var(--ice);margin-bottom:12px;opacity:.7">// CURIOSITÀ</p>
+              <p style="font-size:.78rem;color:var(--text-muted);padding:8px 0;border-bottom:1px solid rgba(255,255,255,.05)">→ La sua esistenza fu prevista matematicamente prima di essere osservata</p>
+              <p style="font-size:.78rem;color:var(--text-muted);padding:8px 0;border-bottom:1px solid rgba(255,255,255,.05)">→ Voyager 2 è l'unica sonda ad averlo visitato, nel 1989</p>
+              <p style="font-size:.78rem;color:var(--text-muted);padding:8px 0;border-bottom:1px solid rgba(255,255,255,.05)">→ Tritone orbita nella direzione opposta agli altri satelliti</p>
+            </div>
+          </div>
+          <div class="mt-4">
+            <p style="font-family:'Space Mono',monospace;font-size:.6rem;letter-spacing:3px;color:var(--ice);margin-bottom:10px;opacity:.7">// DIMENSIONI RELATIVE</p>
+            <div class="planet-bar"><div class="planet-bar-fill" data-width="30%" style="width:0;--bar-color:#3a5fc8"></div></div>
+            <div style="display:flex;justify-content:space-between;font-family:'Space Mono',monospace;font-size:.55rem;color:var(--text-muted);margin-top:4px"><span>MERCURIO</span><span>GIOVE</span></div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <span style="font-family:'Space Mono',monospace;font-size:.58rem;color:var(--text-muted);letter-spacing:1px">Fonte: NASA / ESA</span>
+          <button type="button" class="btn-cosmos" data-bs-dismiss="modal"><span>CHIUDI</span></button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Bootstrap JS -->
+  <script src="sfondo.js" defer></script> 
+
+<script>
+/* ─── DATA ─── */
+const PLANETS=[
+  {
+    id:'mercury',name:'Mercurio',label:'PIANETA ROCCIOSO',
+    grad:'radial-gradient(circle at 36% 30%,#e0dcd8,#8a8a8a 55%,#444 90%)',
+    glow:'rgba(138,138,138,.5)',size:50,
+    period:'87,97 giorni',distance:'57,9 Mkm',radius:'2.439 km',temp:'-180°C / +430°C',moons:'0',
+    desc:'Mercurio è il pianeta più piccolo e più vicino al Sole. La sua superficie è tormentata da crateri e sottoposta a sbalzi termici estremi — da -180°C di notte a +430°C di giorno. Non ha atmosfera significativa.',
+    tags:['Pianeta interno','Nessuna atmosfera','Crateri'],
+    bar:0.12,barColor:'#8a8a8a',
+    facts:['Un anno dura solo 88 giorni terrestri','Visibile a occhio nudo all\'alba o al tramonto','Ha un nucleo di ferro enorme rispetto alle dimensioni']
+  },
+  {
+    id:'venus',name:'Venere',label:'PIANETA INFERNALE',
+    grad:'radial-gradient(circle at 36% 30%,#fff3c0,#e8c57a 50%,#c8892a 85%)',
+    glow:'rgba(232,197,122,.5)',size:66,
+    period:'224,7 giorni',distance:'108,2 Mkm',radius:'6.051 km',temp:'+465°C (costante)',moons:'0',
+    desc:'Venere è il pianeta più caldo del Sistema Solare, più di Mercurio. La sua densa atmosfera di CO₂ crea un effetto serra estremo. Le nuvole d\'acido solforico lo rendono il pianeta più luminoso nel cielo notturno.',
+    tags:['Pianeta interno','Effetto serra','Il più caldo'],
+    bar:0.45,barColor:'#e8c57a',
+    facts:['Ruota al contrario rispetto alla maggior parte dei pianeti','Un giorno venusiano è più lungo di un anno venusiano','La pressione atmosferica è 90 volte quella terrestre']
+  },
+  {
+    id:'earth',name:'Terra',label:'PIANETA ABITABILE',
+    grad:'radial-gradient(circle at 36% 30%,#9fd8ff,#3a86c8 45%,#1e5a8a 80%)',
+    glow:'rgba(58,134,200,.6)',size:68,
+    period:'365,25 giorni',distance:'149,6 Mkm',radius:'6.371 km',temp:'-89°C / +57°C',moons:'1 (Luna)',
+    desc:'La Terra è l\'unico pianeta confermato con vita nell\'Universo conosciuto. Il 71% della superficie è coperta d\'acqua. L\'atmosfera ricca di azoto e ossigeno, e il campo magnetico, ci proteggono dalle radiazioni solari.',
+    tags:['Zona abitabile','Acqua liquida','Vita confermata'],
+    bar:0.68,barColor:'#3a86c8',
+    facts:['L\'unico pianeta con piastra tettonica attiva nel Sistema Solare','Il campo magnetico è generato dal nucleo di ferro liquido','Circa 8 milioni di specie vivono su questo pianeta']
+  },
+  {
+    id:'mars',name:'Marte',label:'PIANETA ROSSO',
+    grad:'radial-gradient(circle at 36% 30%,#ffaa80,#d35f2a 50%,#8a3010 85%)',
+    glow:'rgba(211,95,42,.5)',size:56,
+    period:'687 giorni',distance:'227,9 Mkm',radius:'3.389 km',temp:'-125°C / +20°C',moons:'2 (Fobos, Deimos)',
+    desc:'Marte ospita l\'Olympus Mons, il vulcano più alto del Sistema Solare (21 km). Il suo colore rosso è dovuto all\'ossido di ferro sulla superficie. È la prossima meta dell\'esplorazione umana.',
+    tags:['Pianeta esterno','Vulcani giganti','Futura colonizzazione'],
+    bar:0.35,barColor:'#d35f2a',
+    facts:['Olympus Mons è 3 volte più alto dell\'Everest','Ha le stagioni più simili alla Terra','Evidenze di antichi fiumi e oceani sulla superficie']
+  },
+  {
+    id:'jupiter',name:'Giove',label:'GIGANTE GASSOSO',
+    grad:'radial-gradient(circle at 36% 30%,#f5e0a0,#c8a05a 40%,#9a6820 75%)',
+    glow:'rgba(200,160,90,.5)',size:120,
+    period:'11,9 anni',distance:'778,5 Mkm',radius:'69.911 km',temp:'-110°C (nubi)',moons:'95 note',
+    desc:'Giove è il pianeta più grande del Sistema Solare — 2,5 volte la massa di tutti gli altri pianeti messi insieme. La Grande Macchia Rossa è una tempesta che dura da oltre 350 anni.',
+    tags:['Gigante gassoso','95 lune','Grande Macchia Rossa'],
+    bar:0.88,barColor:'#c8a05a',
+    facts:['La Grande Macchia Rossa è grande quanto 2 Terre','Ha il giorno più corto del Sistema Solare (9h 56m)','Il suo campo gravitazionale protegge la Terra dagli asteroidi']
+  },
+  {
+    id:'saturn',name:'Saturno',label:'IL PIANETA DEGLI ANELLI',
+    grad:'radial-gradient(circle at 36% 30%,#f5e0a0,#d4b86a 45%,#a88030 80%)',
+    glow:'rgba(212,184,106,.5)',size:110,
+    period:'29,5 anni',distance:'1.432 Mkm',radius:'58.232 km',temp:'-140°C (nubi)',moons:'146 note',
+    desc:'Gli anelli di Saturno sono composti da ghiaccio e roccia, estesi per 282.000 km ma spessi solo poche centinaia di metri. È il pianeta meno denso del Sistema Solare — galleggerebbe sull\'acqua.',
+    tags:['Anelli spettacolari','146 lune','Meno denso dell\'acqua'],
+    bar:0.72,barColor:'#d4b86a',hasRings:true,
+    facts:['Gli anelli potrebbero sparire in 100 milioni di anni','Titano è l\'unica luna con atmosfera densa nel Sistema Solare','Saturno emette più calore di quanto ne riceve dal Sole']
+  },
+  {
+    id:'uranus',name:'Urano',label:'GIGANTE DI GHIACCIO',
+    grad:'radial-gradient(circle at 36% 30%,#c0f8f4,#7de8e0 50%,#3ab8b0 85%)',
+    glow:'rgba(125,232,224,.5)',size:86,
+    period:'84 anni',distance:'2.871 Mkm',radius:'25.362 km',temp:'-195°C',moons:'27 note',
+    desc:'Urano ruota su un fianco con un asse inclinato di 97.7°, probabilmente per via di una collisione miliardi di anni fa. Emette pochissimo calore interno — è il pianeta più freddo del Sistema Solare.',
+    tags:['Gigante di ghiaccio','Asse inclinato','Il più freddo'],
+    bar:0.52,barColor:'#7de8e0',
+    facts:['Ruota su un fianco — un polo è rivolto al Sole per 42 anni','Le sue lune portano nomi di personaggi shakespeariani','Scoperto nel 1781 da William Herschel']
+  },
+  {
+    id:'neptune',name:'Nettuno',label:'IL PIÙ LONTANO',
+    grad:'radial-gradient(circle at 36% 30%,#80a0ff,#3a5fc8 50%,#1a2a8a 85%)',
+    glow:'rgba(58,95,200,.6)',size:80,
+    period:'164,8 anni',distance:'4.495 Mkm',radius:'24.622 km',temp:'-200°C',moons:'16 note',
+    desc:'Nettuno ha i venti più veloci del Sistema Solare — fino a 2.100 km/h. La Grande Macchia Scura è una tempesta simile a quella di Giove. Non è ancora stato visitato da missioni spaziali con orbiter.',
+    tags:['Il più lontano','Venti estremi','Solo Voyager 2'],
+    bar:0.3,barColor:'#3a5fc8',
+    facts:['La sua esistenza fu prevista matematicamente prima di essere osservata','Voyager 2 è l\'unica sonda ad averlo visitato, nel 1989','Tritone orbita nella direzione opposta agli altri satelliti']
+  },
+];
+
+const MINOR=[
+  {icon:'🪐',title:'Pianeti Nani',desc:'Plutone, Cerere, Makemake, Eris, Haumea — corpi sferici che condividono l\'orbita con altri oggetti. Plutone fu declassato nel 2006 dall\'IAU.',tag:'5 RICONOSCIUTI',accent:'var(--violet-glow)'},
+  {icon:'🪨',title:'Asteroidi',desc:'La Cintura degli Asteroidi tra Marte e Giove contiene milioni di corpi rocciosi. Il più grande è Cerere (945 km di diametro).',tag:'MILIONI NEL S.S.',accent:'var(--gold)'},
+  {icon:'☄️',title:'Comete',desc:'Nuclei ghiacciati che sviluppano una spettacolare chioma e coda di plasma avvicinandosi al Sole. La Halley torna ogni 75-76 anni.',tag:'NUCLEI GHIACCIATI',accent:'var(--ice)'},
+  {icon:'💫',title:'Meteoroidi',desc:'Frammenti rocciosi più piccoli degli asteroidi. Quando entrano nell\'atmosfera terrestre diventano meteore — se raggiungono il suolo, meteoriti.',tag:'PIOGGE METEORE',accent:'var(--coral)'},
+];
+
+const MOONS=[
+  {name:'Luna',parent:'Terra',color:'radial-gradient(circle at 36% 30%,#e8e0d0,#c0b8a8 55%,#888 90%)',desc:'Unico satellite della Terra. La sua gravità causa le maree. Esplorata dagli astronauti Apollo tra il 1969 e il 1972.',tag:'Esplorata'},
+  {name:'Io',parent:'Giove',color:'radial-gradient(circle at 36% 30%,#ffe880,#e8d050 50%,#c06020 85%)',desc:'La luna più vulcanicamente attiva del Sistema Solare — oltre 400 vulcani attivi. I materiali espulsi possono raggiungere 500 km di altezza.',tag:'Vulcanica'},
+  {name:'Europa',parent:'Giove',color:'radial-gradient(circle at 36% 30%,#e8f0ff,#c8d8f0 50%,#8ab0e0 85%)',desc:'Un oceano di acqua liquida si nasconde sotto la crosta ghiacciata. Uno dei luoghi più promettenti per la ricerca di vita extraterrestre.',tag:'Candidata vita'},
+  {name:'Ganimede',parent:'Giove',color:'radial-gradient(circle at 36% 30%,#c0c8d8,#909db0 55%,#606878 90%)',desc:'La luna più grande del Sistema Solare — più grande di Mercurio. È l\'unica luna con un campo magnetico proprio.',tag:'La più grande'},
+  {name:'Callisto',parent:'Giove',color:'radial-gradient(circle at 36% 30%,#a8a8a8,#707070 55%,#404040 90%)',desc:'Coperta di crateri — la superficie più antica del Sistema Solare. Possibile oceano sotterraneo.',tag:'Superficie antica'},
+  {name:'Titano',parent:'Saturno',color:'radial-gradient(circle at 36% 30%,#f0c860,#e0a040 50%,#a06010 85%)',desc:'Densa atmosfera di azoto con laghi di metano liquido. L\'unico corpo celeste oltre la Terra con liquidi stabili in superficie.',tag:'Laghi di metano'},
+  {name:'Encelado',parent:'Saturno',color:'radial-gradient(circle at 36% 30%,#f0f4ff,#e0e8ff 50%,#c0c8f0 85%)',desc:'Potenti geyser di vapore acqueo e materiale organico alimentano l\'anello E di Saturno. Oceano salato sotto il ghiaccio.',tag:'Geyser d\'acqua'},
+  {name:'Tritone',parent:'Nettuno',color:'radial-gradient(circle at 36% 30%,#c0e8d8,#80c0a8 50%,#408070 85%)',desc:'Orbita nella direzione opposta alla rotazione di Nettuno — probabilmente catturato dalla Fascia di Kuiper. Superficie di azoto ghiacciato.',tag:'Orbita retrograda'},
+  {name:'Fobos',parent:'Marte',color:'radial-gradient(circle at 36% 30%,#c0a888,#907060 55%,#604030 90%)',desc:'La luna più grande di Marte — si avvicina al pianeta di 1,8 cm all\'anno. Fra 50 milioni di anni si disintegrerà o impatterà su Marte.',tag:'Destino segnato'},
+  {name:'Rea',parent:'Saturno',color:'radial-gradient(circle at 36% 30%,#e0d8d0,#c0b8b0 55%,#908888 90%)',desc:'La seconda luna più grande di Saturno, quasi interamente di ghiaccio. Potrebbe avere un sottile sistema di anelli.',tag:'Anelli?'},
+];
+
+const EXOPLANETS=[
+  {cat:'🔭 Simili alla Terra',color:'#3a86c8',items:[
+    {name:'Proxima Centauri b',desc:'Il pianeta extrasolare più vicino (4,2 anni luce). Si trova nella zona abitabile della stella nana rossa Proxima Centauri.',dist:'4,2 a.l.'},
+    {name:'TRAPPIST-1e',desc:'Sistema con 7 pianeti terrestri. Uno dei migliori candidati per ospitare acqua liquida e potenzialmente vita.',dist:'39 a.l.'},
+    {name:'Kepler-452b',desc:'Il "cugino della Terra" — 60% più grande, stessa posizione nella zona abitabile. Stella simile al Sole.',dist:'1.400 a.l.'},
+  ]},
+  {cat:'🔥 Mondi estremi',color:'#ff6b6b',items:[
+    {name:'HD 189733 b',desc:'Colore blu cobalto — ma le "piogge" sono silicati fusi a 8.700 km/h. Temperatura: 1.000°C.',dist:'63 a.l.'},
+    {name:'WASP-12b',desc:'Così vicino alla sua stella da essere letteralmente divorato. Perde circa 6 miliardi kg al secondo.',dist:'1.400 a.l.'},
+    {name:'55 Cancri e',desc:'Ricco di carbonio — probabilmente con uno strato superficiale di grafite e diamante.',dist:'41 a.l.'},
+  ]},
+  {cat:'🪐 Giganti e particolari',color:'#f5c842',items:[
+    {name:'HR 8799 c',desc:'Uno dei primi pianeti fotografati direttamente con telescopio. Gigante gassoso 10 volte più massiccio di Giove.',dist:'130 a.l.'},
+    {name:'Kepler-16b',desc:'Orbita attorno a due stelle — come Tatooine di Star Wars. L\'alba doppia è reale.',dist:'245 a.l.'},
+    {name:'HAT-P-7b',desc:'Probabili nuvole di corindone (rubini e zaffiri) che si formano e piovono sul lato notturno.',dist:'1.044 a.l.'},
+  ]},
+  {cat:'💧 Con acqua o atmosfera interessante',color:'#00f5d4',items:[
+    {name:'K2-18b',desc:'Vapore acqueo rilevato nell\'atmosfera. Possibile "Hycean world" — oceano sotto uno strato di idrogeno.',dist:'110 a.l.'},
+    {name:'GJ 1214 b',desc:'Probabile "Super-Terra oceanica" — alta densità di acqua. Nessun analogo nel Sistema Solare.',dist:'42 a.l.'},
+  ]},
+];
+
+/* ─── BUILD PLANET CARDS + MODALS ─── */
+const scroll=document.getElementById('planetsScroll');
+const modals=document.getElementById('modalsContainer');
+
+PLANETS.forEach(p=>{
+  // card
+  const card=document.createElement('div');card.className='planet-card';
+  card.setAttribute('data-bs-toggle','modal');card.setAttribute('data-bs-target','#modal-'+p.id);
+  let ringHTML='';
+  if(p.hasRings){
+    ringHTML=`<div style="position:absolute;width:${p.size*2.1}px;height:${Math.round(p.size*.35)}px;border-radius:50%;border:6px solid rgba(212,184,106,.35);border-top-color:transparent;border-bottom-color:transparent;top:50%;left:50%;transform:translate(-50%,-50%) rotateX(68deg);pointer-events:none"></div>`;
+  }
+  card.innerHTML=`
+    <span class="p-label">${p.label}</span>
+    <div class="p-sphere" style="width:${p.size}px;height:${p.size}px;background:${p.grad};box-shadow:inset -${Math.round(p.size*.12)}px -${Math.round(p.size*.06)}px ${Math.round(p.size*.3)}px rgba(0,0,0,.7),inset ${Math.round(p.size*.07)}px ${Math.round(p.size*.05)}px ${Math.round(p.size*.2)}px rgba(255,255,255,.15),0 0 ${Math.round(p.size*.4)}px ${p.glow}">${ringHTML}</div>
+    <div class="planet-card-inner"><h3>${p.name}</h3><small>${p.period} • ${p.moons} lune</small></div>
+    <span class="explore-hint">SCOPRI →</span>`;
+  scroll.appendChild(card);
+
+  // modal
+  const modal=document.createElement('div');
+  modal.className='modal fade';modal.id='modal-'+p.id;modal.setAttribute('tabindex','-1');
+  modal.innerHTML=`
+  <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+    <div class="modal-content">
+      <div class="modal-header">
+        <div>
+          <span style="font-family:'Space Mono',monospace;font-size:.6rem;letter-spacing:4px;color:var(--ice);opacity:.7">${p.label}</span>
+          <h5 class="modal-title mt-1">${p.name.toUpperCase()}</h5>
+        </div>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <div class="row align-items-center gy-4">
+          <div class="col-md-4 text-center">
+            <div class="planet-modal-sphere" style="background:${p.grad};--modal-glow:${p.glow}"></div>
+          </div>
+          <div class="col-md-8">
+            <p class="modal-desc">${p.desc}</p>
+            <div class="mb-3">
+              ${p.tags.map(t=>`<span class="modal-tag" style="color:var(--violet-glow);border-color:rgba(168,85,255,.3)">${t}</span>`).join('')}
+            </div>
+          </div>
+        </div>
+        <hr style="border-color:rgba(123,47,255,.15);margin:24px 0">
+        <div class="row g-3">
+          <div class="col-md-6">
+            <div class="planet-stat"><span class="stat-key">Periodo orbitale</span><span class="stat-val">${p.period}</span></div>
+            <div class="planet-stat"><span class="stat-key">Distanza dal Sole</span><span class="stat-val">${p.distance}</span></div>
+            <div class="planet-stat"><span class="stat-key">Raggio equatoriale</span><span class="stat-val">${p.radius}</span></div>
+            <div class="planet-stat"><span class="stat-key">Temperatura</span><span class="stat-val">${p.temp}</span></div>
+            <div class="planet-stat"><span class="stat-key">Satelliti noti</span><span class="stat-val">${p.moons}</span></div>
+          </div>
+          <div class="col-md-6">
+            <p style="font-family:'Space Mono',monospace;font-size:.6rem;letter-spacing:3px;color:var(--ice);margin-bottom:12px;opacity:.7">// CURIOSITÀ</p>
+            ${p.facts.map(f=>`<p style="font-size:.78rem;color:var(--text-muted);padding:8px 0;border-bottom:1px solid rgba(255,255,255,.05)">→ ${f}</p>`).join('')}
+          </div>
+        </div>
+        <div class="mt-4">
+          <p style="font-family:'Space Mono',monospace;font-size:.6rem;letter-spacing:3px;color:var(--ice);margin-bottom:10px;opacity:.7">// DIMENSIONI RELATIVE</p>
+          <div class="planet-bar"><div class="planet-bar-fill" data-width="${p.bar*100}%" style="--bar-color:${p.barColor}"></div></div>
+          <div style="display:flex;justify-content:space-between;font-family:'Space Mono',monospace;font-size:.55rem;color:var(--text-muted);margin-top:4px"><span>MERCURIO</span><span>GIOVE</span></div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <span style="font-family:'Space Mono',monospace;font-size:.58rem;color:var(--text-muted);letter-spacing:1px">Fonte: NASA / ESA</span>
+        <button type="button" class="btn-cosmos" data-bs-dismiss="modal"><span>CHIUDI</span></button>
+      </div>
+    </div>
+  </div>`;
+  modals.appendChild(modal);
+
+  // animate bars when modal opens
+  modal.addEventListener('shown.bs.modal',()=>{
+    modal.querySelectorAll('.planet-bar-fill').forEach(b=>{b.style.width=b.dataset.width});
+  });
+  modal.addEventListener('hidden.bs.modal',()=>{
+    modal.querySelectorAll('.planet-bar-fill').forEach(b=>{b.style.width='0'});
+  });
+});
+
+/* ─── ORRERY ─── */
+const orrery=document.getElementById('orrery');
+const tip=document.getElementById('orreryTip');
+let orbPaused=false,orbSpeed=1;
+const ORBS=[
+  {r:46,sz:5,color:'#8a8a8a',baseDur:4.15,name:'Mercurio',glow:'#8a8a8a'},
+  {r:68,sz:8,color:'#e8c57a',baseDur:6.52,name:'Venere',glow:'#e8c57a'},
+  {r:92,sz:8.5,color:'#3a86c8',baseDur:10,name:'Terra',glow:'#3a86c8'},
+  {r:118,sz:7,color:'#d35f2a',baseDur:18.83,name:'Marte',glow:'#d35f2a'},
+  {r:152,sz:17,color:'#c8a05a',baseDur:118.6,name:'Giove',glow:'#c8a05a'},
+  {r:190,sz:15,color:'#d4b86a',baseDur:294.9,name:'Saturno',glow:'#d4b86a',rings:true},
+  {r:222,sz:11,color:'#7de8e0',baseDur:841.5,name:'Urano',glow:'#7de8e0'},
+  {r:254,sz:10,color:'#3a5fc8',baseDur:1648,name:'Nettuno',glow:'#3a5fc8'},
+];
+const orbElements=[];
+ORBS.forEach((o,i)=>{
+  // orbit ring
+  const ring=document.createElement('div');ring.className='orbit';
+  const d=o.r*2;
+  Object.assign(ring.style,{
+    width:d+'px',height:d+'px',
+    '--spd':(o.baseDur)+'s',
+    animationDelay:`-${(o.baseDur*i*.13).toFixed(1)}s`,
+  });
+  // planet
+  const pl=document.createElement('div');pl.className='orb-planet';
+  Object.assign(pl.style,{
+    width:o.sz+'px',height:o.sz+'px',
+    background:o.color,
+    '--glow':`rgba(${hexToRgb(o.glow)},.6)`,
+    top:(-o.sz/2)+'px',left:`calc(50% - ${o.sz/2}px)`,
+  });
+  if(o.rings){
+    const rng=document.createElement('div');
+    Object.assign(rng.style,{
+      position:'absolute',width:(o.sz*2.4)+'px',height:(o.sz*.4)+'px',
+      borderRadius:'50%',border:'3px solid rgba(212,184,106,.45)',
+      borderTopColor:'transparent',borderBottomColor:'transparent',
+      top:'50%',left:'50%',transform:'translate(-50%,-50%) rotateX(65deg)',pointerEvents:'none'
+    });
+    pl.appendChild(rng);
+  }
+  // tooltip
+  pl.addEventListener('mouseenter',e=>{
+    tip.textContent=o.name;tip.style.display='block';
+  });
+  pl.addEventListener('mousemove',e=>{
+    const rect=orrery.closest('.orrery-wrap').getBoundingClientRect();
+    tip.style.left=(e.clientX-rect.left+12)+'px';tip.style.top=(e.clientY-rect.top+12)+'px';
+  });
+  pl.addEventListener('mouseleave',()=>{tip.style.display='none'});
+  ring.appendChild(pl);
+  orrery.appendChild(ring);
+  orbElements.push(ring);
+});
+
+function hexToRgb(hex){
+  const r=parseInt(hex.slice(1,3),16),g=parseInt(hex.slice(3,5),16),b=parseInt(hex.slice(5,7),16);
+  return `${r},${g},${b}`;
+}
+
+document.getElementById('speedCtrl').addEventListener('input',function(){
+  orbSpeed=parseFloat(this.value);
+  document.getElementById('speedVal').textContent=orbSpeed+'×';
+  orbElements.forEach((el,i)=>{
+    el.style.animationDuration=(ORBS[i].baseDur/orbSpeed)+'s';
+  });
+});
+document.getElementById('pauseOrb').addEventListener('click',function(){
+  orbPaused=!orbPaused;
+  orbElements.forEach(el=>{el.style.animationPlayState=orbPaused?'paused':'running'});
+  document.getElementById('pauseLabel').textContent=orbPaused?'▶ RIPRENDI':'⏸ PAUSA';
+});
+
+/* ─── MINOR BODIES ─── */
+const mb=document.getElementById('minorBodies');
+MINOR.forEach(m=>{
+  const col=document.createElement('div');col.className='col-md-6 col-lg-3 reveal';
+  col.innerHTML=`<div class="body-card" style="--accent:${m.accent}"><div class="body-icon-wrap" style="border-color:${m.accent}33;color:${m.accent}">${m.icon}</div><h4>${m.title}</h4><p>${m.desc}</p><span class="body-tag">${m.tag}</span></div>`;
+  mb.appendChild(col);
+});
+
+/* ─── MOONS ─── */
+const mg=document.getElementById('moonsGrid');
+MOONS.forEach(m=>{
+  const col=document.createElement('div');col.className='col-md-6 col-lg-4 reveal';
+  col.innerHTML=`<div class="moon-item"><div class="moon-sphere" style="background:${m.color}"></div><div class="moon-info"><div class="moon-parent">${m.parent.toUpperCase()}</div><h5>${m.name}</h5><p>${m.desc}</p><span style="display:inline-block;margin-top:8px;font-family:'Space Mono',monospace;font-size:.58rem;letter-spacing:2px;color:var(--ice);border-bottom:1px solid rgba(0,245,212,.3);padding-bottom:2px">${m.tag}</span></div></div>`;
+  mg.appendChild(col);
+});
+
+/* ─── EXOPLANETS ─── */
+const ec=document.getElementById('exoContainer');
+EXOPLANETS.forEach(cat=>{
+  const sec=document.createElement('div');sec.className='mb-5 reveal';
+  const cards=cat.items.map(it=>`
+    <div class="col-md-6 col-lg-4">
+      <div class="exo-card" style="--exo-color:${cat.color}">
+        <h4>${it.name}</h4>
+        <p>${it.desc}</p>
+        <div class="exo-dist">⟨ ${it.dist} dalla Terra ⟩</div>
+      </div>
+    </div>`).join('');
+  sec.innerHTML=`
+    <div class="exo-cat-head">
+      <h3>${cat.cat}</h3>
+      <div class="exo-line" style="background:linear-gradient(90deg,${cat.color}44,transparent)"></div>
+    </div>
+    <div class="row g-3">${cards}</div>`;
+  ec.appendChild(sec);
+});
+
+/* ─── REVEAL OBSERVER ─── */
+const revObs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');revObs.unobserve(e.target);}});
+},{threshold:.1});
+document.querySelectorAll('.reveal,.reveal-left,.reveal-right').forEach(el=>{
+  revObs.observe(el);
+});
+
+/* ─── STAGGER REVEAL ─── */
+document.querySelectorAll('.row .reveal').forEach((el,i)=>{
+  el.style.transitionDelay=(i%4*.12)+'s';
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,23 @@
+   .termine {
+      color: #c47aff;
+      text-decoration: underline dotted rgba(176,106,255,0.55);
+      text-underline-offset: 3px;
+      cursor: help;
+      transition: color 0.2s;
+    }
+    .termine:hover { color: #00d4c8; }
+  /* ── TOOLTIP BOOTSTRAP ── */
+    .tooltip .tooltip-inner {
+      background: linear-gradient(135deg, #1a0035, #2d0060) !important;
+      border: 1px solid rgba(155,29,220,0.5) !important;
+      color: #e8d8ff !important;
+      font-size: 0.78rem !important;
+      font-weight: 400 !important;
+      max-width: 260px !important;
+      padding: 8px 14px !important;
+      border-radius: 10px !important;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.6) !important;
+      text-align: left !important;
+    }
+    .bs-tooltip-top .tooltip-arrow::before   { border-top-color: #2d0060 !important; }
+    .bs-tooltip-bottom .tooltip-arrow::before{ border-bottom-color: #2d0060 !important; }

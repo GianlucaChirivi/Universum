@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="it">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="shortcut icon" href="immagini/universum.png" type="image/x-icon" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+    integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous" />
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bangers&display=swap" rel="stylesheet" />
+  <script src="script.js" defer></script>
+  <link rel="stylesheet" href="footer.css">
+  <link rel="stylesheet" href="sfondo.css" />
+  <link rel="stylesheet" href="esplorazioni-spaziali.css">
+  <link rel="stylesheet" href="nav.css" />
+  <link rel="stylesheet" href="crediti.css">
+  <title>Universum - Esplorazioni spaziali</title>
+</head>
+
+<body>
+  <canvas id="outerspace"></canvas>
+
+  <!-- ===== NAVBAR ===== -->
+   <header>
+    <nav class="navbar navbar-dark fixed-top" style="background-color: #070010">
+      <div class="container-fluid">
+        <p class="logo bangers-regular" style="margin:0">
+          <a href="index.html" class="text-purple">
+            <img src="immagini/universum.png" alt="torna alla home" width="70px" height="70px" />
+            Universum
+          </a>
+        </p>
+        <button class="navbar-toggler" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasDarkNavbar"
+          aria-controls="offcanvasDarkNavbar" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="offcanvas offcanvas-end text-bg-dark" tabindex="-1" id="offcanvasDarkNavbar"
+          aria-labelledby="offcanvasDarkNavbarLabel">
+          <div class="offcanvas-header" style="background-color:#070010">
+            <h5 class="offcanvas-title" id="offcanvasDarkNavbarLabel">
+              <p class="logo bangers-regular" style="background-color:#070010; margin:0">
+                <a href="index.html" class="text-purple">
+                  <img src="immagini/universum.png" alt="torna alla home" width="70px" height="70px" />
+                  Universum
+                </a>
+              </p>
+            </h5>
+            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas"
+              aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body" style="background-color:#070010; overflow-x:hidden">
+            <ul class="navbar-nav justify-content-end flex-grow-1 pe-3">
+              <li class="nav-item"><a class="nav-link active text-purple link" href="index.html"><strong>Home
+                    <span class="exclamation"></span></strong></a></li>
+              <li class="nav-item dropdown">
+                <a class="nav-link dropdown-toggle text-purple link" href="esplorazioni-spaziali.html"
+                  role="button" data-bs-toggle="dropdown"><strong>Esplorazione spaziale<span
+                      class="exclamation"></span></strong></a>
+                <ul class="dropdown-menu dropdown-menu-dark">
+                  <li><a class="dropdown-item text-purple"
+                      href="esplorazioni-spaziali.html#miss-storiche"><strong>Missioni storiche</strong></a></li>
+                  <li><a class="dropdown-item text-purple"
+                      href="esplorazioni-spaziali.html#miss-attuali"><strong>Missioni attuali</strong></a></li>
+                  <li><a class="dropdown-item text-purple"
+                      href="esplorazioni-spaziali.html#prog-futuri"><strong>Progetti futuri</strong></a></li>
+                </ul>
+              </li>
+              <li class="nav-item dropdown">
+                <a class="nav-link dropdown-toggle text-purple link" href="#" role="button"
+                  data-bs-toggle="dropdown"><strong>Astronomia & Universo<span class="exclamation"></span></strong></a>
+                <ul class="dropdown-menu dropdown-menu-dark">
+                  <li><a class="dropdown-item text-purple" href="astromia-universo.html#stelle"><strong>Stelle e
+                        galassie</strong></a></li>
+                  <li><a class="dropdown-item text-purple" href="astromia-universo.html#origine"><strong>Origine
+                        dell'Universo</strong></a></li>
+                  <li><a class="dropdown-item text-purple" href="astromia-universo.html#cosmo"><strong>Fenomeni
+                        cosmici</strong></a></li>
+                </ul>
+              </li>
+              <li class="nav-item dropdown">
+                <a class="nav-link dropdown-toggle text-purple link" href="#" role="button"
+                  data-bs-toggle="dropdown"><strong>Pianeti & corpi celesti<span
+                      class="exclamation"></span></strong></a>
+                <ul class="dropdown-menu dropdown-menu-dark">
+                  <li><a class="dropdown-item text-purple" href="pianeti-corpi-celesti.html#pianeti"><strong>Pianeti del
+                        Sistema Solare</strong></a></li>
+                  <li><a class="dropdown-item text-purple" href="pianeti-corpi-celesti.html#corpi"><strong>Corpi
+                        minori</strong></a></li>
+                  <li><a class="dropdown-item text-purple" href="pianeti-corpi-celesti.html#luna"><strong>Lune e
+                        satelliti (naturali)</strong></a></li>
+                  <li><a class="dropdown-item text-purple" href="pianeti-corpi-celesti.html#extrasolari"><strong>Pianeti
+                        extrasolari</strong></a></li>
+                </ul>
+              </li>
+              <li class="nav-item dropdown">
+                <a class="nav-link dropdown-toggle text-purple link" href="#" role="button"
+                  data-bs-toggle="dropdown"><strong>Tecnologie spaziali<span class="exclamation"></span></strong></a>
+                <ul class="dropdown-menu dropdown-menu-dark">
+                  <li><a class="dropdown-item text-purple" href="tecnologie-spaziali.html#razzi"><strong>Razzi e veicoli
+                        spaziali</strong></a></li>
+                  <li><a class="dropdown-item text-purple" href="tecnologie-spaziali.html#satelliti"><strong>Satelliti
+                        (artificiali)</strong></a></li>
+                  <li><a class="dropdown-item text-purple" href="tecnologie-spaziali.html#spaziali"><strong>Stazioni
+                        spaziali</strong></a></li>
+                  <li><a class="dropdown-item text-purple" href="tecnologie-spaziali.html#strumenti"><strong>Strumenti
+                        scientifici</strong></a></li>
+                </ul>
+              </li>
+              <li class="nav-item"><a class="nav-link text-purple link"
+                  href="vita-universo.html"><strong>Vita nell'universo<span class="exclamation"></span></strong></a>
+              </li>
+             
+            </ul>
+          </div>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <!-- ===== HERO ===== -->
+  <div class="hero">
+    <h1 class="hero-title bangers-regular text-purple">
+      Esplorazione<br>spaziale
+    </h1>
+    <p class="hero-desc" style="color: blanchedalmond;">
+      Scopri come l'umanità ha iniziato a esplorare lo spazio, dalle
+      prime missioni storiche fino ai programmi attuali e ai progetti
+      futuri. Un viaggio tra sonde, astronauti, conquiste scientifiche e
+      nuove frontiere oltre la Terra.
+    </p>
+    <a href="#miss-storiche" class="hero-btn">
+      <button class="btn btn-hover button">Inizia la missione <span class="exclamation"></span></button>
+    </a>
+    <a href="https://www.nasa.gov/" class="credit" target="_blank" rel="noopener">
+      <i class="text-white">Crediti immagine: NASA</i>
+    </a>
+  </div>
+
+  <!-- ===== MISSIONI STORICHE ===== -->
+  <h1 class="bangers-regular text-purple tit-scroll" id="miss-storiche">Missioni passate 🌕</h1>
+  <div class="missioni">
+    <div class="titolo">
+      <h1 class="bangers-regular text-purple">Missioni passate</h1>
+    </div>
+    <div class="descrizione-miss">
+      <h2 class="bangers-regular">Cosa contiene</h2>
+      <p>
+        Questa sezione ripercorre le imprese che hanno segnato le tappe fondamentali dell'esplorazione
+        spaziale. Dai primi lanci alle missioni che hanno ampliato la nostra conoscenza dell'Universo,
+        racconta i successi, le sfide e le scoperte che hanno contribuito a scrivere la storia dello spazio.
+      </p>
+    </div>
+    <div class="img-card">
+      <img src="https://images-assets.nasa.gov/image/as11-40-5875/as11-40-5875~thumb.jpg"
+        alt="Buzz Aldrin sulla Luna – Apollo 11" width="500" height="250"
+        onerror="this.src='https://upload.wikimedia.org/wikipedia/commons/thumb/9/98/Aldrin_Apollo_11_original.jpg/400px-Aldrin_Apollo_11_original.jpg'">
+      <a href="https://images.nasa.gov/details-as11-40-5875" class="credit" target="_blank" rel="noopener">
+        <i>Crediti: NASA – Apollo 11 (1969)</i>
+      </a>
+    </div>
+    <button class="btn btn-hover button sezione" onclick="window.location.href='missioni-passate.html'">
+      Apri questa sezione →
+    </button>
+  </div>
+
+  <!-- ===== MISSIONI ATTUALI ===== -->
+  <h1 class="bangers-regular text-purple tit-scroll" id="miss-attuali">Missioni attuali 🚀</h1>
+  <div class="missioni">
+    <div class="titolo">
+      <h1 class="bangers-regular text-purple">Missioni attuali</h1>
+    </div>
+    <div class="descrizione-miss">
+      <h2 class="bangers-regular">Cosa contiene</h2>
+      <p>
+        Le missioni attualmente in corso rappresentano il cuore dell'esplorazione spaziale moderna.
+        Satelliti, rover e sonde operano ogni giorno per raccogliere dati, osservare pianeti lontani
+        e approfondire la conoscenza del nostro Universo.
+      </p>
+    </div>
+    <div class="img-card">
+      <img src="https://images-assets.nasa.gov/image/PIA23764/PIA23764~thumb.jpg" alt="Rover Perseverance su Marte"
+        width="500" height="250" onerror="this.src='https://images-assets.nasa.gov/image/PIA00988/PIA00988~thumb.jpg'">
+      <a href="https://images.nasa.gov/details-PIA23764" class="credit" target="_blank" rel="noopener">
+        <i>Crediti: NASA/JPL – Perseverance Rover</i>
+      </a>
+    </div>
+    <button class="btn btn-hover button sezione" onclick="window.location.href='missioni-attuali.html'">
+      Apri questa sezione →
+    </button>
+  </div>
+
+  <!-- ===== PROGETTI FUTURI ===== -->
+  <h1 class="bangers-regular text-purple tit-scroll" id="prog-futuri">Progetti futuri 🔬</h1>
+  <div class="missioni">
+    <div class="titolo">
+      <h1 class="bangers-regular text-purple">Progetti futuri</h1>
+    </div>
+    <div class="descrizione-miss">
+      <h2 class="bangers-regular">Cosa contiene</h2>
+      <p>
+        Questa sezione apre lo sguardo verso le missioni e le tecnologie che plasmeranno l'esplorazione
+        dello spazio nei prossimi decenni. Dalle basi lunari alle colonie marziane, dai nuovi telescopi alle sonde
+        interplanetarie: i sogni che ci porteranno sempre più lontano, verso nuovi mondi e orizzonti inesplorati.
+      </p>
+    </div>
+    <div class="img-card">
+      <img src="https://images-assets.nasa.gov/image/NHQ202211160028/NHQ202211160028~thumb.jpg"
+        alt="Lancio Artemis I – SLS" width="500" height="220"
+        onerror="this.src='https://upload.wikimedia.org/wikipedia/commons/thumb/4/4d/Artemis_I_launch_on_November_16%2C_2022.jpg/400px-Artemis_I_launch_on_November_16%2C_2022.jpg'">
+      <a href="https://images.nasa.gov/details-NHQ202211160028" class="credit" target="_blank" rel="noopener">
+        <i>Crediti: NASA – Artemis I (2022)</i>
+      </a>
+    </div>
+    <button class="btn btn-hover button sezione" onclick="window.location.href='missioni-futuri.html'">
+      Apri questa sezione →
+    </button>
+  </div>
+  <footer class="footer">
+    <div class="speigazione-sito">
+      <h3 class="logo bangers-regular text-purple">Universum</h3>
+      <p class="siegazione-desc">
+        Universum è un piccolo progetto dedicato alla scoperta dello spazio e dell'universo. Qui si esplorano missioni
+        storiche, stelle, pianeti e tecnologie spaziali, con spiegazioni accessibili a tutti. Un viaggio tra scienza,
+        misteri cosmici e innovazione per chi ama guardare oltre la Terra.
+      </p>
+    </div>
+    <div class="link-utili">
+      <h3 class="bangers-regular">Esplora ancora!</h3>
+      <ul>
+        <li><a href="index.html" class="link">Home<span class="exclamation"></span></a></li>
+        <li><a href="esplorazioni-spaziali.html" class="link">Esplorazione spaziale<span class="exclamation"></span></a>
+        </li>
+        <li><a href="astromia-universo.html" class="link">Astronomia & universo<span class="exclamation"></span></a>
+        </li>
+        <li><a href="pianeti-corpi-celesti.html" class="link">Pianeti & corpi celesti<span
+              class="exclamation"></span></a></li>
+        <li><a href="tecnologie-spaziali.html" class="link">Tecnologie spaziali<span class="exclamation"></span></a>
+        </li>
+        <li><a href="vita-universo.html" class="link">Vita nell'universo<span class="exclamation"></span></a></li>
+      </ul>
+    </div>
+    <div class="fonti">
+      <h3 class="bangers-regular">Fonti e crediti</h3>
+      <ul>
+        <li><a href="https://www.nasa.gov/" target="_blank" rel="noopener">NASA (pubblico dominio)</a></li>
+        <li><a href="https://images.nasa.gov/" target="_blank" rel="noopener">NASA Image Library</a></li>
+        <li><a href="https://www.esa.int/" target="_blank" rel="noopener">ESA</a></li>
+        <li><a href="https://www.nationalgeographic.com/" target="_blank" rel="noopener">National Geographic</a></li>
+        <li><a href="https://www.wikipedia.org/" target="_blank" rel="noopener">Wikipedia</a></li>
+      </ul>
+    </div>
+  </footer>
+  <script src="sfondo.js" defer></script>
+</body>
+
+</html>

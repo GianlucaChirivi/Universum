@@ -1,0 +1,1782 @@
+<!DOCTYPE html>
+<html lang="it">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="shortcut icon" href="immagini/universum.png" type="image/x-icon" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+    integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous" />
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bangers&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="sfondo.css">
+  <link rel="stylesheet" href="animation.css">
+  <link rel="stylesheet" href="miss-sto.css">
+  <link rel="stylesheet" href="crediti.css">
+  <link rel="stylesheet" href="footer.css">
+  <link rel="stylesheet" href="nav.css" />
+  <link rel="stylesheet" href="tooltip.css">
+  <title>Universum - Missioni Attuali</title>
+  <style>
+    /* Badge "In corso" verde */
+    .badge-attiva {
+      display: inline-block;
+      background: rgba(0, 200, 140, 0.18);
+      border: 1px solid rgba(0, 200, 140, 0.45);
+      color: #00c88c;
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      padding: 2px 8px;
+      border-radius: 10px;
+      margin-left: 6px;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+
+<body>
+  <canvas id="outerspace"></canvas>
+
+  <!-- ===== NAVBAR ===== -->
+   <header>
+    <nav class="navbar navbar-dark fixed-top" style="background-color: #070010">
+      <div class="container-fluid">
+        <p class="logo bangers-regular" style="margin:0">
+          <a href="index.html" class="text-purple">
+            <img src="immagini/universum.png" alt="torna alla home" width="70px" height="70px" />
+            Universum
+          </a>
+        </p>
+        <button class="navbar-toggler" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasDarkNavbar"
+          aria-controls="offcanvasDarkNavbar" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="offcanvas offcanvas-end text-bg-dark" tabindex="-1" id="offcanvasDarkNavbar"
+          aria-labelledby="offcanvasDarkNavbarLabel">
+          <div class="offcanvas-header" style="background-color:#070010">
+            <h5 class="offcanvas-title" id="offcanvasDarkNavbarLabel">
+              <p class="logo bangers-regular" style="background-color:#070010; margin:0">
+                <a href="index.html" class="text-purple">
+                  <img src="immagini/universum.png" alt="torna alla home" width="70px" height="70px" />
+                  Universum
+                </a>
+              </p>
+            </h5>
+            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas"
+              aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body" style="background-color:#070010; overflow-x:hidden">
+            <ul class="navbar-nav justify-content-end flex-grow-1 pe-3">
+              <li class="nav-item"><a class="nav-link active text-purple link" href="index.html"><strong>Home
+                    <span class="exclamation"></span></strong></a></li>
+              <li class="nav-item dropdown">
+                <a class="nav-link dropdown-toggle text-purple link" href="esplorazioni-spaziali.html"
+                  role="button" data-bs-toggle="dropdown"><strong>Esplorazione spaziale<span
+                      class="exclamation"></span></strong></a>
+                <ul class="dropdown-menu dropdown-menu-dark">
+                  <li><a class="dropdown-item text-purple"
+                      href="esplorazioni-spaziali.html#miss-storiche"><strong>Missioni storiche</strong></a></li>
+                  <li><a class="dropdown-item text-purple"
+                      href="esplorazioni-spaziali.html#miss-attuali"><strong>Missioni attuali</strong></a></li>
+                  <li><a class="dropdown-item text-purple"
+                      href="esplorazioni-spaziali.html#prog-futuri"><strong>Progetti futuri</strong></a></li>
+                </ul>
+              </li>
+              <li class="nav-item dropdown">
+                <a class="nav-link dropdown-toggle text-purple link" href="#" role="button"
+                  data-bs-toggle="dropdown"><strong>Astronomia & Universo<span class="exclamation"></span></strong></a>
+                <ul class="dropdown-menu dropdown-menu-dark">
+                  <li><a class="dropdown-item text-purple" href="astromia-universo.html#stelle"><strong>Stelle e
+                        galassie</strong></a></li>
+                  <li><a class="dropdown-item text-purple" href="astromia-universo.html#origine"><strong>Origine
+                        dell'Universo</strong></a></li>
+                  <li><a class="dropdown-item text-purple" href="astromia-universo.html#cosmo"><strong>Fenomeni
+                        cosmici</strong></a></li>
+                </ul>
+              </li>
+              <li class="nav-item dropdown">
+                <a class="nav-link dropdown-toggle text-purple link" href="#" role="button"
+                  data-bs-toggle="dropdown"><strong>Pianeti & corpi celesti<span
+                      class="exclamation"></span></strong></a>
+                <ul class="dropdown-menu dropdown-menu-dark">
+                  <li><a class="dropdown-item text-purple" href="pianeti-corpi-celesti.html#pianeti"><strong>Pianeti del
+                        Sistema Solare</strong></a></li>
+                  <li><a class="dropdown-item text-purple" href="pianeti-corpi-celesti.html#corpi"><strong>Corpi
+                        minori</strong></a></li>
+                  <li><a class="dropdown-item text-purple" href="pianeti-corpi-celesti.html#luna"><strong>Lune e
+                        satelliti (naturali)</strong></a></li>
+                  <li><a class="dropdown-item text-purple" href="pianeti-corpi-celesti.html#extrasolari"><strong>Pianeti
+                        extrasolari</strong></a></li>
+                </ul>
+              </li>
+              <li class="nav-item dropdown">
+                <a class="nav-link dropdown-toggle text-purple link" href="#" role="button"
+                  data-bs-toggle="dropdown"><strong>Tecnologie spaziali<span class="exclamation"></span></strong></a>
+                <ul class="dropdown-menu dropdown-menu-dark">
+                  <li><a class="dropdown-item text-purple" href="tecnologie-spaziali.html#razzi"><strong>Razzi e veicoli
+                        spaziali</strong></a></li>
+                  <li><a class="dropdown-item text-purple" href="tecnologie-spaziali.html#satelliti"><strong>Satelliti
+                        (artificiali)</strong></a></li>
+                  <li><a class="dropdown-item text-purple" href="tecnologie-spaziali.html#spaziali"><strong>Stazioni
+                        spaziali</strong></a></li>
+                  <li><a class="dropdown-item text-purple" href="tecnologie-spaziali.html#strumenti"><strong>Strumenti
+                        scientifici</strong></a></li>
+                </ul>
+              </li>
+              <li class="nav-item"><a class="nav-link text-purple link"
+                  href="vita-universo.html"><strong>Vita nell'universo<span class="exclamation"></span></strong></a>
+              </li>
+             
+            </ul>
+          </div>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <!-- ===== HERO ===== -->
+  <div class="hero-section">
+    <div class="container position-relative z-2 text-center text-white">
+      <h1 class="display-2 bangers-regular Fadeup hero-title" style="color:#6a1fb3; letter-spacing:1.5px;">Missioni
+        Spaziali Attuali</h1>
+      <p class="lead mt-4 Fadeup hero-subtitle">Rover su Marte, telescopi che guardano all'alba dell'universo, sonde che
+        sfiorano il Sole. Scopri le missioni operative oggi, in questo momento.</p>
+      <div class="dropdown mt-4 Fadeup hero-btn">
+        <a class="btn btn-lg btn-outline-light" href="#sezione-luna">Esplora le missioni</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== LUNA ===== -->
+  <div class="sezione-pianeta sezione-luna" id="sezione-luna">
+    <h1 class="bangers-regular text-center titolo-sezione">🌕 Luna</h1>
+    <article class="contenuto-sezione">
+      <p class="programma-label programma-label-center Fadeup">🌕 Programma: <strong>Lunar Reconnaissance Orbiter
+          (LRO)</strong> — NASA · 2009–oggi</p>
+      <div class="row row-cols-1 row-cols-md-2 g-4">
+
+        <!-- LRO -->
+        <div class="col Fadeup">
+          <div class="card h-100" data-bs-toggle="modal" data-bs-target="#modal-lro">
+            <img
+              src="https://images-assets.nasa.gov/image/GSFC_20171208_Archive_e000954/GSFC_20171208_Archive_e000954~thumb.jpg"
+              class="card-img-top" alt="Lunar Reconnaissance Orbiter"
+              onerror="this.style.cssText='height:180px;background:linear-gradient(135deg,#1a0035,#0d0020);display:block'">
+            <div class="card-body">
+              <h5 class="card-title text-white">🛸 Lunar Reconnaissance Orbiter <span class="badge-attiva">● In
+                  corso</span></h5>
+              <ul class="text-white mt-2">
+                <li>In orbita attorno alla Luna dal 2009.</li>
+                <li>Mappa ad alta risoluzione tutta la superficie lunare.</li>
+                <li>Fondamentale per scegliere i siti di atterraggio di Artemis.</li>
+              </ul>
+            </div>
+            <div class="card-footer crediti-footer"><a
+                href="https://images.nasa.gov/details-GSFC_20171208_Archive_e000954" target="_blank" rel="noopener">📷
+                NASA/GSFC</a></div>
+            <div class="card-clicca">🔍 Clicca per scoprire di più</div>
+          </div>
+        </div>
+
+        <!-- ARTEMIS II -->
+        <div class="col Fadeup">
+          <div class="card h-100" data-bs-toggle="modal" data-bs-target="#modal-artemis2">
+            <img src="https://images-assets.nasa.gov/image/NHQ202211160028/NHQ202211160028~thumb.jpg"
+              class="card-img-top" alt="Artemis II – SLS"
+              onerror="this.style.cssText='height:180px;background:linear-gradient(135deg,#1a0035,#0d0020);display:block'">
+            <div class="card-body">
+              <h5 class="card-title text-white">🚀 Artemis II & III <span class="badge-attiva">● In preparazione</span>
+              </h5>
+              <ul class="text-white mt-2">
+                <li>Artemis II: primo volo con equipaggio attorno alla Luna (previsto 2026).</li>
+                <li>Artemis III: primo allunaggio umano dal 1972 (previsto 2027).</li>
+              </ul>
+            </div>
+            <div class="card-footer crediti-footer"><a href="https://www.nasa.gov/artemis/" target="_blank"
+                rel="noopener">📷 NASA – Artemis</a></div>
+            <div class="card-clicca">🔍 Clicca per scoprire di più</div>
+          </div>
+        </div>
+
+      </div>
+    </article>
+  </div>
+
+  <!-- ===== MARTE ===== -->
+  <div class="sezione-pianeta sezione-marte" id="sezione-marte">
+    <h1 class="bangers-regular text-center titolo-sezione">🔴 Marte</h1>
+    <article class="contenuto-sezione">
+      <p class="programma-label programma-label-center Fadeup">🔴 Programma: <strong>Mars Science Laboratory / Mars 2020
+          / Tianwen-1</strong> — NASA / CNSA · 2012–oggi</p>
+      <div class="row row-cols-1 row-cols-md-3 g-4">
+
+        <!-- CURIOSITY -->
+        <div class="col Fadeup">
+          <div class="card h-100" data-bs-toggle="modal" data-bs-target="#modal-curiosity">
+            <img src="https://images-assets.nasa.gov/image/PIA16239/PIA16239~thumb.jpg" class="card-img-top"
+              alt="Curiosity Rover su Marte"
+              onerror="this.style.cssText='height:180px;background:linear-gradient(135deg,#1a0035,#0d0020);display:block'">
+            <div class="card-body">
+              <h5 class="card-title text-white">🤖 Curiosity Rover <span class="badge-attiva">● In corso</span></h5>
+              <ul class="text-white mt-2">
+                <li>Su Marte dal 6 agosto 2012, ancora operativo nel 2025.</li>
+                <li>Studia la geologia e la chimica del Cratere Gale.</li>
+                <li>Ha confermato che Marte ospitava acqua liquida miliardi di anni fa.</li>
+              </ul>
+            </div>
+            <div class="card-footer crediti-footer"><a href="https://images.nasa.gov/details-PIA16239" target="_blank"
+                rel="noopener">📷 NASA/JPL-Caltech</a></div>
+            <div class="card-clicca">🔍 Clicca per scoprire di più</div>
+          </div>
+        </div>
+
+        <!-- PERSEVERANCE + INGENUITY -->
+        <div class="col Fadeup">
+          <div class="card h-100" data-bs-toggle="modal" data-bs-target="#modal-perseverance">
+            <img src="https://images-assets.nasa.gov/image/PIA23764/PIA23764~thumb.jpg" class="card-img-top"
+              alt="Perseverance Rover"
+              onerror="this.style.cssText='height:180px;background:linear-gradient(135deg,#1a0035,#0d0020);display:block'">
+            <div class="card-body">
+              <h5 class="card-title text-white">🤖 Perseverance + Ingenuity <span class="badge-attiva">● In corso</span>
+              </h5>
+              <ul class="text-white mt-2">
+                <li>Atterrato nel Cratere Jezero il 18 febbraio 2021.</li>
+                <li>Raccoglie campioni di roccia per un futuro ritorno sulla Terra.</li>
+                <li>Ingenuity ha compiuto oltre 70 voli, primo aereo su un altro pianeta.</li>
+              </ul>
+            </div>
+            <div class="card-footer crediti-footer"><a href="https://images.nasa.gov/details-PIA23764" target="_blank"
+                rel="noopener">📷 NASA/JPL-Caltech</a></div>
+            <div class="card-clicca">🔍 Clicca per scoprire di più</div>
+          </div>
+        </div>
+
+        <!-- TIANWEN-1 / ZHURONG -->
+        <div class="col Fadeup">
+          <div class="card h-100" data-bs-toggle="modal" data-bs-target="#modal-tianwen">
+            <img src="https://images-assets.nasa.gov/image/PIA00567/PIA00567~thumb.jpg" class="card-img-top"
+              alt="Tianwen-1 Marte CNSA"
+              onerror="this.style.cssText='height:180px;background:linear-gradient(135deg,#1a0035,#0d0020);display:block'">
+            <div class="card-body">
+              <h5 class="card-title text-white">🚀 Tianwen-1 / Zhurong <span class="badge-attiva">● Orbiter
+                  attivo</span></h5>
+              <ul class="text-white mt-2">
+                <li>Prima missione marziana cinese, lanciata nel 2020.</li>
+                <li>Il rover Zhurong ha esplorato la pianura Utopia Planitia.</li>
+                <li>L'orbiter continua a raccogliere dati atmosferici e cartografici.</li>
+              </ul>
+            </div>
+            <div class="card-footer crediti-footer"><a href="https://www.cnsa.gov.cn/" target="_blank" rel="noopener">📷
+                CNSA</a></div>
+            <div class="card-clicca">🔍 Clicca per scoprire di più</div>
+          </div>
+        </div>
+
+      </div>
+    </article>
+  </div>
+
+  <!-- ===== SOLE & STELLE ===== -->
+  <div class="sezione-pianeta sezione-sole" id="sezione-sole">
+    <h1 class="bangers-regular text-center titolo-sezione">☀️ Sole & Stelle</h1>
+    <article class="contenuto-sezione">
+      <p class="programma-label programma-label-center Fadeup">☀️ Programma: <strong>Parker Solar Probe / SDO / TESS /
+          JWST / Gaia</strong> — NASA / ESA · 2009–oggi</p>
+      <div class="row row-cols-1 row-cols-md-3 g-4">
+
+        <!-- PARKER -->
+        <div class="col Fadeup">
+          <div class="card h-100" data-bs-toggle="modal" data-bs-target="#modal-parker">
+            <img
+              src="https://images-assets.nasa.gov/image/GSFC_20171208_Archive_e000693/GSFC_20171208_Archive_e000693~thumb.jpg"
+              class="card-img-top" alt="Parker Solar Probe"
+              onerror="this.style.cssText='height:180px;background:linear-gradient(135deg,#1a0035,#0d0020);display:block'">
+            <div class="card-body">
+              <h5 class="card-title text-white">☀️ Parker Solar Probe <span class="badge-attiva">● In corso</span></h5>
+              <ul class="text-white mt-2">
+                <li>Il 24 dicembre 2024 ha sfiorato il Sole a soli 6,2 milioni di km.</li>
+                <li>Velocità record: 430.000 km/h, l'oggetto più veloce mai costruito dall'uomo.</li>
+                <li>Studia il vento solare e la corona solare dall'interno.</li>
+              </ul>
+            </div>
+            <div class="card-footer crediti-footer"><a href="https://science.nasa.gov/mission/parker-solar-probe/"
+                target="_blank" rel="noopener">📷 NASA/GSFC</a></div>
+            <div class="card-clicca">🔍 Clicca per scoprire di più</div>
+          </div>
+        </div>
+
+        <!-- JWST -->
+        <div class="col Fadeup">
+          <div class="card h-100" data-bs-toggle="modal" data-bs-target="#modal-jwst">
+            <img
+              src="https://images-assets.nasa.gov/image/GSFC_20171208_Archive_e002151/GSFC_20171208_Archive_e002151~thumb.jpg"
+              class="card-img-top" alt="James Webb Space Telescope"
+              onerror="this.style.cssText='height:180px;background:linear-gradient(135deg,#1a0035,#0d0020);display:block'">
+            <div class="card-body">
+              <h5 class="card-title text-white">🔭 James Webb Space Telescope <span class="badge-attiva">● In
+                  corso</span></h5>
+              <ul class="text-white mt-2">
+                <li>Lanciato il 25 dicembre 2021, operativo da luglio 2022.</li>
+                <li>Il telescopio spaziale più potente mai costruito.</li>
+                <li>Osserva le prime galassie formate dopo il Big Bang.</li>
+              </ul>
+            </div>
+            <div class="card-footer crediti-footer"><a
+                href="https://images.nasa.gov/details-GSFC_20171208_Archive_e002151" target="_blank" rel="noopener">📷
+                NASA/ESA/CSA</a></div>
+            <div class="card-clicca">🔍 Clicca per scoprire di più</div>
+          </div>
+        </div>
+
+        <!-- TESS + GAIA -->
+        <div class="col Fadeup">
+          <div class="card h-100" data-bs-toggle="modal" data-bs-target="#modal-tess">
+            <img
+              src="https://images-assets.nasa.gov/image/GSFC_20171208_Archive_e001578/GSFC_20171208_Archive_e001578~thumb.jpg"
+              class="card-img-top" alt="TESS Exoplanet Survey"
+              onerror="this.style.cssText='height:180px;background:linear-gradient(135deg,#1a0035,#0d0020);display:block'">
+            <div class="card-body">
+              <h5 class="card-title text-white">🌟 TESS & Gaia <span class="badge-attiva">● In corso</span></h5>
+              <ul class="text-white mt-2">
+                <li>TESS (NASA, 2018): cacciatore di esopianeti, ha trovato oltre 7.000 candidati.</li>
+                <li>Gaia (ESA, 2013): ha mappato con precisione oltre 1,8 miliardi di stelle.</li>
+              </ul>
+            </div>
+            <div class="card-footer crediti-footer"><a href="https://tess.mit.edu/" target="_blank" rel="noopener">📷
+                NASA/MIT – TESS · ESA – Gaia</a></div>
+            <div class="card-clicca">🔍 Clicca per scoprire di più</div>
+          </div>
+        </div>
+
+      </div>
+    </article>
+  </div>
+
+  <!-- ===== GIOVE ===== -->
+  <div class="sezione-pianeta sezione-giove" id="sezione-giove">
+    <h1 class="bangers-regular text-center titolo-sezione">🪐 Giove</h1>
+    <article class="contenuto-sezione">
+      <p class="programma-label programma-label-center Fadeup">🪐 Programma: <strong>Juno</strong> — NASA · 2016–oggi
+      </p>
+      <div class="row row-cols-1 g-4">
+
+        <!-- JUNO -->
+        <div class="col Fadeup">
+          <div class="card h-100" data-bs-toggle="modal" data-bs-target="#modal-juno">
+            <img src="https://images-assets.nasa.gov/image/PIA21974/PIA21974~thumb.jpg" class="card-img-top"
+              alt="Juno Giove NASA"
+              onerror="this.style.cssText='height:180px;background:linear-gradient(135deg,#1a0035,#0d0020);display:block'">
+            <div class="card-body">
+              <h5 class="card-title text-white">🪐 Juno <span class="badge-attiva">● In corso</span></h5>
+              <ul class="text-white mt-2">
+                <li>In orbita attorno a Giove dal 4 luglio 2016.</li>
+                <li>Studia il campo magnetico, l'atmosfera e l'interno del pianeta.</li>
+                <li>Ha fotografato da vicino le lune Io, Europa e Ganimede.</li>
+                <li>La missione è stata estesa fino al 2025 e oltre.</li>
+              </ul>
+            </div>
+            <div class="card-footer crediti-footer"><a href="https://images.nasa.gov/details-PIA21974" target="_blank"
+                rel="noopener">📷 NASA/JPL-Caltech/SwRI/MSSS</a></div>
+            <div class="card-clicca">🔍 Clicca per scoprire di più</div>
+          </div>
+        </div>
+
+      </div>
+    </article>
+  </div>
+
+  <!-- ===== MERCURIO ===== -->
+  <div class="sezione-pianeta sezione-marte" id="sezione-mercurio">
+    <h1 class="bangers-regular text-center titolo-sezione">☿ Mercurio</h1>
+    <article class="contenuto-sezione">
+      <p class="programma-label programma-label-center Fadeup">☿ Programma: <strong>BepiColombo</strong> — ESA / JAXA ·
+        2018–2026</p>
+      <div class="row row-cols-1 g-4">
+
+        <!-- BEPICOLOMBO -->
+        <div class="col Fadeup">
+          <div class="card h-100" data-bs-toggle="modal" data-bs-target="#modal-bepi">
+            <img
+              src="https://images-assets.nasa.gov/image/GSFC_20171208_Archive_e001578/GSFC_20171208_Archive_e001578~thumb.jpg"
+              class="card-img-top" alt="BepiColombo Mercurio ESA JAXA"
+              onerror="this.style.cssText='height:180px;background:linear-gradient(135deg,#1a0035,#0d0020);display:block'">
+            <div class="card-body">
+              <h5 class="card-title text-white">☿ BepiColombo <span class="badge-attiva">● In viaggio</span></h5>
+              <ul class="text-white mt-2">
+                <li>Missione congiunta ESA/JAXA lanciata nel 2018.</li>
+                <li>Arriverà in orbita attorno a Mercurio nel 2026.</li>
+                <li>Ha già effettuato 6 sorvoli di Mercurio raccogliendo dati unici.</li>
+                <li>Studierà composizione, campo magnetico e interno del pianeta più vicino al Sole.</li>
+              </ul>
+            </div>
+            <div class="card-footer crediti-footer"><a
+                href="https://www.esa.int/Science_Exploration/Space_Science/BepiColombo" target="_blank"
+                rel="noopener">📷 ESA / JAXA</a></div>
+            <div class="card-clicca">🔍 Clicca per scoprire di più</div>
+          </div>
+        </div>
+
+      </div>
+    </article>
+  </div>
+
+  <!-- ===== ASTEROIDI ===== -->
+  <div class="sezione-pianeta sezione-giove" id="sezione-asteroidi">
+    <h1 class="bangers-regular text-center titolo-sezione">🪨 Asteroidi</h1>
+    <article class="contenuto-sezione">
+      <p class="programma-label programma-label-center Fadeup">🪨 Programma: <strong>OSIRIS-REx / OSIRIS-APEX</strong> —
+        NASA · 2016–oggi</p>
+      <div class="row row-cols-1 g-4">
+
+        <!-- OSIRIS-REx / APEX -->
+        <div class="col Fadeup">
+          <div class="card h-100" data-bs-toggle="modal" data-bs-target="#modal-osiris">
+            <img src="https://images-assets.nasa.gov/image/PIA23185/PIA23185~thumb.jpg" class="card-img-top"
+              alt="OSIRIS-REx asteroide Bennu"
+              onerror="this.style.cssText='height:180px;background:linear-gradient(135deg,#1a0035,#0d0020);display:block'">
+            <div class="card-body">
+              <h5 class="card-title text-white">🪨 OSIRIS-REx / OSIRIS-APEX <span class="badge-attiva">● In corso</span>
+              </h5>
+              <ul class="text-white mt-2">
+                <li>Nel 2023 ha riportato sulla Terra 121 g di campioni dall'asteroide Bennu.</li>
+                <li>Rinominata OSIRIS-APEX, ora punta verso l'asteroide Apophis.</li>
+                <li>Arriverà ad Apophis nel 2029, quando passerà a 32.000 km dalla Terra.</li>
+              </ul>
+            </div>
+            <div class="card-footer crediti-footer"><a href="https://images.nasa.gov/details-PIA23185" target="_blank"
+                rel="noopener">📷 NASA/Goddard/U. of Arizona</a></div>
+            <div class="card-clicca">🔍 Clicca per scoprire di più</div>
+          </div>
+        </div>
+
+      </div>
+    </article>
+  </div>
+
+  <!-- ===== TERRA / LEO ===== -->
+  <div class="sezione-pianeta sezione-luna" id="sezione-terra">
+    <h1 class="bangers-regular text-center titolo-sezione">🌍 Terra & Orbita Bassa (LEO)</h1>
+    <article class="contenuto-sezione">
+      <p class="programma-label programma-label-center Fadeup">🌍 Programma: <strong>ISS / Landsat / Sentinel</strong> —
+        NASA / ESA / USGS · 1998–oggi</p>
+      <div class="row row-cols-1 row-cols-md-3 g-4">
+
+        <!-- ISS -->
+        <div class="col Fadeup">
+          <div class="card h-100" data-bs-toggle="modal" data-bs-target="#modal-iss">
+            <img src="https://images-assets.nasa.gov/image/iss064e021628/iss064e021628~thumb.jpg" class="card-img-top"
+              alt="Stazione Spaziale Internazionale ISS"
+              onerror="this.style.cssText='height:180px;background:linear-gradient(135deg,#1a0035,#0d0020);display:block'">
+            <div class="card-body">
+              <h5 class="card-title text-white">🛸 ISS – Stazione Spaziale <span class="badge-attiva">● In corso</span>
+              </h5>
+              <ul class="text-white mt-2">
+                <li>Abitata ininterrottamente dal novembre 2000.</li>
+                <li>Orbita a ~400 km di quota, completa un giro della Terra ogni 90 minuti.</li>
+                <li>Ospita normalmente 6–7 astronauti di più nazioni.</li>
+              </ul>
+            </div>
+            <div class="card-footer crediti-footer"><a href="https://images.nasa.gov/details-iss064e021628"
+                target="_blank" rel="noopener">📷 NASA</a></div>
+            <div class="card-clicca">🔍 Clicca per scoprire di più</div>
+          </div>
+        </div>
+
+        <!-- LANDSAT -->
+        <div class="col Fadeup">
+          <div class="card h-100" data-bs-toggle="modal" data-bs-target="#modal-landsat">
+            <img
+              src="https://images-assets.nasa.gov/image/GSFC_20171208_Archive_e000954/GSFC_20171208_Archive_e000954~thumb.jpg"
+              class="card-img-top" alt="Landsat osservazione Terra"
+              onerror="this.style.cssText='height:180px;background:linear-gradient(135deg,#1a0035,#0d0020);display:block'">
+            <div class="card-body">
+              <h5 class="card-title text-white">🌍 Landsat 8 & 9 <span class="badge-attiva">● In corso</span></h5>
+              <ul class="text-white mt-2">
+                <li>Programma più longevo di osservazione della Terra dallo spazio (dal 1972).</li>
+                <li>Landsat 9 lanciato nel 2021: immagini multispettrali ogni 16 giorni.</li>
+                <li>Monitora deforestazione, ghiacci polari, agricoltura e cambiamenti climatici.</li>
+              </ul>
+            </div>
+            <div class="card-footer crediti-footer"><a href="https://www.usgs.gov/landsat-missions" target="_blank"
+                rel="noopener">📷 NASA / USGS</a></div>
+            <div class="card-clicca">🔍 Clicca per scoprire di più</div>
+          </div>
+        </div>
+
+        <!-- SENTINEL -->
+        <div class="col Fadeup">
+          <div class="card h-100" data-bs-toggle="modal" data-bs-target="#modal-sentinel">
+            <img src="https://images-assets.nasa.gov/image/PIA00452/PIA00452~thumb.jpg" class="card-img-top"
+              alt="Sentinel ESA Copernicus"
+              onerror="this.style.cssText='height:180px;background:linear-gradient(135deg,#1a0035,#0d0020);display:block'">
+            <div class="card-body">
+              <h5 class="card-title text-white">🛰️ Sentinel (Copernicus) <span class="badge-attiva">● In corso</span>
+              </h5>
+              <ul class="text-white mt-2">
+                <li>Flotta ESA di satelliti per il programma Copernicus.</li>
+                <li>Monitora oceani, atmosfera, suolo e clima della Terra in tempo reale.</li>
+                <li>Dati gratuiti e aperti a tutti: usati da scienziati e governi di tutto il mondo.</li>
+              </ul>
+            </div>
+            <div class="card-footer crediti-footer"><a
+                href="https://www.esa.int/Applications/Observing_the_Earth/Copernicus" target="_blank" rel="noopener">📷
+                ESA / Copernicus</a></div>
+            <div class="card-clicca">🔍 Clicca per scoprire di più</div>
+          </div>
+        </div>
+
+      </div>
+
+
+    </article>
+  </div>
+
+
+  <!-- ================================================================ -->
+  <!-- ========================= MODAL ================================= -->
+  <!-- ================================================================ -->
+
+  <!-- LRO -->
+
+  <!-- LRO -->
+  <div class="modal fade" id="modal-lro" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-fullscreen modal-dialog-scrollable">
+      <div class="modal-content modal-missione-content">
+        <div class="modal-header modal-missione-header">
+          <h2 class="modal-title bangers-regular text-purple">🛸 Lunar Reconnaissance Orbiter (LRO)</h2>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body p-0">
+          <ul class="nav nav-tabs modal-tabs" role="tablist">
+            <li class="nav-item"><button class="nav-link active" data-bs-toggle="tab" data-bs-target="#lro-storia">📖
+                Storia</button></li>
+            <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#lro-costruzione">🔧
+                Costruzione</button></li>
+            <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#lro-funzionamento">⚙️
+                Funzionamento</button></li>
+            <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#lro-curiosita">💡
+                Curiosità</button></li>
+          </ul>
+          <div class="tab-content modal-tab-content">
+            <div class="tab-pane fade show active p-4" id="lro-storia">
+              <div class="modal-info-box">
+                <h5>Storia</h5>
+                <p>L'<strong>LRO</strong> fu lanciato il <strong>18 giugno 2009</strong> per mappare la Luna ad <span
+                    class="termine" data-bs-toggle="tooltip" data-bs-placement="top"
+                    title="Altissima risoluzione: LROC scatta immagini fino a 50 cm per pixel dalla quota di 50 km — abbastanza da vedere i moduli lunari Apollo, le scalette e le tracce degli astronauti lasciate sulla superficie nel 1969–1972.">altissima
+                    risoluzione</span> per supportare le future missioni umane. In oltre <strong>15 anni</strong> ha
+                  fotografato i siti Apollo, scoperto nuovi crateri e identificato riserve di <span class="termine"
+                    data-bs-toggle="tooltip" data-bs-placement="top"
+                    title="Ghiaccio ai poli lunari: nei crateri in ombra permanente al polo nord e sud la temperatura scende a -250°C e il ghiaccio non evapora mai. LRO lo ha confermato con lo strumento LEND (rilevatore di neutroni). Fondamentale per future basi lunari.">ghiaccio
+                    ai poli</span>. Oggi è fondamentale per <span class="termine" data-bs-toggle="tooltip"
+                    data-bs-placement="top"
+                    title="Artemis: programma NASA per il ritorno degli umani sulla Luna con il primo allunaggio al polo sud. LRO fornisce le mappe ad alta risoluzione usate per scegliere i siti di atterraggio sicuri per Artemis III/IV.">Artemis</span>.
+                </p>
+                <p class="fonte-credito">Fonte: <a href="https://lunar.gsfc.nasa.gov/" target="_blank"
+                    rel="noopener">NASA/GSFC – LRO</a></p>
+              </div>
+            </div>
+            <div class="tab-pane fade p-4" id="lro-costruzione">
+              <div class="modal-info-box">
+                <h5>Costruzione</h5>
+                <p>LRO pesa ~<strong>1.916 kg</strong>, costruito dal <span class="termine" data-bs-toggle="tooltip"
+                    data-bs-placement="top"
+                    title="GSFC (Goddard Space Flight Center): il principale centro NASA per scienze della Terra, dell'atmosfera e dello spazio vicino. Situato a Greenbelt, Maryland. Ha costruito anche JWST e tanti strumenti scientifici orbitali.">GSFC
+                    della NASA</span>. Trasporta 7 strumenti, tra cui: <span class="termine" data-bs-toggle="tooltip"
+                    data-bs-placement="top"
+                    title="LROC (Lunar Reconnaissance Orbiter Camera): sistema a 3 camere — due NAC (Narrow Angle Camera) per immagini a 50 cm/px e una WAC (Wide Angle Camera) per contesto globale. Ha fotografato tutti i siti di atterraggio Apollo.">LROC</span>
+                  (50 cm/pixel), <span class="termine" data-bs-toggle="tooltip" data-bs-placement="top"
+                    title="LOLA (Lunar Orbiter Laser Altimeter): altimetro laser che emette 5 fasci laser simultaneamente, misurando l'altitudine con precisione di 10 cm. Ha creato la mappa topografica 3D più accurata della Luna.">LOLA</span>
+                  (altimetro laser 3D), <span class="termine" data-bs-toggle="tooltip" data-bs-placement="top"
+                    title="Diviner: radiometro a 9 canali che misura la temperatura della superficie da -250°C (fondi dei crateri polari) a +130°C (equatore a mezzogiorno). Fondamentale per identificare i 'cold traps' con ghiaccio permanente.">Diviner</span>
+                  (temperature) e <span class="termine" data-bs-toggle="tooltip" data-bs-placement="top"
+                    title="LEND (Lunar Exploration Neutron Detector): rilevatore russo di neutroni che identifica idrogeno nel suolo — indicatore indiretto di ghiaccio d'acqua. Ha confermato riserve nei crateri polari.">LEND</span>
+                  (ghiaccio). Orbita a ~<strong>50 km</strong> in orbita quasi polare.</p>
+                <p class="fonte-credito">Fonte: <a href="https://lunar.gsfc.nasa.gov/" target="_blank"
+                    rel="noopener">NASA/GSFC</a></p>
+              </div>
+            </div>
+            <div class="tab-pane fade p-4" id="lro-funzionamento">
+              <div class="modal-info-box">
+                <h5>Funzionamento</h5>
+                <p>LRO completa un'orbita lunare in ~<strong>2 ore</strong>. <span class="termine"
+                    data-bs-toggle="tooltip" data-bs-placement="top"
+                    title="LOLA emette impulsi laser a 28 Hz (28 volte al secondo) verso la superficie. Misurando il tempo di ritorno del fascio calcola l'altitudine con precisione di 10 cm — ha creato una mappa topografica con oltre 6,8 miliardi di misurazioni.">LOLA</span>
+                  misura l'altitudine con precisione centimetrica; Diviner rileva temperature da <strong>-250°C a
+                    +130°C</strong>. I dati sono trasmessi via <span class="termine" data-bs-toggle="tooltip"
+                    data-bs-placement="top"
+                    title="Antenna ad alto guadagno (HGA, High Gain Antenna): antenna direzionale ad alto guadagno che concentra il segnale radio verso la Terra per trasmissioni ad alta velocità. LRO usa una HGA da 0,9 m per inviare fino a 100 Mbps di dati scientifici.">antenna
+                    ad alto guadagno</span>. Ha inviato oltre <strong>1 petabyte</strong> di dati — la quantità di dati
+                  più grande mai raccolta da una singola missione lunare.</p>
+                <p class="fonte-credito">Fonte: <a href="https://lunar.gsfc.nasa.gov/" target="_blank"
+                    rel="noopener">NASA/GSFC</a></p>
+              </div>
+            </div>
+            <div class="tab-pane fade p-4" id="lro-curiosita">
+              <div class="modal-info-box">
+                <h5>Curiosità</h5>
+                <ul>
+                  <li>LRO ha fotografato i siti Apollo con dettaglio sufficiente da vedere <span class="termine"
+                      data-bs-toggle="tooltip" data-bs-placement="top"
+                      title="I siti Apollo fotografati da LROC mostrano chiaramente: i moduli lunari (ancora in piedi), le attrezzature abbandonate, i rover elettrici e le tracce degli astronauti e dei rover sulla regolite — intatte dopo 50 anni senza vento.">strumenti
+                      e tracce lasciate dagli astronauti</span>.</li>
+                  <li>Ha scoperto che la Luna è ancora <span class="termine" data-bs-toggle="tooltip"
+                      data-bs-placement="top"
+                      title="Attività geologica lunare: LRO ha fotografato faglie di scorrimento (lobate scarps) lunghe km che si formano quando l'interno si raffredda e si contrae. La Luna si è ristretta di ~50 m negli ultimi miliardi di anni. Alcune faglie sembrano recenti.">geologicamente
+                      attiva</span>: il suo interno si sta lentamente raffreddando.</li>
+                  <li>Le immagini di LRO hanno smentito molte <span class="termine" data-bs-toggle="tooltip"
+                      data-bs-placement="top"
+                      title="Teorie della cospirazione Apollo: false affermazioni che gli allunaggi siano stati simulati in studio. Le immagini LROC mostrano chiaramente i moduli lunari, le attrezzature scientifiche e le tracce degli astronauti su tutti e 6 i siti di allunaggio.">teorie
+                      della cospirazione sull'Apollo</span>.</li>
+                  <li>La missione doveva durare <strong>1 anno</strong>: è attiva da oltre <strong>15 anni</strong>.
+                  </li>
+                </ul>
+                <p class="fonte-credito">Fonte: <a href="https://lunar.gsfc.nasa.gov/" target="_blank"
+                    rel="noopener">NASA/GSFC</a></p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ARTEMIS II & III -->
+  <div class="modal fade" id="modal-artemis2" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-fullscreen modal-dialog-scrollable">
+      <div class="modal-content modal-missione-content">
+        <div class="modal-header modal-missione-header">
+          <h2 class="modal-title bangers-regular text-purple">🚀 Artemis II & III</h2>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body p-0">
+          <ul class="nav nav-tabs modal-tabs" role="tablist">
+            <li class="nav-item"><button class="nav-link active" data-bs-toggle="tab"
+                data-bs-target="#artemis2-storia">📖 Storia</button></li>
+            <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#artemis2-obiettivi">⚙️
+                Obiettivi</button></li>
+            <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#artemis2-curiosita">💡
+                Curiosità</button></li>
+          </ul>
+          <div class="tab-content modal-tab-content">
+            <div class="tab-pane fade show active p-4" id="artemis2-storia">
+              <div class="modal-info-box">
+                <h5>Storia e stato attuale</h5>
+                <p><strong>Artemis II</strong> sarà il primo volo con equipaggio di <span class="termine"
+                    data-bs-toggle="tooltip" data-bs-placement="top"
+                    title="SLS (Space Launch System): razzo super-pesante NASA alto 98 m con 4 motori RS-25 (eredità dello Shuttle) e 2 booster solidi da 3,6 m di diametro. Spinta al decollo: 39.000 kN. Il più potente razzo NASA dalla fine del Saturn V.">SLS</span>
+                  e capsula <span class="termine" data-bs-toggle="tooltip" data-bs-placement="top"
+                    title="Orion: capsula NASA per 4 astronauti progettata per missioni oltre la LEO. Diametro 5,03 m, scudo termico da 5 m (il più grande mai testato). Testata senza equipaggio in Artemis I (novembre 2022), ha percorso 2,25 milioni di km in 25 giorni.">Orion</span>.
+                  I 4 astronauti — <strong>Wiseman, Glover, Koch, Hansen</strong> — voleranno attorno alla Luna per
+                  ~<strong>10 giorni</strong> senza atterrare, come <span class="termine" data-bs-toggle="tooltip"
+                    data-bs-placement="top"
+                    title="Apollo 8 (dicembre 1968): prima missione con equipaggio ad orbitare attorno alla Luna — 10 orbite lunari, 3 giorni. Fu durante questa missione che fu scattata 'Earthrise'. Artemis II seguirà una traiettoria simile ma più ampia.">Apollo
+                    8</span>. Lancio previsto non prima di aprile 2026.</p>
+                <p><strong>Artemis III</strong> (prevista 2027) testerà il <span class="termine"
+                    data-bs-toggle="tooltip" data-bs-placement="top"
+                    title="Lunar Starship: versione di Starship modificata da SpaceX per atterrare sulla Luna. Alta ~50 m, con portello per astronauti e scala lunare. Deve essere rifornita in orbita terrestre da versioni tanker prima di partire per la Luna.">Lunar
+                    Starship</span> in orbita terrestre — è il test pre-allunaggio, non l'atterraggio stesso (quello è
+                  Artemis IV nel 2028).</p>
+                <p class="fonte-credito">Fonte: <a href="https://www.nasa.gov/artemis/" target="_blank"
+                    rel="noopener">NASA – Artemis</a></p>
+              </div>
+            </div>
+            <div class="tab-pane fade p-4" id="artemis2-obiettivi">
+              <div class="modal-info-box">
+                <h5>Obiettivi</h5>
+                <p>Artemis II testerà i sistemi di <span class="termine" data-bs-toggle="tooltip"
+                    data-bs-placement="top"
+                    title="Supporto vitale: sistema che mantiene l'atmosfera interna della capsula (78% N₂, 22% O₂ a 0,7 atm), regola temperatura e umidità, filtra CO₂ e gestisce acqua potabile. Su Orion è nuovo: mai testato con astronauti nello spazio profondo.">supporto
+                    vitale</span>, navigazione e comunicazioni di <span class="termine" data-bs-toggle="tooltip"
+                    data-bs-placement="top"
+                    title="Orion nello spazio profondo: oltre la LEO la protezione del campo magnetico terrestre sparisce. Gli astronauti saranno esposti a dosi di radiazioni molto più alte che sulla ISS. Artemis II misurerà l'esposizione reale con i manichini sensorizzati e con dosimetri sul corpo degli astronauti.">Orion
+                    nello spazio profondo</span>. Artemis IV (già ridenominata come primo allunaggio) porterà astronauti
+                  al <span class="termine" data-bs-toggle="tooltip" data-bs-placement="top"
+                    title="Polo Sud lunare: zona con crateri in ombra permanente a -250°C con riserve di ghiaccio d'acqua. Fondamentale per future basi: l'acqua può essere separata in H₂ (carburante) e O₂ (aria). Alcune creste polari ricevono luce quasi continua per pannelli solari.">Polo
+                    Sud lunare</span>, raccoglierà campioni di <span class="termine" data-bs-toggle="tooltip"
+                    data-bs-placement="top"
+                    title="Ghiaccio d'acqua: confermato da LRO, LCROSS e Chandrayaan-1 nei crateri polari in ombra permanente. La quantità potrebbe essere sufficiente per sostenere una base lunare permanente — fondamentale per ossigeno respirabile, acqua potabile e idrogeno come carburante.">ghiaccio
+                    d'acqua</span> e installerà strumenti per il <span class="termine" data-bs-toggle="tooltip"
+                    data-bs-placement="top"
+                    title="Lunar Gateway: prima stazione spaziale in orbita lunare permanente. Punto di sosta per le missioni Artemis e futura base per missioni verso Marte. I moduli PPE e HALO saranno lanciati entro dicembre 2027.">Lunar
+                    Gateway</span>.</p>
+                <p class="fonte-credito">Fonte: <a href="https://www.nasa.gov/artemis/" target="_blank"
+                    rel="noopener">NASA</a></p>
+              </div>
+            </div>
+            <div class="tab-pane fade p-4" id="artemis2-curiosita">
+              <div class="modal-info-box">
+                <h5>Curiosità</h5>
+                <ul>
+                  <li><strong>Christina Koch</strong> sarà la prima donna nella storia a volare verso la Luna; detiene
+                    il record femminile sulla <span class="termine" data-bs-toggle="tooltip" data-bs-placement="top"
+                      title="ISS: 328 giorni consecutivi (2019–2020), record femminile assoluto per una singola missione. Koch ha effettuato anche la prima passeggiata spaziale interamente femminile con Jessica Meir.">ISS</span>
+                    (328 giorni).</li>
+                  <li><strong>Jeremy Hansen</strong> diventerà il primo astronauta canadese a lasciare l'<span
+                      class="termine" data-bs-toggle="tooltip" data-bs-placement="top"
+                      title="Orbita terrestre (LEO): fascia tra 200 e 2.000 km. La ISS orbita a ~400 km. Nessun canadese l'ha mai superata — Hansen sarà il primo a raggiungere la Luna nell'equipaggio di Artemis II.">orbita
+                      terrestre</span>.</li>
+                  <li>Il nome <strong>Artemis</strong> viene dalla sorella gemella di Apollo nella mitologia greca —
+                    simbolicamente la prima missione progettata per portare una donna sulla Luna.</li>
+                  <li>Il <span class="termine" data-bs-toggle="tooltip" data-bs-placement="top"
+                      title="Lunar Starship HLS: selezionato da NASA per Artemis IV (ora rinominato da Artemis III). Alto 50 m — la scala per scendere dalla porta equivale a quella di un palazzo di 10 piani. Deve essere rifornito in orbita da versioni tanker prima di partire.">Lunar
+                      Starship di SpaceX</span>, usato come lander, sarà alto circa <strong>50 metri</strong>.</li>
+                </ul>
+                <p class="fonte-credito">Fonte: <a href="https://www.nasa.gov/artemis/" target="_blank"
+                    rel="noopener">NASA</a></p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CURIOSITY -->
+  <div class="modal fade" id="modal-curiosity" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-fullscreen modal-dialog-scrollable">
+      <div class="modal-content modal-missione-content">
+        <div class="modal-header modal-missione-header">
+          <h2 class="modal-title bangers-regular text-purple">🤖 Curiosity Rover</h2>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body p-0">
+          <ul class="nav nav-tabs modal-tabs" role="tablist">
+            <li class="nav-item"><button class="nav-link active" data-bs-toggle="tab"
+                data-bs-target="#curiosity-storia">📖 Storia</button></li>
+            <li class="nav-item"><button class="nav-link" data-bs-toggle="tab"
+                data-bs-target="#curiosity-costruzione">🔧 Costruzione</button></li>
+            <li class="nav-item"><button class="nav-link" data-bs-toggle="tab"
+                data-bs-target="#curiosity-funzionamento">⚙️ Funzionamento</button></li>
+            <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#curiosity-curiosita">💡
+                Curiosità</button></li>
+          </ul>
+          <div class="tab-content modal-tab-content">
+            <div class="tab-pane fade show active p-4" id="curiosity-storia">
+              <div class="modal-info-box">
+                <h5>Storia</h5>
+                <p>Curiosity atterrò nel <span class="termine" data-bs-toggle="tooltip" data-bs-placement="top"
+                    title="Cratere Gale: cratere marziano di 154 km di diametro, formato 3,5–3,8 miliardi di anni fa. Al centro si trova il Monte Sharp (Aeolis Mons), alto ~5 km. I sedimenti del cratere mostrano miliardi di anni di storia geologica marziana, compresa una fase con acqua liquida.">Cratere
+                    Gale</span> il <strong>6 agosto 2012</strong> con la tecnica <span class="termine"
+                    data-bs-toggle="tooltip" data-bs-placement="top"
+                    title="Sky Crane: sistema di atterraggio rivoluzionario usato per Curiosity e Perseverance. Un veicolo con retrorazzi scende fino a ~20 m dalla superficie, poi cala il rover con cavi di nylon, poi taglia i cavi e vola lontano prima di schiantarsi. Permette di atterrare su terreno irregolare senza gambe di atterraggio pesanti.">Sky
+                    Crane</span>. Nel 2025, dopo oltre <strong>13 anni</strong>, è ancora operativo e studia la base del
+                  <span class="termine" data-bs-toggle="tooltip" data-bs-placement="top"
+                    title="Monte Sharp (Aeolis Mons): montagna al centro del Cratere Gale alta ~5 km. I suoi strati rocciosi sono come le pagine di un libro: ogni strato rappresenta un'era geologica diversa. Curiosity si arrampica su questi strati studiando l'evoluzione climatica di Marte.">Monte
+                    Sharp</span>. Ha trovato prove che Marte ospitava <span class="termine" data-bs-toggle="tooltip"
+                    data-bs-placement="top"
+                    title="Ambienti abitabili su Marte: Curiosity ha trovato nel 2013 argille formate in acqua neutra con pH ~7 e salinità bassa — condizioni identiche a quelle in cui i batteri terrestri prosperano. Non è prova di vita, ma prova che Marte era adatto alla vita miliardi di anni fa.">ambienti
+                    abitabili</span> miliardi di anni fa.</p>
+                <p class="fonte-credito">Fonte: <a href="https://mars.nasa.gov/msl/" target="_blank" rel="noopener">NASA
+                    – Mars Science Laboratory</a></p>
+              </div>
+            </div>
+            <div class="tab-pane fade p-4" id="curiosity-costruzione">
+              <div class="modal-info-box">
+                <h5>Costruzione</h5>
+                <p>Curiosity pesa ~<strong>899 kg</strong>, grande come una piccola auto. È alimentato da un <span
+                    class="termine" data-bs-toggle="tooltip" data-bs-placement="top"
+                    title="RTG (Radioisotope Thermoelectric Generator): genera elettricità dal calore del decadimento radioattivo del plutonio-238. Produce ~110 W costanti indipendentemente dalla luce solare — fondamentale durante le tempeste di sabbia marziane che possono durare mesi.">RTG
+                    al plutonio-238</span> (~110 W costanti). I 10 strumenti principali includono: <span class="termine"
+                    data-bs-toggle="tooltip" data-bs-placement="top"
+                    title="ChemCam: laser da 5 milioni di watt che vaporizza le rocce a 7 m di distanza in pochi nanosecondi. Lo spettro della luce emessa identifica elementi chimici. Ha analizzato oltre 900.000 punti sulla superficie marziana senza contatto fisico.">ChemCam</span>
+                  (laser analisi rocce a 7 m), <span class="termine" data-bs-toggle="tooltip" data-bs-placement="top"
+                    title="SAM (Sample Analysis at Mars): laboratorio chimico che riscalda campioni fino a 1.000°C e analizza i gas con cromatografo e spettrometro di massa. Ha trovato molecole organiche complesse (tiofeni, benzene, toluene) nel suolo marziano — i mattoni chimici della vita.">SAM</span>
+                  (laboratorio chimico) e <span class="termine" data-bs-toggle="tooltip" data-bs-placement="top"
+                    title="RAD (Radiation Assessment Detector): misura radiazioni cosmiche e solari sulla superficie marziana. I dati sono usati per progettare le protezioni per gli astronauti di Artemis che andranno sulla Luna e poi su Marte.">RAD</span>
+                  (radiazioni).</p>
+                <p class="fonte-credito">Fonte: <a href="https://mars.nasa.gov/msl/" target="_blank"
+                    rel="noopener">NASA/JPL</a></p>
+              </div>
+            </div>
+            <div class="tab-pane fade p-4" id="curiosity-funzionamento">
+              <div class="modal-info-box">
+                <h5>Funzionamento</h5>
+                <p>Curiosity riceve comandi con un ritardo variabile tra <strong>4 e 24 minuti</strong> (a seconda della
+                  posizione di Terra e Marte). I comandi arrivano dal <span class="termine" data-bs-toggle="tooltip"
+                    data-bs-placement="top"
+                    title="JPL (Jet Propulsion Laboratory): il principale centro NASA per l'esplorazione robotica del Sistema Solare, gestito da Caltech a Pasadena, California. Ha guidato ogni rover marziano e la maggior parte delle sonde interplanetarie NASA.">JPL</span>
+                  tramite la <span class="termine" data-bs-toggle="tooltip" data-bs-placement="top"
+                    title="DSN (Deep Space Network): rete globale di 3 enormi stazioni di antenne (California, Spagna, Australia) con antenne da 70 m. Permette comunicazioni continue 24/7 con sonde in tutto il Sistema Solare sfruttando la rotazione terrestre.">Deep
+                    Space Network</span>. <span class="termine" data-bs-toggle="tooltip" data-bs-placement="top"
+                    title="ChemCam spara 1 impulso laser da ~5 milioni di watt per pochi nanosecond (miliardesimai di secondo). L'energia totale è piccola (come un flash fotografico) ma la potenza istantanea è enorme — abbastanza da vaporizzare un puntino di roccia a 7 metri.">ChemCam
+                    spara 5 milioni di watt per nanosecondi</span>; SAM riscalda i campioni a <strong>1.000°C</strong>
+                  per analizzare i gas.</p>
+                <p class="fonte-credito">Fonte: <a href="https://mars.nasa.gov/msl/" target="_blank"
+                    rel="noopener">NASA/JPL</a></p>
+              </div>
+            </div>
+            <div class="tab-pane fade p-4" id="curiosity-curiosita">
+              <div class="modal-info-box">
+                <h5>Curiosità</h5>
+                <ul>
+                  <li>Il 5 agosto 2022, per il decimo anniversario su Marte, Curiosity ha "suonato" <span
+                      class="termine" data-bs-toggle="tooltip" data-bs-placement="top"
+                      title="Happy Birthday via attuatori: le vibrazioni dei motori del rover producono suoni. Gli ingegneri JPL hanno programmato una sequenza che riproduce approssimativamente la melodia di Happy Birthday — la prima 'canzone' suonata su un altro pianeta.">Happy
+                      Birthday con i suoi attuatori</span>.</li>
+                  <li>Ha percorso oltre <strong>32 km</strong> su Marte — il record di distanza per un rover sul pianeta
+                    rosso.</li>
+                  <li>Le <span class="termine" data-bs-toggle="tooltip" data-bs-placement="top"
+                      title="Ruote in alluminio da 50 cm: si sono progressivamente danneggiate dalla regolite basaltica affilata come vetro. Dal 2013 gli ingegneri guidano il rover con percorsi che evitano le rocce più taglienti per rallentare il deterioramento.">ruote
+                      in alluminio</span> si sono progressivamente danneggiate a causa delle rocce affilate.</li>
+                  <li>Nel 2021 ha rilevato alti livelli di <span class="termine" data-bs-toggle="tooltip"
+                      data-bs-placement="top"
+                      title="Metano su Marte: Curiosity ha rilevato picchi di metano (21 ppb nel 2019). Il metano è interessante perché sulla Terra è prodotto principalmente da processi biologici e geologici. L'origine marziana è ancora sconosciuta — potrebbe essere geologica, ma non si esclude un'origine biologica.">metano</span>
+                    mai osservati prima su Marte — origine ancora sconosciuta.</li>
+                </ul>
+                <p class="fonte-credito">Fonte: <a href="https://mars.nasa.gov/msl/" target="_blank"
+                    rel="noopener">NASA/JPL</a></p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PERSEVERANCE + INGENUITY -->
+  <div class="modal fade" id="modal-perseverance" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-fullscreen modal-dialog-scrollable">
+      <div class="modal-content modal-missione-content">
+        <div class="modal-header modal-missione-header">
+          <h2 class="modal-title bangers-regular text-purple">🤖 Perseverance + Ingenuity</h2>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body p-0">
+          <ul class="nav nav-tabs modal-tabs" role="tablist">
+            <li class="nav-item"><button class="nav-link active" data-bs-toggle="tab"
+                data-bs-target="#perseverance-storia">📖 Storia</button></li>
+            <li class="nav-item"><button class="nav-link" data-bs-toggle="tab"
+                data-bs-target="#perseverance-costruzione">🔧 Costruzione</button></li>
+            <li class="nav-item"><button class="nav-link" data-bs-toggle="tab"
+                data-bs-target="#perseverance-funzionamento">⚙️ Funzionamento</button></li>
+            <li class="nav-item"><button class="nav-link" data-bs-toggle="tab"
+                data-bs-target="#perseverance-curiosita">💡 Curiosità</button></li>
+          </ul>
+          <div class="tab-content modal-tab-content">
+            <div class="tab-pane fade show active p-4" id="perseverance-storia">
+              <div class="modal-info-box">
+                <h5>Storia</h5>
+                <p>Perseverance atterrò nel <span class="termine" data-bs-toggle="tooltip" data-bs-placement="top"
+                    title="Cratere Jezero: cratere di 49 km che 3,5–3,8 miliardi di anni fa era un lago alimentato da un fiume. Il delta fluviale è ancora visibile dall'orbita — un ottimo posto per cercare fossili microbici, perché i sedimenti dei delta intrappolano e preservano i resti organici.">Cratere
+                    Jezero</span> il <strong>18 febbraio 2021</strong>. A bordo viaggiava <span class="termine"
+                    data-bs-toggle="tooltip" data-bs-placement="top"
+                    title="Ingenuity: piccolo elicottero di 1,8 kg con pale da 1,2 m che ruotano a 2.400 rpm (5 volte più veloci di un elicottero terrestre) per volare nell'atmosfera marziana densa solo l'1% di quella terrestre. Ha compiuto 72 voli prima di danneggiarsi nel gennaio 2024.">Ingenuity</span>,
+                  che il <strong>19 aprile 2021</strong> ha effettuato il primo volo motorizzato su un altro pianeta.
+                  Ingenuity ha completato oltre <strong>72 voli</strong> prima di danneggiarsi nel gennaio 2024.
+                  Perseverance continua raccogliendo <span class="termine" data-bs-toggle="tooltip"
+                    data-bs-placement="top"
+                    title="Campioni in tubi di titanio: 43 tubi da 15 mm di diametro. Ogni campione è raccolto con un trapano carotatore che estrae cilindri di roccia da ~12 mm. I tubi vengono sigillati ermeticamente e depositati sulla superficie per un futuro recupero. A luglio 2025 ne erano stati riempiti 33.">campioni
+                    di roccia sigillati</span> per il futuro ritorno campioni.</p>
+                <p class="fonte-credito">Fonte: <a href="https://mars.nasa.gov/mars2020/" target="_blank"
+                    rel="noopener">NASA – Mars 2020</a></p>
+              </div>
+            </div>
+            <div class="tab-pane fade p-4" id="perseverance-costruzione">
+              <div class="modal-info-box">
+                <h5>Costruzione</h5>
+                <p>Perseverance pesa ~<strong>1.025 kg</strong>. Lo strumento <span class="termine"
+                    data-bs-toggle="tooltip" data-bs-placement="top"
+                    title="MOXIE (Mars Oxygen In-Situ Resource Utilization Experiment): dimostratore di produzione di ossigeno dall'atmosfera marziana (95% CO₂) tramite elettrolisi ad alta temperatura. Ha prodotto 122 g di O₂ in test successivi — equivalente a 10 minuti di respiro per un astronauta. Prototipo per futuri sistemi industriali su Marte.">MOXIE</span>
+                  ha prodotto <span class="termine" data-bs-toggle="tooltip" data-bs-placement="top"
+                    title="Ossigeno da CO₂: la reazione CO₂ → CO + ½O₂ avviene a ~800°C tramite ossido di zirconio solido. MOXIE ha dimostrato per la prima volta la fattibilità di produrre ossigeno in loco su Marte — fondamentale sia per respirare che per propellenti di ritorno.">ossigeno
+                    dall'atmosfera marziana</span> (~95% CO₂). Ingenuity è un elicottero da <strong>1,8 kg</strong> con
+                  pale da <strong>1,2 m</strong> che ruotano a ~<strong>2.400 rpm</strong> nell'atmosfera marziana,
+                  densa solo l'1% di quella terrestre.</p>
+                <p class="fonte-credito">Fonte: <a href="https://mars.nasa.gov/mars2020/" target="_blank"
+                    rel="noopener">NASA/JPL</a></p>
+              </div>
+            </div>
+            <div class="tab-pane fade p-4" id="perseverance-funzionamento">
+              <div class="modal-info-box">
+                <h5>Funzionamento</h5>
+                <p>Il braccio robotico perfora le rocce e sigilla campioni in <span class="termine"
+                    data-bs-toggle="tooltip" data-bs-placement="top"
+                    title="43 tubi di titanio: tubi da 15 mm di diametro, sigillati con una sfera metallica che si deforma per creare una chiusura ermetica. Resistono a temperature da -130°C a +140°C e a radiazioni per decenni. I campioni di Jezero potrebbero essere i più preziosi materiali extraterrestri mai raccolti.">43
+                    tubi di titanio</span>. Il sistema <span class="termine" data-bs-toggle="tooltip"
+                    data-bs-placement="top"
+                    title="SuperCam: evoluzione di ChemCam con laser Raman aggiunto. Analizza composizione chimica, mineralogia e struttura organica delle rocce a 7 m di distanza. Il microfono di SuperCam ha registrato per la prima volta i suoni su Marte: vento, polvere e i propri movimenti.">SuperCam</span>
+                  analizza rocce a <strong>7 m</strong> con laser. Il <span class="termine" data-bs-toggle="tooltip"
+                    data-bs-placement="top"
+                    title="Microfono di Perseverance: primo microfono funzionante su Marte. Ha registrato il vento marziano (rumore sottile a causa della bassa pressione), i suoni di Ingenuity in volo (quasi inudibile), il rumore del trapano e persino il suono laser di SuperCam che colpisce le rocce.">microfono</span>
+                  ha registrato per la prima volta i suoni di Marte.</p>
+                <p class="fonte-credito">Fonte: <a href="https://mars.nasa.gov/mars2020/" target="_blank"
+                    rel="noopener">NASA/JPL</a></p>
+              </div>
+            </div>
+            <div class="tab-pane fade p-4" id="perseverance-curiosita">
+              <div class="modal-info-box">
+                <h5>Curiosità</h5>
+                <ul>
+                  <li>A bordo c'è un frammento di cavo del <strong>World Trade Center</strong> come tributo alle vittime
+                    dell'11 settembre.</li>
+                  <li><span class="termine" data-bs-toggle="tooltip" data-bs-placement="top"
+                      title="MOXIE ha prodotto 122 g di O₂ in 16 sessioni di test tra aprile 2021 e luglio 2023. Il sistema ha funzionato in tutte le stagioni marziane e a diverse ore del giorno — dimostrando la robustezza dell'approccio ISRU. Una versione industriale 200 volte più grande potrebbe produrre abbastanza O₂ per il propellente di ritorno di Starship.">MOXIE</span>
+                    ha prodotto ~<strong>122 grammi di ossigeno</strong> su Marte durante i test.</li>
+                  <li>Ingenuity trasportava un piccolo pezzo di tessuto del <span class="termine"
+                      data-bs-toggle="tooltip" data-bs-placement="top"
+                      title="Flyer dei fratelli Wright (17 dicembre 1903): il primo volo motorizzato nella storia dell'umanità, a Kitty Hawk, North Carolina. Durato 12 secondi, percorso 36,5 m. Ingenuity ha portato un pezzo del tessuto della musselina che copriva l'ala del Flyer — simbolo del primo volo motorizzato su un altro pianeta.">Flyer
+                      dei fratelli Wright (1903)</span>.</li>
+                  <li>Il nome <strong>Perseverance</strong> fu scelto da <span class="termine" data-bs-toggle="tooltip"
+                      data-bs-placement="top"
+                      title="Alexander Mather, 13 anni, di Burke, Virginia: il vincitore del concorso NASA 'Name the Rover' del 2020. La sua motivazione: 'Perseverance è la qualità che permette alle persone di continuare anche quando è difficile'. Vinse tra 28.000 proposte.">Alexander
+                      Mather, 13 anni</span>, che vinse un concorso nazionale NASA.</li>
+                </ul>
+                <p class="fonte-credito">Fonte: <a href="https://mars.nasa.gov/mars2020/" target="_blank"
+                    rel="noopener">NASA/JPL</a></p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TIANWEN-1 / ZHURONG -->
+  <div class="modal fade" id="modal-tianwen" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-fullscreen modal-dialog-scrollable">
+      <div class="modal-content modal-missione-content">
+        <div class="modal-header modal-missione-header">
+          <h2 class="modal-title bangers-regular text-purple">🚀 Tianwen-1 / Zhurong (CNSA)</h2>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body p-0">
+          <ul class="nav nav-tabs modal-tabs" role="tablist">
+            <li class="nav-item"><button class="nav-link active" data-bs-toggle="tab"
+                data-bs-target="#tianwen-storia">📖 Storia</button></li>
+            <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#tianwen-curiosita">💡
+                Curiosità</button></li>
+          </ul>
+          <div class="tab-content modal-tab-content">
+            <div class="tab-pane fade show active p-4" id="tianwen-storia">
+              <div class="modal-info-box">
+                <h5>Storia</h5>
+                <p>Tianwen-1 fu lanciata il <strong>23 luglio 2020</strong>. Il <strong>15 maggio 2021</strong> il rover
+                  <span class="termine" data-bs-toggle="tooltip" data-bs-placement="top"
+                    title="Zhurong: nome del dio del fuoco della mitologia cinese. Rover da 240 kg con 6 strumenti scientifici incluso radar di penetrazione del suolo. Ha percorso ~1,9 km in 358 sol (giorni marziani) prima di entrare in ibernazione nell'inverno 2022.">Zhurong</span>
+                  atterrò in <span class="termine" data-bs-toggle="tooltip" data-bs-placement="top"
+                    title="Utopia Planitia: la pianura marziana più grande, nel nord del pianeta. Formata probabilmente da impatti e successivi depositi di sedimenti. Viking 2 (1976) atterrò qui 45 anni prima di Zhurong. È una delle zone più piatte e sicure per l'atterraggio.">Utopia
+                    Planitia</span> — la Cina divenne il <strong>terzo paese</strong> a far atterrare un rover su Marte.
+                  Nel 2022 Zhurong entrò in <span class="termine" data-bs-toggle="tooltip" data-bs-placement="top"
+                    title="Ibernazione invernale: durante l'inverno marziano le tempeste di sabbia riducono la luce solare disponibile per i pannelli solari. Zhurong doveva ridurre i consumi fino alla primavera marziana (maggio 2023), ma non si è più riattivato — le cause sono sconosciute, probabilmente polvere accumulata sui pannelli.">ibernazione</span>
+                  e non si è più riattivato. L'<span class="termine" data-bs-toggle="tooltip" data-bs-placement="top"
+                    title="Orbiter Tianwen-1: continua a studiare Marte dall'orbita con 6 strumenti: camera ad alta risoluzione, spettrometro, altimetro e rilevatore di plasma. Fornisce anche copertura di comunicazione relay per future missioni cinesi su Marte.">orbiter
+                    Tianwen-1</span> continua a raccogliere dati.</p>
+                <p class="fonte-credito">Fonte: <a href="https://www.cnsa.gov.cn/" target="_blank"
+                    rel="noopener">CNSA</a></p>
+              </div>
+            </div>
+            <div class="tab-pane fade p-4" id="tianwen-curiosita">
+              <div class="modal-info-box">
+                <h5>Curiosità</h5>
+                <ul>
+                  <li>Tianwen-1 realizzò <span class="termine" data-bs-toggle="tooltip" data-bs-placement="top"
+                      title="Orbita + atterraggio + rover al primo tentativo: nessuna altra nazione aveva mai realizzato tutti e tre i passi nella stessa missione al primo tentativo. NASA ci era riuscita con Viking (1976) ma in due missioni separate. Gli USA impiegarono 4 missioni separate prima di far atterrare un rover (Sojourner con Pathfinder nel 1997).">orbita,
+                      atterraggio e rover nello stesso progetto e al primo tentativo</span>.</li>
+                  <li>Il nome <span class="termine" data-bs-toggle="tooltip" data-bs-placement="top"
+                      title="Tianwen: 'Domande al cielo' — titolo del lungo poema epico del poeta Qu Yuan (340–278 a.C.) che pone 172 domande sulla natura dell'universo. Scelto per il programma marziano cinese come simbolo della curiosità scientifica millenaria cinese.">Tianwen</span>
+                    significa "Domande al cielo" ed è ispirato al poeta <strong>Qu Yuan</strong> (340–278 a.C.).</li>
+                  <li>Il radar di Zhurong ha individuato possibili depositi di <span class="termine"
+                      data-bs-toggle="tooltip" data-bs-placement="top"
+                      title="Ghiaccio a 80 m di profondità in Utopia Planitia: il radar ROPRES di Zhurong ha rilevato strutture compatibili con ghiaccio o sedimenti polari a 10-80 m di profondità. Se confermato, sarebbe una riserva enorme di acqua utilizzabile per future missioni umane.">ghiaccio
+                      fino a 80 metri di profondità</span>.</li>
+                  <li>La Cina ha già pianificato <span class="termine" data-bs-toggle="tooltip" data-bs-placement="top"
+                      title="Tianwen-3 (2028): missione di ritorno campioni da Marte. Composta da lander con ascent vehicle e orbiter di rientro. Potrebbe riportare campioni marziani prima di qualsiasi alternativa occidentale, dato il blocco del programma MSR NASA.">Tianwen-3</span>,
+                    che dovrebbe riportare campioni da Marte entro il <strong>2031</strong>.</li>
+                </ul>
+                <p class="fonte-credito">Fonte: <a href="https://www.cnsa.gov.cn/" target="_blank" rel="noopener">CNSA /
+                    Wikipedia</a></p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PARKER SOLAR PROBE -->
+  <div class="modal fade" id="modal-parker" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-fullscreen modal-dialog-scrollable">
+      <div class="modal-content modal-missione-content">
+        <div class="modal-header modal-missione-header">
+          <h2 class="modal-title bangers-regular text-purple">☀️ Parker Solar Probe</h2>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body p-0">
+          <ul class="nav nav-tabs modal-tabs" role="tablist">
+            <li class="nav-item"><button class="nav-link active" data-bs-toggle="tab" data-bs-target="#parker-storia">📖
+                Storia</button></li>
+            <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#parker-costruzione">🔧
+                Costruzione</button></li>
+            <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#parker-funzionamento">⚙️
+                Funzionamento</button></li>
+            <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#parker-curiosita">💡
+                Curiosità</button></li>
+          </ul>
+          <div class="tab-content modal-tab-content">
+            <div class="tab-pane fade show active p-4" id="parker-storia">
+              <div class="modal-info-box">
+                <h5>Storia</h5>
+                <p>La Parker Solar Probe fu lanciata il <strong>12 agosto 2018</strong>. Il <strong>24 dicembre
+                    2024</strong> ha raggiunto il suo <span class="termine" data-bs-toggle="tooltip"
+                    data-bs-placement="top"
+                    title="Perielio: il punto di massima vicinanza al Sole lungo un'orbita ellittica. Il perielio record di Parker del 24 dicembre 2024 a 6,2 milioni di km equivale a essere 9 volte più vicino al Sole di Mercurio. Le prossime orbite si avvicineranno ulteriormente.">perielio
+                    record</span>: ~<strong>6,2 milioni di km</strong> dalla superficie solare, attraversando la <span
+                    class="termine" data-bs-toggle="tooltip" data-bs-placement="top"
+                    title="Corona solare: l'atmosfera esterna del Sole, visibile durante le eclissi come un alone luminoso. Ha una temperatura di 1-3 milioni di K — paradossalmente molto più calda della fotosfera (5.800 K). Parker è la prima sonda a entrare fisicamente nella corona solare e ad effettuarne misurazioni dirette.">corona
+                    solare</span>. Ha raggiunto <strong>430.000 km/h</strong> — l'oggetto più veloce mai costruito
+                  dall'uomo. Ha rivoluzionato la comprensione del <span class="termine" data-bs-toggle="tooltip"
+                    data-bs-placement="top"
+                    title="Vento solare: flusso di particelle cariche (protoni, elettroni, ioni) emesso dal Sole a 400–800 km/s. Causa le aurore boreali, influenza le comunicazioni radio e può danneggiare i satelliti durante le tempeste. Parker studia dove e come queste particelle vengono accelerate.">vento
+                    solare</span> scoprendo i <span class="termine" data-bs-toggle="tooltip" data-bs-placement="top"
+                    title="Switchbacks: bruschi cambiamenti a 180° nella direzione del campo magnetico del vento solare, scoperti da Parker nel 2019. La loro causa è ancora dibattuta — potrebbero essere onde di Alfvén ripiegate, eruzioni coronali o strutture della corona. Sembrano contribuire all'accelerazione del vento solare.">switchbacks</span>.
+                </p>
+                <p class="fonte-credito">Fonte: <a href="https://science.nasa.gov/mission/parker-solar-probe/"
+                    target="_blank" rel="noopener">NASA – Parker Solar Probe</a></p>
+              </div>
+            </div>
+            <div class="tab-pane fade p-4" id="parker-costruzione">
+              <div class="modal-info-box">
+                <h5>Costruzione</h5>
+                <p>La sonda pesa ~<strong>685 kg</strong>, costruita dal <span class="termine" data-bs-toggle="tooltip"
+                    data-bs-placement="top"
+                    title="APL (Johns Hopkins Applied Physics Laboratory): centro di ricerca applicata dell'Università Johns Hopkins. Ha costruito anche New Horizons (Plutone), Van Allen Probes e MESSENGER (Mercurio). Gestisce la missione Parker dal suo Mission Operations Center.">Johns
+                    Hopkins APL</span>. Il componente chiave è il <span class="termine" data-bs-toggle="tooltip"
+                    data-bs-placement="top"
+                    title="TPS (Thermal Protection System): scudo termico di 11,5 cm in schiuma di carbonio (CFOAM) + strato esterno di ceramica bianca. A 6,2 milioni di km dal Sole lo scudo raggiunge 1.377°C, mentre gli strumenti dietro rimangono a soli 29°C grazie all'ombra. La differenza è possibile perché nel vuoto non c'è convezione.">TPS</span>
+                  (scudo termico in schiuma di carbonio, 11,5 cm, 1.377°C). La sonda usa <strong>7 sorvoli
+                    gravitazionali di Venere</strong> per avvicinarsi progressivamente. I 4 strumenti: <span
+                    class="termine" data-bs-toggle="tooltip" data-bs-placement="top"
+                    title="FIELDS: misura campi elettrici e magnetici nella corona con risoluzione temporale altissima. Ha scoperto che il campo magnetico vicino al Sole è molto più strutturato e dinamico di quanto previsto dalla teoria.">FIELDS</span>,
+                  <span class="termine" data-bs-toggle="tooltip" data-bs-placement="top"
+                    title="SWEAP (Solar Wind Electrons Alphas and Protons): raccoglie fisicamente le particelle del vento solare — protoni, elettroni e ioni di elio — misurando velocità, temperatura e densità. È la prima misura diretta del plasma coronale dall'interno.">SWEAP</span>,
+                  <span class="termine" data-bs-toggle="tooltip" data-bs-placement="top"
+                    title="IS☉IS (Integrated Science Investigation of the Sun): misura le particelle energetiche (elettroni, protoni, ioni pesanti) accelerate nelle eruzioni solari. Essenziale per capire i rischi di radiazione per astronauti durante tempeste solari.">IS☉IS</span>
+                  e <span class="termine" data-bs-toggle="tooltip" data-bs-placement="top"
+                    title="WISPR (Wide-field Imager for Solar Probe): l'unico strumento di imaging di Parker. Fotografa la corona solare dall'interno — strutture che dalla Terra vediamo solo durante le eclissi. Ha ripreso le prime immagini di un CME dall'interno, mai viste prima.">WISPR</span>.
+                </p>
+                <p class="fonte-credito">Fonte: <a href="https://science.nasa.gov/mission/parker-solar-probe/"
+                    target="_blank" rel="noopener">NASA / APL</a></p>
+              </div>
+            </div>
+            <div class="tab-pane fade p-4" id="parker-funzionamento">
+              <div class="modal-info-box">
+                <h5>Funzionamento</h5>
+                <p>Durante i <span class="termine" data-bs-toggle="tooltip" data-bs-placement="top"
+                    title="Perielio: il punto più vicino al Sole dell'orbita. Durante i perieli la sonda opera in autonomia completa per ~11 giorni: le comunicazioni radio sono impossibili perché la sonda è dietro il Sole rispetto alla Terra, e il TPS deve essere sempre orientato verso il Sole.">perieli</span>
+                  la comunicazione con la Terra è impossibile: la sonda opera in modo <strong>completamente
+                    autonomo</strong>. <span class="termine" data-bs-toggle="tooltip" data-bs-placement="top"
+                    title="WISPR cattura immagini della corona dall'interno che normalmente vediamo solo durante le eclissi solari totali. Ha fotografato per la prima volta una CME (Coronal Mass Ejection) dall'interno mentre la sonda ci passava attraverso — in aprile 2021, mentre sfruttava l'assistenza gravitazionale di Venere.">WISPR
+                    cattura immagini della corona dall'interno</span>, mai realizzato prima. La missione continuerà
+                  almeno fino al <strong>2030</strong> con orbite sempre più ravvicinate.</p>
+                <p class="fonte-credito">Fonte: <a href="https://science.nasa.gov/mission/parker-solar-probe/"
+                    target="_blank" rel="noopener">NASA</a></p>
+              </div>
+            </div>
+            <div class="tab-pane fade p-4" id="parker-curiosita">
+              <div class="modal-info-box">
+                <h5>Curiosità</h5>
+                <ul>
+                  <li>È il primo veicolo umano ad aver attraversato fisicamente la <span class="termine"
+                      data-bs-toggle="tooltip" data-bs-placement="top"
+                      title="Corona solare: L'attraversamento fisico fu confermato il 28 aprile 2021 quando Parker entrò nella corona per 3 ore, misurandone direttamente il plasma — temperature di milioni di K, ma densità così bassa che la sonda non si scalda dall'interno.">corona
+                      solare</span>.</li>
+                  <li>A <strong>430.000 km/h</strong> potrebbe coprire la distanza <span class="termine"
+                      data-bs-toggle="tooltip" data-bs-placement="top"
+                      title="Terra–Luna in ~54 secondi: la distanza media Terra-Luna è 384.400 km. A 430.000 km/h = 119 km/s, il viaggio durerebbe 384.400 / 119 ≈ 3.230 secondi ≈ 54 minuti (non secondi come spesso riportato). In 54 secondi a quella velocità percorrerebbe ~6.400 km.">Terra–Luna
+                      in circa 54 minuti</span>.</li>
+                  <li>A bordo c'è un microchip con oltre <strong>1,1 milioni di nomi</strong> di persone che hanno
+                    partecipato al programma NASA.</li>
+                  <li>Prende il nome dal fisico <span class="termine" data-bs-toggle="tooltip" data-bs-placement="top"
+                      title="Eugene Parker (1927–2022): fisico dell'Università di Chicago che nel 1958 teorizzò l'esistenza del vento solare in un articolo inizialmente rifiutato dai revisori. La comunità scientifica era scettica, ma le missioni spaziali degli anni '60 lo confermarono. Parker è stata la prima sonda NASA nominata in onore di uno scienziato ancora in vita al momento del lancio.">Eugene
+                      Parker</span>, che nel 1958 teorizzò il vento solare.</li>
+                </ul>
+                <p class="fonte-credito">Fonte: <a href="https://science.nasa.gov/mission/parker-solar-probe/"
+                    target="_blank" rel="noopener">NASA / APL</a></p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- JAMES WEBB SPACE TELESCOPE -->
+  <div class="modal fade" id="modal-jwst" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-fullscreen modal-dialog-scrollable">
+      <div class="modal-content modal-missione-content">
+        <div class="modal-header modal-missione-header">
+          <h2 class="modal-title bangers-regular text-purple">🔭 James Webb Space Telescope</h2>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body p-0">
+          <ul class="nav nav-tabs modal-tabs" role="tablist">
+            <li class="nav-item"><button class="nav-link active" data-bs-toggle="tab" data-bs-target="#webb-storia">📖
+                Storia</button></li>
+            <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#webb-costruzione">🔧
+                Costruzione</button></li>
+            <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#webb-funzionamento">⚙️
+                Funzionamento</button></li>
+            <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#webb-curiosita">💡
+                Curiosità</button></li>
+          </ul>
+          <div class="tab-content modal-tab-content">
+            <div class="tab-pane fade show active p-4" id="webb-storia">
+              <div class="modal-info-box">
+                <h5>Storia</h5>
+                <p>Il <strong>JWST</strong> fu lanciato il <strong>25 dicembre 2021</strong> dopo 25 anni di sviluppo e
+                  ~<strong>10 miliardi di dollari</strong> di costo. Operativo da luglio 2022, ha osservato galassie
+                  formatesi appena <strong>300 milioni di anni dopo il Big Bang</strong> e analizzato <span
+                    class="termine" data-bs-toggle="tooltip" data-bs-placement="top"
+                    title="Atmosfere di esopianeti: JWST usa la spettroscopia di transito — quando il pianeta passa davanti alla sua stella, la luce filtra attraverso l'atmosfera. JWST ha rilevato CO₂ in WASP-39b (2022), vapore acqueo e metano in K2-18b (2023), e sulfuro di dimetile (DMS) — una molecola biologica sulla Terra — nello stesso pianeta.">atmosfere
+                    di esopianeti</span> (CO₂, vapore acqueo, metano). Grazie al carburante rimasto, potrebbe operare
+                  per <strong>oltre 20 anni</strong>.</p>
+                <p class="fonte-credito">Fonte: <a href="https://webb.nasa.gov/" target="_blank" rel="noopener">NASA /
+                    ESA / CSA – Webb</a></p>
+              </div>
+            </div>
+            <div class="tab-pane fade p-4" id="webb-costruzione">
+              <div class="modal-info-box">
+                <h5>Costruzione</h5>
+                <p>Webb ha uno <span class="termine" data-bs-toggle="tooltip" data-bs-placement="top"
+                    title="Specchio primario di 6,5 m: composto da 18 segmenti esagonali di berillio rivestiti con un sottile strato d'oro (0,1 μm). L'oro riflette meglio nell'infrarosso rispetto all'alluminio usato da Hubble. Ogni segmento è controllato da attuatori che correggono la forma con precisione nanometrica.">specchio
+                    primario di 6,5 m</span> in 18 segmenti di berillio dorato. È stato <span class="termine"
+                    data-bs-toggle="tooltip" data-bs-placement="top"
+                    title="Dispiegamento in 344 passaggi: il telescopio era ripiegato come un origami per entrare nel fairing del razzo. I 344 passaggi critici includevano: aprire lo scudo solare a 5 strati, dispiegare i pannelli solari, stendere il parasole secondario, ruotare e bloccare i due bracci laterali dello specchio. Ogni passaggio doveva riuscire — un singolo fallimento avrebbe distrutto la missione.">ripiegato
+                    durante il lancio e dispiegato nello spazio in 344 passaggi critici</span> in 14 giorni. Il <span
+                    class="termine" data-bs-toggle="tooltip" data-bs-placement="top"
+                    title="Scudo solare: 5 strati di Kapton (poliimmide) sottili come un capello, grandi come un campo da tennis (21×14 m). La faccia calda (verso il Sole) raggiunge +85°C, quella fredda (verso lo spazio) scende a -233°C. Gli strumenti funzionano a -233°C per essere sensibili all'infrarosso lontano senza essere disturbati dal calore proprio.">scudo
+                    solare grande come un campo da tennis</span> mantiene gli strumenti a -233°C. Osserva principalmente
+                  nello <span class="termine" data-bs-toggle="tooltip" data-bs-placement="top"
+                    title="Spettro infrarosso: radiazione elettromagnetica con lunghezza d'onda maggiore del visibile (>700 nm). Permette di vedere attraverso la polvere cosmica che blocca la luce visibile, e di rilevare il redshift delle galassie lontanissime la cui luce si è spostata nell'infrarosso durante il viaggio cosmologico.">spettro
+                    infrarosso</span>.</p>
+                <p class="fonte-credito">Fonte: <a href="https://webb.nasa.gov/" target="_blank" rel="noopener">NASA /
+                    ESA / CSA</a></p>
+              </div>
+            </div>
+            <div class="tab-pane fade p-4" id="webb-funzionamento">
+              <div class="modal-info-box">
+                <h5>Funzionamento</h5>
+                <p>Webb orbita attorno al <span class="termine" data-bs-toggle="tooltip" data-bs-placement="top"
+                    title="Punto di Lagrange L2: posizione a 1,5 milioni di km dalla Terra nella direzione opposta al Sole. In questo punto la gravità di Sole e Terra si bilanciano permettendo alla sonda di orbitare sincronicamente con la Terra. JWST, GAIA e WMAP/Planck operano qui. Da L2 lo scudo solare mantiene sempre Sole, Terra e Luna dalla stessa parte.">punto
+                    di Lagrange L2</span>, a ~<strong>1,5 milioni di km</strong>. I 4 strumenti: <span class="termine"
+                    data-bs-toggle="tooltip" data-bs-placement="top"
+                    title="NIRCam (Near Infrared Camera): la 'macchina fotografica' principale di Webb. Copre 0,6–5 μm, con risoluzione simile a HST ma in infrarosso. Ha prodotto le prime immagini pubbliche nel luglio 2022 — tra cui il campo profondo più dettagliato mai realizzato.">NIRCam</span>,
+                  <span class="termine" data-bs-toggle="tooltip" data-bs-placement="top"
+                    title="NIRSpec (Near Infrared Spectrograph): può analizzare lo spettro di 100 oggetti simultaneamente (MOS mode) tramite uno specchio con 250.000 micro-otturatori programmabili. Fondamentale per studiare composizione chimica di centinaia di galassie in parallelo.">NIRSpec</span>
+                  (100 oggetti contemporaneamente), <span class="termine" data-bs-toggle="tooltip"
+                    data-bs-placement="top"
+                    title="MIRI (Mid-Infrared Instrument): copre 5–28 μm, l'infrarosso medio. Deve essere raffreddato attivamente a -266°C con un criocooler. Vede attraverso le nubi di polvere opache al NIRCam e osserva le stelle più giovani nei dischi protoplanetari.">MIRI</span>
+                  e FGS/NIRISS. I dati sono resi disponibili gratuitamente alla comunità scientifica.</p>
+                <p class="fonte-credito">Fonte: <a href="https://webb.nasa.gov/" target="_blank" rel="noopener">NASA</a>
+                </p>
+              </div>
+            </div>
+            <div class="tab-pane fade p-4" id="webb-curiosita">
+              <div class="modal-info-box">
+                <h5>Curiosità</h5>
+                <ul>
+                  <li>Il dispiegamento fu definito <span class="termine" data-bs-toggle="tooltip"
+                      data-bs-placement="top"
+                      title="'Le due settimane più stressanti nella storia dell'astronomia': l'ingegnere capo Greg Robinson disse questo in conferenza stampa durante il dispiegamento (25 dicembre 2021 – 8 gennaio 2022). Ogni giorno un passo diverso, ognuno irrecuperabile in caso di guasto.">«le
+                      due settimane più stressanti nella storia dell'astronomia»</span>.</li>
+                  <li>Webb ha scoperto galassie primordiali così massicce da mettere in discussione alcuni <span
+                      class="termine" data-bs-toggle="tooltip" data-bs-placement="top"
+                      title="Modelli cosmologici standard (ΛCDM): il modello più accettato della cosmologia, che prevede che le galassie crescano lentamente per accumulazione di materia. JWST ha trovato galassie massive a soli 300-600 milioni di anni dal Big Bang — troppo grandi troppo presto per il modello standard. Potrebbero indicare una formazione stellare iniziale più efficiente del previsto.">modelli
+                      cosmologici</span>.</li>
+                  <li>Nel 2023 ha trovato in K2-18b possibili tracce di <span class="termine" data-bs-toggle="tooltip"
+                      data-bs-placement="top"
+                      title="Dimetil solfuro (DMS, (CH₃)₂S): sulla Terra è prodotto esclusivamente da plancton marino durante la fotosintesi — nessun processo geologico noto lo produce. La presenza in K2-18b (pianeta 'Hycean' a 120 anni luce con oceano d'acqua liquida) è intrigante ma non conclusiva. Sono necessarie ulteriori osservazioni.">dimetil
+                      solfuro</span>, una molecola associata alla vita sulla Terra.</li>
+                  <li>La sua sensibilità è tale che potrebbe rilevare il calore di un <span class="termine"
+                      data-bs-toggle="tooltip" data-bs-placement="top"
+                      title="Bombo a decine di chilometri: esempio usato dalla NASA per illustrare la sensibilità di MIRI. Un bombo produce ~1 nanowatt di calore — Webb potrebbe teoricamente rilevarlo dalla distanza specificata. L'esempio illustra la sensibilità di MIRI agli infrarossi medi.">bombo
+                      a decine di chilometri di distanza</span>.</li>
+                </ul>
+                <p class="fonte-credito">Fonte: <a href="https://webb.nasa.gov/" target="_blank" rel="noopener">NASA /
+                    ESA / CSA</a></p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TESS & GAIA -->
+  <div class="modal fade" id="modal-tess" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-fullscreen modal-dialog-scrollable">
+      <div class="modal-content modal-missione-content">
+        <div class="modal-header modal-missione-header">
+          <h2 class="modal-title bangers-regular text-purple">🌟 TESS & Gaia</h2>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body p-0">
+          <ul class="nav nav-tabs modal-tabs" role="tablist">
+            <li class="nav-item"><button class="nav-link active" data-bs-toggle="tab"
+                data-bs-target="#tessgaia-storia">📖 Storia</button></li>
+            <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#tessgaia-curiosita">💡
+                Curiosità</button></li>
+          </ul>
+          <div class="tab-content modal-tab-content">
+            <div class="tab-pane fade show active p-4" id="tessgaia-storia">
+              <div class="modal-info-box">
+                <h5>Storia</h5>
+                <p><span class="termine" data-bs-toggle="tooltip" data-bs-placement="top"
+                    title="TESS (Transiting Exoplanet Survey Satellite): lanciato da NASA nel 2018. Monitora ~400.000 stelle nelle vicinanze del Sole cercando piccole diminuzioni di luminosità (metodo del transito) causate da pianeti che passano davanti. Ha trovato oltre 7.000 candidati esopianeti e confermato centinaia di nuovi mondi.">TESS</span>
+                  (NASA, 2018) cerca <span class="termine" data-bs-toggle="tooltip" data-bs-placement="top"
+                    title="Esopianeti tramite il transito: quando un pianeta passa davanti alla sua stella, la luminosità cala leggermente (tipicamente 0,01-1%). TESS misura questa variazione. Il calo della durata del transito permette di calcolare il periodo orbitale; la profondità del calo fornisce il rapporto tra i raggi pianeta/stella.">esopianeti
+                    via transito</span>, individuando oltre <strong>7.000 candidati</strong>, alcuni nella <span
+                    class="termine" data-bs-toggle="tooltip" data-bs-placement="top"
+                    title="Zona abitabile (o 'zona di Goldilocks'): la fascia di distanza da una stella dove la temperatura superficiale di un pianeta con atmosfera simile alla Terra permetterebbe acqua liquida. Non troppo caldo (Venere), non troppo freddo (Marte) — proprio giusto (Terra). Varia con la luminosità della stella.">zona
+                    abitabile</span>. <span class="termine" data-bs-toggle="tooltip" data-bs-placement="top"
+                    title="Gaia (ESA, 2013): in orbita al punto L2 come JWST. Ha misurato con precisione microarcosecondo la posizione e il moto proprio di 1,8 miliardi di stelle — sufficiente per rilevare lo spostamento angolare di una moneta da 1 euro posta sulla Luna vista dalla Terra. I dati DR3 (2022) includono velocità radiali, composizioni chimiche e variabilità.">Gaia</span>
+                  (ESA, 2013) ha catalogato <strong>1,8 miliardi di stelle</strong> in 3D con precisione microscopica,
+                  trasformando la comprensione della struttura della nostra galassia.</p>
+                <p class="fonte-credito">Fonte: <a href="https://tess.mit.edu/" target="_blank" rel="noopener">NASA –
+                    TESS</a> · <a href="https://www.esa.int/Science_Exploration/Space_Science/Gaia" target="_blank"
+                    rel="noopener">ESA – Gaia</a></p>
+              </div>
+            </div>
+            <div class="tab-pane fade p-4" id="tessgaia-curiosita">
+              <div class="modal-info-box">
+                <h5>Curiosità</h5>
+                <ul>
+                  <li>TESS copre circa <strong>l'85% del cielo</strong> in due anni — campo di osservazione enormemente
+                    superiore a Kepler.</li>
+                  <li>Gaia misura le distanze stellari con una precisione paragonabile a <span class="termine"
+                      data-bs-toggle="tooltip" data-bs-placement="top"
+                      title="Capello da 500 km: Gaia misura angoli fino a 7 microarcosecondi — 1/7 del milionesimo di grado. Equivale a misurare lo spostamento di un euro posto sulla Luna con una risoluzione paragonabile allo spessore di un capello (0,07 mm) visto da 500 km di distanza. Questa precisione permette di misurare distanze fino a 30.000 anni luce.">misurare
+                      lo spessore di un capello da 500 km</span>.</li>
+                  <li>Nel 2020 TESS ha scoperto <span class="termine" data-bs-toggle="tooltip" data-bs-placement="top"
+                      title="TOI 700 d: pianeta di dimensioni terrestri in orbita nella zona abitabile della nana rossa TOI 700 a ~100 anni luce nella costellazione del Dorado. Radius ~1,1 R⊕, periodo 37 giorni. Nel 2023 JWST ne ha iniziato lo studio atmosferico — uno degli obiettivi principali del telescopio.">TOI
+                      700 d</span>, un pianeta simile alla Terra nella zona abitabile a ~100 anni luce.</li>
+                  <li>I dati di Gaia hanno rivelato che la Via Lattea ha <span class="termine" data-bs-toggle="tooltip"
+                      data-bs-placement="top"
+                      title="Galassie inglobate dalla Via Lattea: Gaia ha identificato la 'Salsiccia di Gaia' — i resti di una galassia (Enceladus/Sausage) inglobata 10 miliardi di anni fa. Le stelle di questa galassia hanno composizioni chimiche e orbite distinte dalle stelle native della Via Lattea.">inglobato
+                      altre galassie</span> nel corso della sua storia, con il principale evento ~10 miliardi di anni
+                    fa.</li>
+                </ul>
+                <p class="fonte-credito">Fonte: <a href="https://tess.mit.edu/" target="_blank" rel="noopener">NASA /
+                    MIT</a> · <a href="https://www.esa.int/Science_Exploration/Space_Science/Gaia" target="_blank"
+                    rel="noopener">ESA</a></p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- JUNO -->
+  <div class="modal fade" id="modal-juno" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-fullscreen modal-dialog-scrollable">
+      <div class="modal-content modal-missione-content">
+        <div class="modal-header modal-missione-header">
+          <h2 class="modal-title bangers-regular text-purple">🪐 Juno (Giove)</h2>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body p-0">
+          <ul class="nav nav-tabs modal-tabs" role="tablist">
+            <li class="nav-item"><button class="nav-link active" data-bs-toggle="tab" data-bs-target="#juno-storia">📖
+                Storia</button></li>
+            <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#juno-costruzione">🔧
+                Costruzione</button></li>
+            <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#juno-curiosita">💡
+                Curiosità</button></li>
+          </ul>
+          <div class="tab-content modal-tab-content">
+            <div class="tab-pane fade show active p-4" id="juno-storia">
+              <div class="modal-info-box">
+                <h5>Storia</h5>
+                <p>Juno entrò in orbita attorno a Giove il <strong>4 luglio 2016</strong> con la prima <span
+                    class="termine" data-bs-toggle="tooltip" data-bs-placement="top"
+                    title="Orbita polare: Juno orbita da polo a polo invece che lungo l'equatore come le sonde precedenti. Questo permette di osservare i poli gioviani — mai fotografati da vicino prima — e di raccogliere dati sul campo magnetico e sulla composizione delle fasce di Giove in tutte le latitudini.">orbita
+                    polare</span>. Ha completato oltre <strong>35 orbite scientifiche</strong> e ha sorvolato da vicino
+                  <span class="termine" data-bs-toggle="tooltip" data-bs-placement="top"
+                    title="Ganimede (giugno 2021): Juno si avvicinò a soli 1.038 km da Ganimede — il più vicino che una sonda si fosse avvicinata dalla missione Galileo nel 2000. Ha ottenuto immagini dettagliate della superficie ghiacciata e dati sul campo magnetico.">Ganimede</span>
+                  (2021), <span class="termine" data-bs-toggle="tooltip" data-bs-placement="top"
+                    title="Europa (settembre 2022): Juno si avvicinò a soli 352 km da Europa — il sorvolo più ravvicinato dai tempi di Galileo (2000). Ha rilevato variazioni del campo magnetico indotte dall'oceano sottostante e fotografato dettagli della superficie ghiacciata ad alta risoluzione.">Europa</span>
+                  (2022) e <span class="termine" data-bs-toggle="tooltip" data-bs-placement="top"
+                    title="Io (2023–2024): Juno ha effettuato più sorvoli di Io a ~1.500 km, fotografando eruzioni vulcaniche attive ad alta risoluzione. Io ha oltre 400 vulcani attivi alimentati dalle forze mareali di Giove — Juno ne ha fotografati diversi in eruzione in tempo reale.">Io</span>
+                  (2023–2024), fotografando eruzioni vulcaniche da ~1.500 km.</p>
+                <p class="fonte-credito">Fonte: <a href="https://www.nasa.gov/mission/juno/" target="_blank"
+                    rel="noopener">NASA – Juno</a></p>
+              </div>
+            </div>
+            <div class="tab-pane fade p-4" id="juno-costruzione">
+              <div class="modal-info-box">
+                <h5>Costruzione</h5>
+                <p>Juno pesa ~<strong>3.625 kg</strong> ed è la prima sonda alimentata solo da <span class="termine"
+                    data-bs-toggle="tooltip" data-bs-placement="top"
+                    title="Pannelli solari a 5,2 UA: Juno ha tre pannelli da ~9 m ciascuno. A Giove la luce solare è 27 volte più debole che sulla Terra — i pannelli producono solo ~486 W. Nessuna sonda precedente aveva usato soli pannelli solari così lontano dal Sole (in genere si usano RTG come Cassini e Galileo).">pannelli
+                    solari</span> a così grande distanza (~5,2 UA). L'elettronica è protetta da una <span
+                    class="termine" data-bs-toggle="tooltip" data-bs-placement="top"
+                    title="Cassaforte di titanio di Juno: scudo schermato in titanio da 1 cm che protegge i computer e l'elettronica dalle radiazioni intense di Giove. Giove ha le fasce di Van Allen più intense del Sistema Solare — 20 milioni di volte più intense di quelle terrestri. Senza schermo, l'elettronica sarebbe danneggiata in pochi orbite.">cassaforte
+                    di titanio</span> dalle radiazioni di Giove. Include <span class="termine" data-bs-toggle="tooltip"
+                    data-bs-placement="top"
+                    title="JunoCam: telecamera progettata per outreach educativo e pubblico — le sue immagini sono rilasciate ai citizen scientists che le rielaborano. Ha prodotto alcune delle immagini più spettacolari di Giove, Io ed Europa mai realizzate.">JunoCam</span>
+                  (pubblica), <span class="termine" data-bs-toggle="tooltip" data-bs-placement="top"
+                    title="JIRAM (Jovian InfraRed Auroral Mapper): strumento italiano (INAF/ASI). Mappa le aurore polari gioviane nell'infrarosso e studia la composizione dell'atmosfera. Ha fotografato per la prima volta i poli di Giove in dettaglio, rivelando i cicloni polari.">JIRAM</span>
+                  (infrarosso, strumento italiano) e strumenti per <span class="termine" data-bs-toggle="tooltip"
+                    data-bs-placement="top"
+                    title="Campo magnetico di Giove: il più intenso del Sistema Solare (10 volte più forte di quello terrestre). Juno ha scoperto che il campo non è un semplice dipolo come si pensava, ma ha una struttura complessa generata a diverse profondità nell'interno gioviano.">campo
+                    magnetico e atmosfera</span>.</p>
+                <p class="fonte-credito">Fonte: <a href="https://www.nasa.gov/mission/juno/" target="_blank"
+                    rel="noopener">NASA / JPL</a></p>
+              </div>
+            </div>
+            <div class="tab-pane fade p-4" id="juno-curiosita">
+              <div class="modal-info-box">
+                <h5>Curiosità</h5>
+                <ul>
+                  <li>Le immagini di <span class="termine" data-bs-toggle="tooltip" data-bs-placement="top"
+                      title="JunoCam citizen scientists: le immagini raw di JunoCam sono pubblicate online. Centinaia di citizen scientists le rielaborano aggiustando colori, contrasto e dettagli. Molte delle immagini più famose di Giove sono state create da appassionati come Gerald Eichstädt, Kevin Gill e altri.">JunoCam</span>
+                    sono pubbliche: citizen scientists creano le immagini più spettacolari.</li>
+                  <li>Juno ha scoperto enormi <span class="termine" data-bs-toggle="tooltip" data-bs-placement="top"
+                      title="Cicloni polari: al polo nord di Giove c'è un ciclone centrale circondato da 8 cicloni più piccoli, disposti in un ottagono regolare. Al polo sud un ciclone centrale con 5 satelliti in pentagono. Strutture mai viste prima su altri pianeti, stabili da anni — il meccanismo di stabilizzazione è ancora studiato.">cicloni
+                      polari</span> stabili a forma di pentagono e ottagono — mai visti prima.</li>
+                  <li>I dati gravitazionali suggeriscono che Giove possiede un <span class="termine"
+                      data-bs-toggle="tooltip" data-bs-placement="top"
+                      title="Nucleo diffuso: invece di un nucleo compatto e separato, Giove potrebbe avere un nucleo 'fuzzy' (diffuso) di elementi pesanti (ferro, roccia) mescolati con l'idrogeno metallico, esteso per quasi metà del raggio. Questo sfida i modelli di formazione planetaria che prevedevano un nucleo compatto.">«nucleo
+                      diffuso»</span> esteso per quasi metà del raggio del pianeta.</li>
+                  <li>I sorvoli di <span class="termine" data-bs-toggle="tooltip" data-bs-placement="top"
+                      title="Io: luna di Giove con oltre 400 vulcani attivi — più di qualsiasi altro corpo del Sistema Solare. Alimentati dal riscaldamento mareale di Giove (4 volte più intenso della Luna sulla Terra). Juno ha fotografato eruzioni attive a ~1.500 km di quota nel 2023–2024, rivelando fontane di lava a centinaia di km di altezza.">Io</span>
+                    nel 2023–2024 hanno prodotto le immagini più dettagliate mai ottenute delle sue eruzioni.</li>
+                </ul>
+                <p class="fonte-credito">Fonte: <a href="https://www.nasa.gov/mission/juno/" target="_blank"
+                    rel="noopener">NASA / JPL</a></p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BEPICOLOMBO -->
+  <div class="modal fade" id="modal-bepi" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-fullscreen modal-dialog-scrollable">
+      <div class="modal-content modal-missione-content">
+        <div class="modal-header modal-missione-header">
+          <h2 class="modal-title bangers-regular text-purple">☿ BepiColombo (ESA/JAXA)</h2>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body p-0">
+          <ul class="nav nav-tabs modal-tabs" role="tablist">
+            <li class="nav-item"><button class="nav-link active" data-bs-toggle="tab" data-bs-target="#bepi-storia">📖
+                Storia</button></li>
+            <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#bepi-costruzione">🔧
+                Costruzione</button></li>
+            <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#bepi-curiosita">💡
+                Curiosità</button></li>
+          </ul>
+          <div class="tab-content modal-tab-content">
+            <div class="tab-pane fade show active p-4" id="bepi-storia">
+              <div class="modal-info-box">
+                <h5>Storia</h5>
+                <p><strong>BepiColombo</strong> (ESA/JAXA) fu lanciata il <strong>20 ottobre 2018</strong>. L'arrivo in
+                  orbita è previsto per <strong>dicembre 2026</strong>. Il viaggio di 7 anni copre ~<strong>9 miliardi
+                    di km</strong> con <strong>9 assistenze gravitazionali</strong> (1 Terra, 2 Venere, 6 Mercurio).
+                  Durante i <span class="termine" data-bs-toggle="tooltip" data-bs-placement="top"
+                    title="6 sorvoli di Mercurio: durante ogni flyby BepiColombo raccoglie dati sulla superficie, composizione e campo magnetico. Il più recente (gennaio 2024) ha fotografato la superficie con risoluzione sub-chilometrica e rilevato variazioni del campo magnetico non spiegate. I dati dei flyby stanno già producendo nuove scoperte.">6
+                    sorvoli</span> ha già raccolto dati unici. Studierà l'<span class="termine" data-bs-toggle="tooltip"
+                    data-bs-placement="top"
+                    title="Esosfera di Mercurio: strato di gas estremamente rarefatto (praticamente il vuoto) intorno al pianeta. Non è un'atmosfera vera (troppo sottile per sostenere pressione) ma una raccolta di atomi ejettati dalla superficie dall'irraggiamento solare e dai micrometeorites. BepiColombo la studierà con strumenti italiani (SERENA e SYRTIS).">esosfera</span>
+                  e il <span class="termine" data-bs-toggle="tooltip" data-bs-placement="top"
+                    title="Nucleo di Mercurio: enorme rispetto alle dimensioni del pianeta — occupa ~85% del diametro totale. Perché un pianeta così piccolo ha un nucleo così grande? Potrebbe essere stato parzialmente spogliato del mantello da un antico impatto gigante, o potrebbe essersi formato vicino al Sole in condizioni particolari. BepiColombo studierà il nucleo tramite misurazioni gravitazionali e magnetiche.">nucleo
+                    di ferro enorme</span> del pianeta.</p>
+                <p class="fonte-credito">Fonte: <a
+                    href="https://www.esa.int/Science_Exploration/Space_Science/BepiColombo" target="_blank"
+                    rel="noopener">ESA – BepiColombo</a></p>
+              </div>
+            </div>
+            <div class="tab-pane fade p-4" id="bepi-costruzione">
+              <div class="modal-info-box">
+                <h5>Costruzione</h5>
+                <p>BepiColombo è composta da 3 moduli: <span class="termine" data-bs-toggle="tooltip"
+                    data-bs-placement="top"
+                    title="MPO (Mercury Planetary Orbiter): sviluppato da ESA, 1.150 kg. Orbiterà a ~400 km di quota da Mercurio in orbita quasi polare. Studierà superficie, composizione, campo magnetico e struttura interna. Porta 11 strumenti inclusi strumenti italiani (SERENA, SIMBIO-SYS).">MPO</span>
+                  (ESA, superficie), <span class="termine" data-bs-toggle="tooltip" data-bs-placement="top"
+                    title="MMO/Mio (Mercury Magnetospheric Orbiter): sviluppato da JAXA, 275 kg. Orbiterà più lontano di MPO in un'orbita ellittica. Studierà la magnetosfera, il plasma e le particelle energetiche. 'Mio' in giapponese significa 'la mia via' — porta 5 strumenti giapponesi ed europei.">MMO/Mio</span>
+                  (JAXA, magnetosfera) e <span class="termine" data-bs-toggle="tooltip" data-bs-placement="top"
+                    title="MTM (Mercury Transfer Module): modulo di propulsione che usa 4 motori a ioni elettrici (SPT-140) che accelerano ioni di xenon — spinta minima ma continua. Il trasferimento verso Mercurio richiede motori ionici perché bisogna frenare costantemente contro la gravità solare.">MTM</span>
+                  (modulo di propulsione ionica). Il viaggio è difficile perché bisogna <span class="termine"
+                    data-bs-toggle="tooltip" data-bs-placement="top"
+                    title="Frenare contro la gravità solare: per andare verso il Sole invece di allontanarsene, una sonda deve rallentare rispetto alla Terra — cioè frenare. Questo richiede più energia che andare verso i pianeti esterni. Per Mercurio serve più delta-v che per raggiungere Plutone, paradossalmente.">frenare
+                    contro la gravità del Sole</span>.</p>
+                <p class="fonte-credito">Fonte: <a
+                    href="https://www.esa.int/Science_Exploration/Space_Science/BepiColombo" target="_blank"
+                    rel="noopener">ESA / JAXA</a></p>
+              </div>
+            </div>
+            <div class="tab-pane fade p-4" id="bepi-curiosita">
+              <div class="modal-info-box">
+                <h5>Curiosità</h5>
+                <ul>
+                  <li>Prende il nome da <span class="termine" data-bs-toggle="tooltip" data-bs-placement="top"
+                      title="Giuseppe 'Bepi' Colombo (1920–1984): matematico e ingegnere dell'Università di Padova. Scoprì che Mercurio è in risonanza di spin-orbita 3:2 (non sincrona come si pensava). Ideò la tecnica dell'assistenza gravitazionale di Venere per raggiungere Mercurio con la sonda Mariner 10 nel 1974 — una traiettoria mai tentata prima.">Giuseppe
+                      "Bepi" Colombo</span>, matematico italiano che studiò le traiettorie per Mercurio tramite Venere.
+                  </li>
+                  <li>Paradossalmente, raggiungere Mercurio richiede <span class="termine" data-bs-toggle="tooltip"
+                      data-bs-placement="top"
+                      title="Più energia che arrivare a Plutone: Mercurio è vicino al Sole (0,39 UA vs 40 UA di Plutone) ma è 'in discesa' nella buca gravitazionale solare. Per arrivarci si deve frenare enormemente contro la gravità solare. Una missione diretta richiederebbe carburante impraticabile — per questo si usano assistenze gravitazionali per dissipare energia.">più
+                      energia che arrivare a Plutone</span>.</li>
+                  <li>I primi sorvoli hanno individuato possibili <span class="termine" data-bs-toggle="tooltip"
+                      data-bs-placement="top"
+                      title="Depositi di grafite: la crosta di Mercurio potrebbe contenere strati di grafite (carbonio puro) — relitto dell'antico oceano di magma originale. La grafite è leggera e galleggiava quando il pianeta era fuso. BepiColombo verificherà questa ipotesi con spettrometri ad alta risoluzione.">depositi
+                      di grafite</span> nella crosta.</li>
+                  <li>La temperatura varia tra <strong>-180°C e +430°C</strong> — uno degli ambienti più estremi del
+                    Sistema Solare.</li>
+                </ul>
+                <p class="fonte-credito">Fonte: <a
+                    href="https://www.esa.int/Science_Exploration/Space_Science/BepiColombo" target="_blank"
+                    rel="noopener">ESA / JAXA</a></p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- OSIRIS-REx / APEX -->
+  <div class="modal fade" id="modal-osiris" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-fullscreen modal-dialog-scrollable">
+      <div class="modal-content modal-missione-content">
+        <div class="modal-header modal-missione-header">
+          <h2 class="modal-title bangers-regular text-purple">🪨 OSIRIS-REx / OSIRIS-APEX (NASA)</h2>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body p-0">
+          <ul class="nav nav-tabs modal-tabs" role="tablist">
+            <li class="nav-item"><button class="nav-link active" data-bs-toggle="tab" data-bs-target="#osir-storia">📖
+                Storia</button></li>
+            <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#osir-costruzione">🔧
+                Costruzione</button></li>
+            <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#osir-curiosita">💡
+                Curiosità</button></li>
+          </ul>
+          <div class="tab-content modal-tab-content">
+            <div class="tab-pane fade show active p-4" id="osir-storia">
+              <div class="modal-info-box">
+                <h5>Storia</h5>
+                <p>OSIRIS-REx raggiunse l'asteroide <span class="termine" data-bs-toggle="tooltip"
+                    data-bs-placement="top"
+                    title="Bennu (101955 Bennu): asteroide carbonaceo (classe B) di ~490 m, scoperto nel 1999. Contiene materiale primordiale dell'origine del Sistema Solare, non alterato da calore o acqua. Considerato potenzialmente pericoloso (probabilità impatto 2182: ~1/2700). OSIRIS-REx ha confermato che la superficie è estremamente porosa.">Bennu</span>
+                  nel 2018. Il <strong>20 ottobre 2020</strong> raccolse campioni con il sistema <span class="termine"
+                    data-bs-toggle="tooltip" data-bs-placement="top"
+                    title="TAGSAM (Touch-And-Go Sample Acquisition Mechanism): braccio robotico con testa porosa. Al contatto (5 secondi) soffia azoto ad alta pressione sollevando particelle che vengono intrappolate in un filtro. Ha raccolto 250 g invece dei 60 g previsti — così tanti che il contenitore non si chiudeva bene.">TAGSAM</span>.
+                  Il <strong>24 settembre 2023</strong> la capsula con <strong>121 g</strong> di materiale atterrò in
+                  Utah. Ora ribattezzata <strong>OSIRIS-APEX</strong>, arriverà ad <span class="termine"
+                    data-bs-toggle="tooltip" data-bs-placement="top"
+                    title="Apophis (99942 Apophis): asteroide di ~340 m che il 13 aprile 2029 passerà a soli 32.000 km dalla Terra — meno della distanza dei satelliti geostazionari (35.786 km). Sarà visibile a occhio nudo. OSIRIS-APEX sarà in orbita attorno ad Apophis durante questo storico flyby ravvicinato.">Apophis</span>
+                  nel <strong>2029</strong>.</p>
+                <p class="fonte-credito">Fonte: <a href="https://www.nasa.gov/osiris-rex/" target="_blank"
+                    rel="noopener">NASA – OSIRIS-REx</a></p>
+              </div>
+            </div>
+            <div class="tab-pane fade p-4" id="osir-costruzione">
+              <div class="modal-info-box">
+                <h5>Costruzione</h5>
+                <p>La sonda pesa <strong>2.110 kg</strong>, costruita da <span class="termine" data-bs-toggle="tooltip"
+                    data-bs-placement="top"
+                    title="Lockheed Martin: principale contractor aerospace statunitense. Ha costruito anche la capsula Orion, l'Hubble Space Telescope e numerose sonde interplanetarie. Per OSIRIS-REx ha progettato la struttura principale e la capsula di rientro.">Lockheed
+                    Martin</span>. La capsula di rientro (<span class="termine" data-bs-toggle="tooltip"
+                    data-bs-placement="top"
+                    title="SRC (Sample Return Capsule): capsula da 46 cm di diametro con scudo PICA (Phenolic Impregnated Carbon Ablator) che resiste a 12 km/s di velocità di rientro (2.600°C). Identica tecnologia usata da Stardust (cometa Wild 2) e Hayabusa2 (asteroide Ryugu).">SRC</span>)
+                  ha uno scudo termico per <strong>12 km/s</strong> di velocità. I campioni di <span class="termine"
+                    data-bs-toggle="tooltip" data-bs-placement="top"
+                    title="Campioni di Bennu: analisi iniziali (2023) hanno rivelato acqua e molecole organiche complesse intrappolate nei minerali — tra cui uracile (una base dell'RNA) e niacinamide (vitamina B3). Bennu è ricco di composti carboniosi, minerali idratati e argille — ingredienti per la vita primitiva sulla Terra primordiale.">Bennu</span>
+                  vengono analizzati in laboratori di tutto il mondo come i campioni Apollo.</p>
+                <p class="fonte-credito">Fonte: <a href="https://www.nasa.gov/osiris-rex/" target="_blank"
+                    rel="noopener">NASA / Lockheed Martin</a></p>
+              </div>
+            </div>
+            <div class="tab-pane fade p-4" id="osir-curiosita">
+              <div class="modal-info-box">
+                <h5>Curiosità</h5>
+                <ul>
+                  <li>I campioni di Bennu hanno rivelato <span class="termine" data-bs-toggle="tooltip"
+                      data-bs-placement="top"
+                      title="Molecole organiche e acqua: i campioni contengono uracile (base dell'RNA), niacinamide (vitamina B3), minerali idratati con acqua intrappolata, e abbondante carbonio organico. Confermano che gli asteroidi carbonacei potrebbero aver portato sulla Terra primordiale gli ingredienti chimici della vita.">molecole
+                      organiche complesse e acqua</span> — ingredienti per la vita.</li>
+                  <li>Durante la raccolta, OSIRIS-REx affondò di <strong>48 cm</strong>: <span class="termine"
+                      data-bs-toggle="tooltip" data-bs-placement="top"
+                      title="Superficie di Bennu come piscina di palline: la gravità superficiale è 100.000 volte più debole della Terra (0,0001 m/s²). Le particelle sulla superficie sono tenute insieme solo da forze elettrostatiche deboli — una spinta leggera le fa scorrere come sabbia fluidificata. TAGSAM ha raccolto troppo materiale perché la superficie cedette più del previsto.">la
+                      superficie è porosa come una piscina di palline</span>.</li>
+                  <li><span class="termine" data-bs-toggle="tooltip" data-bs-placement="top"
+                      title="Apophis pericolosità: nel 2004 i calcoli iniziali davano una probabilità di impatto nel 2029 del 2,7% — la più alta mai registrata. Aggiornamenti nel 2006, 2013 e 2021 (con dati Herschel e Spitzer) hanno escluso qualsiasi impatto per almeno 100 anni. OSIRIS-APEX misurerà l'effetto Yarkovsky su Apophis per migliorare le previsioni a lungo termine.">Apophis</span>
+                    era considerato potenzialmente pericoloso: i calcoli aggiornati del 2021 escludono impatti per 100
+                    anni.</li>
+                  <li>OSIRIS-APEX è l'acronimo di <em><span class="termine" data-bs-toggle="tooltip"
+                        data-bs-placement="top"
+                        title="OSIRIS (Origins, Spectral Interpretation, Resource Identification, Security): il nome originale sottolineava 4 obiettivi scientifici (origini del Sistema Solare, identificazione minerali, valutazione rischi e caratterizzazione per eventuale deflection). APEX aggiunge 'APophis EXplorer'.">Origins,
+                        Spectral Interpretation, Resource Identification, Security – APophis EXplorer</span></em>.</li>
+                </ul>
+                <p class="fonte-credito">Fonte: <a href="https://www.nasa.gov/osiris-rex/" target="_blank"
+                    rel="noopener">NASA</a></p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ISS -->
+  <div class="modal fade" id="modal-iss" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-fullscreen modal-dialog-scrollable">
+      <div class="modal-content modal-missione-content">
+        <div class="modal-header modal-missione-header">
+          <h2 class="modal-title bangers-regular text-purple">🛸 ISS – Stazione Spaziale Internazionale</h2>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body p-0">
+          <ul class="nav nav-tabs modal-tabs" role="tablist">
+            <li class="nav-item"><button class="nav-link active" data-bs-toggle="tab" data-bs-target="#iss-storia">📖
+                Storia</button></li>
+            <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#iss-costruzione">🔧
+                Costruzione</button></li>
+            <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#iss-curiosita">💡
+                Curiosità</button></li>
+          </ul>
+          <div class="tab-content modal-tab-content">
+            <div class="tab-pane fade show active p-4" id="iss-storia">
+              <div class="modal-info-box">
+                <h5>Storia</h5>
+                <p>La <strong>ISS</strong> è frutto della collaborazione tra <span class="termine"
+                    data-bs-toggle="tooltip" data-bs-placement="top"
+                    title="NASA/Roscosmos/ESA/JAXA/CSA: le 5 agenzie spaziali partner. NASA (USA) ha contribuito i laboratori principali e i pannelli solari; Roscosmos (Russia) la zona di aggancio sovietica e i moduli abitativi iniziali; ESA (Europa) il laboratorio Columbus; JAXA (Giappone) il modulo Kibo; CSA (Canada) i Canadarm1,2,3.">NASA,
+                    Roscosmos, ESA, JAXA e CSA</span>. Il primo modulo (<span class="termine" data-bs-toggle="tooltip"
+                    data-bs-placement="top"
+                    title="Zarya (FGB - Functional Cargo Block): primo modulo della ISS, lanciato dalla Russia su Proton-K il 20 novembre 1998. Costruito da KhSC (Russia) con finanziamento NASA. Forniva propulsione, comunicazioni e alimentazione nei primi anni della stazione prima che altri moduli fossero aggiunti.">Zarya</span>)
+                  fu lanciato nel 1998. Da novembre 2000 ospita ininterrottamente astronauti. È un laboratorio di <span
+                    class="termine" data-bs-toggle="tooltip" data-bs-placement="top"
+                    title="Microgravità: la condizione di quasi-assenza di gravità sulla ISS (la gravità reale è il 90% di quella terrestre, ma tutto cade in orbita insieme — effetto di 'caduta libera'). Permette esperimenti impossibili a Terra: cristallizzazione proteica, crescita cellulare 3D, fluidi senza convezione, combustione senza fiamma.">microgravità</span>
+                  unico per esperimenti di biologia, fisica, medicina e materiali. La NASA prevede di deorbitarla nel
+                  <strong>2030</strong>.</p>
+                <p class="fonte-credito">Fonte: <a href="https://www.nasa.gov/international-space-station/"
+                    target="_blank" rel="noopener">NASA – ISS</a></p>
+              </div>
+            </div>
+            <div class="tab-pane fade p-4" id="iss-costruzione">
+              <div class="modal-info-box">
+                <h5>Costruzione</h5>
+                <p>La ISS misura <strong>109 × 73 m</strong> (un campo da calcio) e pesa <strong>420 t</strong>.
+                  Assemblata in 13 anni con oltre 40 missioni, i <span class="termine" data-bs-toggle="tooltip"
+                    data-bs-placement="top"
+                    title="Pannelli solari ISS: 16 pannelli da 34 m ciascuno, per un'apertura totale di 2.500 m². Generano 120 kW (240 kW al picco). Un sistema di batterie Ni-H₂ (poi Li-Ion) accumula energia per i 45 min di notte orbitale. I pannelli si orientano automaticamente verso il Sole.">pannelli
+                    solari</span> generano <strong>120 kW</strong>. Orbita a ~<strong>400 km</strong> a <strong>7,7
+                    km/s</strong>, completando 16 orbite al giorno. È rifornita da <span class="termine"
+                    data-bs-toggle="tooltip" data-bs-placement="top"
+                    title="Capsule cargo: Dragon Cargo di SpaceX (riutilizzabile, 3 t di cargo), Cygnus di Northrop Grumman (monouso, 3,5 t), Progress di Roscosmos (monouso, 2,3 t cargo + carburante), HTV di JAXA (monouso, 6 t). Ogni veicolo si aggancia a porte diverse della ISS.">Dragon,
+                    Cygnus, Progress e HTV</span>.</p>
+                <p class="fonte-credito">Fonte: <a href="https://www.nasa.gov/international-space-station/"
+                    target="_blank" rel="noopener">NASA</a></p>
+              </div>
+            </div>
+            <div class="tab-pane fade p-4" id="iss-curiosita">
+              <div class="modal-info-box">
+                <h5>Curiosità</h5>
+                <ul>
+                  <li>Gli astronauti vedono <strong>16 albe e 16 tramonti</strong> al giorno — uno ogni 90 minuti.</li>
+                  <li>La ISS è visibile a occhio nudo: è il terzo oggetto più luminoso nel cielo dopo Luna e Venere —
+                    puoi prenotare un avvistamento sul sito NASA "Spot the Station".</li>
+                  <li>Vivere sulla ISS ha effetti fisici rilevanti: gli astronauti crescono di 3-5 cm (<span
+                      class="termine" data-bs-toggle="tooltip" data-bs-placement="top"
+                      title="Crescita in microgravità: senza il peso del corpo che comprime i dischi intervertebrali, la colonna si allunga di 3-5 cm. Questo causa mal di schiena e difficoltà a indossare le tute al ritorno. Nell'arco di settimane rientrano alle dimensioni terrestri.">la
+                      colonna si allunga in microgravità</span>) e perdono massa muscolare e ossea.</li>
+                  <li>Il progetto ISS è costato ~<strong>150 miliardi di dollari</strong> — la costruzione più costosa
+                    nella storia dell'umanità. Le stazioni commerciali che la sostituiranno (<span class="termine"
+                      data-bs-toggle="tooltip" data-bs-placement="top"
+                      title="Orbital Reef (Blue Origin/Sierra Space), Axiom Station, Starlab (Voyager): le stazioni commerciali candidate a sostituire la ISS dopo il 2030. La NASA supporta lo sviluppo con contratti CLD (Commercial LEO Destinations).">Orbital
+                      Reef, Axiom, Starlab</span>) saranno molto meno costose.</li>
+                </ul>
+                <p class="fonte-credito">Fonte: <a href="https://www.nasa.gov/international-space-station/"
+                    target="_blank" rel="noopener">NASA</a></p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- LANDSAT -->
+  <div class="modal fade" id="modal-landsat" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-fullscreen modal-dialog-scrollable">
+      <div class="modal-content modal-missione-content">
+        <div class="modal-header modal-missione-header">
+          <h2 class="modal-title bangers-regular text-purple">🌍 Landsat 8 & 9</h2>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body p-0">
+          <ul class="nav nav-tabs modal-tabs" role="tablist">
+            <li class="nav-item"><button class="nav-link active" data-bs-toggle="tab" data-bs-target="#land-storia">📖
+                Storia</button></li>
+            <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#land-curiosita">💡
+                Curiosità</button></li>
+          </ul>
+          <div class="tab-content modal-tab-content">
+            <div class="tab-pane fade show active p-4" id="land-storia">
+              <div class="modal-info-box">
+                <h5>Storia</h5>
+                <p>Il programma <strong>Landsat</strong> è attivo dal <strong>1972</strong> — il più lungo archivio
+                  continuo di immagini della Terra dallo spazio. <span class="termine" data-bs-toggle="tooltip"
+                    data-bs-placement="top"
+                    title="Landsat 8 (2013): porta OLI (Operational Land Imager) con 9 bande spettrali a 30 m di risoluzione e TIRS (Thermal InfraRed Sensor) a 100 m. Produce 400 immagini al giorno con copertura globale ogni 16 giorni. Risoluzione sufficiente a distinguere singoli campi agricoli.">Landsat
+                    8</span> (2013) e <span class="termine" data-bs-toggle="tooltip" data-bs-placement="top"
+                    title="Landsat 9 (2021): clone migliorato di Landsat 8 con risoluzione radiometrica più alta (14 bit vs 12 bit). Insieme a Landsat 8 le due sonde coprono tutta la Terra ogni 8 giorni (sfasate di 8 giorni l'una dall'altra). I dati sono gratuiti dal 2008.">Landsat
+                    9</span> (2021) producono immagini <span class="termine" data-bs-toggle="tooltip"
+                    data-bs-placement="top"
+                    title="Multispettrali (11 bande): oltre al visibile, Landsat cattura infrarosso vicino (NIR), infrarosso a onde corte (SWIR) e infrarosso termico (TIR). Ogni banda rivela informazioni diverse: il NIR mostra la vegetazione sana (chlorofilla riflette l'infrarosso), il SWIR mostra umidità del suolo, il TIR mostra temperature di superficie.">multispettrali
+                    in 11 bande</span> ogni 8 giorni. Tutti i dati sono <span class="termine" data-bs-toggle="tooltip"
+                    data-bs-placement="top"
+                    title="Dati gratuiti e aperti: la USGS mette a disposizione gratuitamente l'intero archivio Landsat dall'Earth Resources Observation and Science (EROS) Center. Accessibili tramite EarthExplorer, GloVis o direttamente via API. Il valore economico stimato dei dati Landsat supera i miliardi di dollari in applicazioni agricole, forestali, idriche e climatiche.">gratuiti
+                    e aperti</span> al pubblico.</p>
+                <p class="fonte-credito">Fonte: <a href="https://www.usgs.gov/landsat-missions" target="_blank"
+                    rel="noopener">USGS / NASA – Landsat</a></p>
+              </div>
+            </div>
+            <div class="tab-pane fade p-4" id="land-curiosita">
+              <div class="modal-info-box">
+                <h5>Curiosità</h5>
+                <ul>
+                  <li>Le immagini Landsat documentano la scomparsa del <span class="termine" data-bs-toggle="tooltip"
+                      data-bs-placement="top"
+                      title="Ghiacciai delle Alpi: il confronto tra immagini Landsat 1972–2022 mostra la perdita del 40% della superficie glaciale alpina. Il ghiacciaio del Monte Bianco da solo ha perso ~30 m di spessore. I dati Landsat supportano le politiche climatiche dell'Unione Europea.">40%
+                      dei ghiacciai delle Alpi</span> in 50 anni.</li>
+                  <li>Documentano in tempo reale la <span class="termine" data-bs-toggle="tooltip"
+                      data-bs-placement="top"
+                      title="Deforestazione amazzonica: Landsat ha tracciato la perdita di oltre 500.000 km² di foresta amazzonica dal 1970. Il sistema PRODES brasiliano usa Landsat per il monitoraggio legale della deforestazione — i dati hanno supportato politiche che hanno ridotto la deforestazione dell'80% tra 2004 e 2012.">deforestazione
+                      amazzonica</span> dal 1972, supportando le politiche di tutela ambientale.</li>
+                  <li>Usate per stime agricole mondiali (Cina, India, USA) che influenzano i mercati delle materie
+                    prime.</li>
+                  <li>L'archivio Landsat è il più lungo archivio continuo di immagini della Terra, con oltre <strong>50
+                      anni di dati</strong>.</li>
+                </ul>
+                <p class="fonte-credito">Fonte: <a href="https://www.usgs.gov/landsat-missions" target="_blank"
+                    rel="noopener">USGS / NASA</a></p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SENTINEL -->
+  <div class="modal fade" id="modal-sentinel" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-fullscreen modal-dialog-scrollable">
+      <div class="modal-content modal-missione-content">
+        <div class="modal-header modal-missione-header">
+          <h2 class="modal-title bangers-regular text-purple">🛰️ Sentinel – Programma Copernicus (ESA)</h2>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body p-0">
+          <ul class="nav nav-tabs modal-tabs" role="tablist">
+            <li class="nav-item"><button class="nav-link active" data-bs-toggle="tab" data-bs-target="#sent-storia">📖
+                Storia</button></li>
+            <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#sent-curiosita">💡
+                Curiosità</button></li>
+          </ul>
+          <div class="tab-content modal-tab-content">
+            <div class="tab-pane fade show active p-4" id="sent-storia">
+              <div class="modal-info-box">
+                <h5>Storia</h5>
+                <p>Il programma <span class="termine" data-bs-toggle="tooltip" data-bs-placement="top"
+                    title="Copernicus: il più grande programma di osservazione della Terra al mondo, gestito da ESA per conto della Commissione Europea. Budget ~5 miliardi di euro 2021–2027. Named after Nicolaus Copernicus. Produce 12 TB di dati al giorno, uno dei più grandi archivi pubblici scientifici al mondo.">Copernicus</span>
+                  è gestito da ESA per la Commissione Europea. La flotta <strong>Sentinel</strong> comprende 11
+                  satelliti: <span class="termine" data-bs-toggle="tooltip" data-bs-placement="top"
+                    title="Sentinel-1 (SAR): radar a apertura sintetica (Synthetic Aperture Radar) che funziona di notte e attraverso le nuvole. Risoluzione 5-20 m. Monitorizza alluvioni, terremoti, subsidenza del suolo, movimenti glaciali e versamenti di petrolio in mare. Indispensabile per risposta ai disastri naturali.">Sentinel-1</span>
+                  (radar tutto-tempo), <span class="termine" data-bs-toggle="tooltip" data-bs-placement="top"
+                    title="Sentinel-2 (ottico): 13 bande spettrali, risoluzione 10-60 m, copertura globale ogni 5 giorni. Mappa vegetazione, uso del suolo, inondazioni e danni da disastri. Risoluzione sufficiente a monitorare singoli campi agricoli.">Sentinel-2</span>
+                  (ottico 10 m), <span class="termine" data-bs-toggle="tooltip" data-bs-placement="top"
+                    title="Sentinel-3 (oceani e clima): misura temperatura superficiale del mare, colore degli oceani (fitoplancton, qualità dell'acqua), altimetria marina e radiazione solare. Dati essenziali per la meteorologia e i modelli climatici.">Sentinel-3</span>
+                  (oceani), <span class="termine" data-bs-toggle="tooltip" data-bs-placement="top"
+                    title="Sentinel-5P (atmosfera): misura NO₂, SO₂, O₃, CO, CH₄ e aerosol a risoluzione di 3,5×5,5 km con copertura globale giornaliera. Ha documentato la riduzione dell'inquinamento durante i lockdown COVID-19 nel 2020 e monitora le emissioni di metano da impianti industriali.">Sentinel-5P</span>
+                  (atmosfera e qualità dell'aria) e <span class="termine" data-bs-toggle="tooltip"
+                    data-bs-placement="top"
+                    title="Sentinel-6 (altimetria marina): misura il livello del mare con precisione di 3 cm — erede dei satelliti TOPEX/Poseidon e Jason. Monitora l'innalzamento del livello degli oceani causato dal cambiamento climatico: +4 mm/anno negli ultimi decenni.">Sentinel-6</span>
+                  (livello del mare). Dati gratuiti e aperti a <strong>300.000 utenti</strong>.</p>
+                <p class="fonte-credito">Fonte: <a
+                    href="https://www.esa.int/Applications/Observing_the_Earth/Copernicus" target="_blank"
+                    rel="noopener">ESA – Copernicus</a></p>
+              </div>
+            </div>
+            <div class="tab-pane fade p-4" id="sent-curiosita">
+              <div class="modal-info-box">
+                <h5>Curiosità</h5>
+                <ul>
+                  <li><span class="termine" data-bs-toggle="tooltip" data-bs-placement="top"
+                      title="Sentinel-5P durante COVID-19: le immagini di NO₂ su Cina, Italia, Spagna e USA hanno documentato la riduzione del 40-50% delle emissioni da traffico durante i lockdown marzo-aprile 2020. Prima prova diretta su scala continentale della riduzione dell'inquinamento. Queste immagini hanno fatto il giro del mondo.">Sentinel-5P</span>
+                    ha documentato la riduzione dell'inquinamento durante i lockdown COVID-19 del 2020.</li>
+                  <li><span class="termine" data-bs-toggle="tooltip" data-bs-placement="top"
+                      title="Sentinel-1 SAR: il radar funziona in qualsiasi condizione meteorologica e di notte. Durante l'alluvione in Germania (2021) e quella in Pakistan (2022), Sentinel-1 ha prodotto mappe di inondazione in poche ore, supportando le operazioni di soccorso. Essenziale perché le nuvole di tempesta bloccherebbero i satelliti ottici.">Sentinel-1</span>
+                    usa radar SAR: vede attraverso nuvole e di notte per monitorare alluvioni e terremoti.</li>
+                  <li><span class="termine" data-bs-toggle="tooltip" data-bs-placement="top"
+                      title="Sentinel-2 risoluzione 10 m: sufficiente a distinguere singoli campi agricoli (minimo 100 m²), monitorare la salute delle piante via indice NDVI (normalized difference vegetation index), rilevare cambiamenti nell'uso del suolo e mappare le aree bruciate dagli incendi.">Sentinel-2</span>
+                    ha risoluzione di <strong>10 m</strong>, sufficiente per monitorare singoli campi agricoli e la
+                    salute delle piante.</li>
+                  <li>Copernicus produce <strong>12 terabyte di dati al giorno</strong> — uno dei più grandi archivi
+                    pubblici di dati scientifici al mondo.</li>
+                </ul>
+                <p class="fonte-credito">Fonte: <a
+                    href="https://www.esa.int/Applications/Observing_the_Earth/Copernicus" target="_blank"
+                    rel="noopener">ESA / Commissione Europea</a></p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ===== FOOTER ===== -->
+<footer class="footer">
+    <div class="speigazione-sito">
+      <h3 class="logo bangers-regular text-purple">Universum</h3>
+      <p class="siegazione-desc">
+        Universum è un piccolo progetto dedicato alla scoperta dello spazio e dell'universo. Qui si esplorano missioni
+        storiche, stelle, pianeti e tecnologie spaziali, con spiegazioni accessibili a tutti. Un viaggio tra scienza,
+        misteri cosmici e innovazione per chi ama guardare oltre la Terra.
+      </p>
+    </div>
+    <div class="link-utili">
+      <h3 class="bangers-regular">Esplora ancora!</h3>
+      <ul>
+        <li><a href="index.html" class="link">Home<span class="exclamation"></span></a></li>
+        <li><a href="esplorazioni-spaziali.html" class="link">Esplorazione spaziale<span class="exclamation"></span></a>
+        </li>
+        <li><a href="astromia-universo.html" class="link">Astronomia & universo<span class="exclamation"></span></a>
+        </li>
+        <li><a href="pianeti-corpi-celesti.html" class="link">Pianeti & corpi celesti<span
+              class="exclamation"></span></a></li>
+        <li><a href="tecnologie-spaziali.html" class="link">Tecnologie spaziali<span class="exclamation"></span></a>
+        </li>
+        <li><a href="vita-universo.html" class="link">Vita nell'universo<span class="exclamation"></span></a></li>
+      </ul>
+    </div>
+    <div class="fonti">
+      <h3 class="bangers-regular">Fonti e crediti</h3>
+      <ul>
+        <li><a href="https://www.nasa.gov/" target="_blank" rel="noopener">NASA (pubblico dominio)</a></li>
+        <li><a href="https://images.nasa.gov/" target="_blank" rel="noopener">NASA Image Library</a></li>
+        <li><a href="https://www.esa.int/" target="_blank" rel="noopener">ESA</a></li>
+        <li><a href="https://www.nationalgeographic.com/" target="_blank" rel="noopener">National Geographic</a></li>
+        <li><a href="https://www.wikipedia.org/" target="_blank" rel="noopener">Wikipedia</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <script src="tooltip.js" defer></script>
+  <script src="sfondo.js" defer></script>
+</body>
+
+</html>

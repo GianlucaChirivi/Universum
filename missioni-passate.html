@@ -1,0 +1,2037 @@
+<!DOCTYPE html>
+<html lang="it">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="shortcut icon" href="immagini/universum.png" type="image/x-icon" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+    integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous" />
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bangers&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="sfondo.css">
+  <link rel="stylesheet" href="animation.css">
+  <link rel="stylesheet" href="miss-sto.css">
+  <link rel="stylesheet" href="crediti.css">
+  <link rel="stylesheet" href="footer.css">
+  <link rel="stylesheet" href="nav.css" />
+  <link rel="stylesheet" href="tooltip.css">
+  <script src="tooltip.js" defer></script>
+  <title>Universum - Missioni passate</title>
+</head>
+
+<body>
+  <canvas id="outerspace"></canvas>
+
+  <!-- ===== NAVBAR ===== -->
+    <header>
+    <nav class="navbar navbar-dark fixed-top" style="background-color: #070010">
+      <div class="container-fluid">
+        <p class="logo bangers-regular" style="margin:0">
+          <a href="index.html" class="text-purple">
+            <img src="immagini/universum.png" alt="torna alla home" width="70px" height="70px" />
+            Universum
+          </a>
+        </p>
+        <button class="navbar-toggler" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasDarkNavbar"
+          aria-controls="offcanvasDarkNavbar" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="offcanvas offcanvas-end text-bg-dark" tabindex="-1" id="offcanvasDarkNavbar"
+          aria-labelledby="offcanvasDarkNavbarLabel">
+          <div class="offcanvas-header" style="background-color:#070010">
+            <h5 class="offcanvas-title" id="offcanvasDarkNavbarLabel">
+              <p class="logo bangers-regular" style="background-color:#070010; margin:0">
+                <a href="index.html" class="text-purple">
+                  <img src="immagini/universum.png" alt="torna alla home" width="70px" height="70px" />
+                  Universum
+                </a>
+              </p>
+            </h5>
+            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas"
+              aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body" style="background-color:#070010; overflow-x:hidden">
+            <ul class="navbar-nav justify-content-end flex-grow-1 pe-3">
+              <li class="nav-item"><a class="nav-link active text-purple link" href="index.html"><strong>Home
+                    <span class="exclamation"></span></strong></a></li>
+              <li class="nav-item dropdown">
+                <a class="nav-link dropdown-toggle text-purple link" href="esplorazioni-spaziali.html"
+                  role="button" data-bs-toggle="dropdown"><strong>Esplorazione spaziale<span
+                      class="exclamation"></span></strong></a>
+                <ul class="dropdown-menu dropdown-menu-dark">
+                  <li><a class="dropdown-item text-purple"
+                      href="esplorazioni-spaziali.html#miss-storiche"><strong>Missioni storiche</strong></a></li>
+                  <li><a class="dropdown-item text-purple"
+                      href="esplorazioni-spaziali.html#miss-attuali"><strong>Missioni attuali</strong></a></li>
+                  <li><a class="dropdown-item text-purple"
+                      href="esplorazioni-spaziali.html#prog-futuri"><strong>Progetti futuri</strong></a></li>
+                </ul>
+              </li>
+              <li class="nav-item dropdown">
+                <a class="nav-link dropdown-toggle text-purple link" href="#" role="button"
+                  data-bs-toggle="dropdown"><strong>Astronomia & Universo<span class="exclamation"></span></strong></a>
+                <ul class="dropdown-menu dropdown-menu-dark">
+                  <li><a class="dropdown-item text-purple" href="astromia-universo.html#stelle"><strong>Stelle e
+                        galassie</strong></a></li>
+                  <li><a class="dropdown-item text-purple" href="astromia-universo.html#origine"><strong>Origine
+                        dell'Universo</strong></a></li>
+                  <li><a class="dropdown-item text-purple" href="astromia-universo.html#cosmo"><strong>Fenomeni
+                        cosmici</strong></a></li>
+                </ul>
+              </li>
+              <li class="nav-item dropdown">
+                <a class="nav-link dropdown-toggle text-purple link" href="#" role="button"
+                  data-bs-toggle="dropdown"><strong>Pianeti & corpi celesti<span
+                      class="exclamation"></span></strong></a>
+                <ul class="dropdown-menu dropdown-menu-dark">
+                  <li><a class="dropdown-item text-purple" href="pianeti-corpi-celesti.html#pianeti"><strong>Pianeti del
+                        Sistema Solare</strong></a></li>
+                  <li><a class="dropdown-item text-purple" href="pianeti-corpi-celesti.html#corpi"><strong>Corpi
+                        minori</strong></a></li>
+                  <li><a class="dropdown-item text-purple" href="pianeti-corpi-celesti.html#luna"><strong>Lune e
+                        satelliti (naturali)</strong></a></li>
+                  <li><a class="dropdown-item text-purple" href="pianeti-corpi-celesti.html#extrasolari"><strong>Pianeti
+                        extrasolari</strong></a></li>
+                </ul>
+              </li>
+              <li class="nav-item dropdown">
+                <a class="nav-link dropdown-toggle text-purple link" href="#" role="button"
+                  data-bs-toggle="dropdown"><strong>Tecnologie spaziali<span class="exclamation"></span></strong></a>
+                <ul class="dropdown-menu dropdown-menu-dark">
+                  <li><a class="dropdown-item text-purple" href="tecnologie-spaziali.html#razzi"><strong>Razzi e veicoli
+                        spaziali</strong></a></li>
+                  <li><a class="dropdown-item text-purple" href="tecnologie-spaziali.html#satelliti"><strong>Satelliti
+                        (artificiali)</strong></a></li>
+                  <li><a class="dropdown-item text-purple" href="tecnologie-spaziali.html#spaziali"><strong>Stazioni
+                        spaziali</strong></a></li>
+                  <li><a class="dropdown-item text-purple" href="tecnologie-spaziali.html#strumenti"><strong>Strumenti
+                        scientifici</strong></a></li>
+                </ul>
+              </li>
+              <li class="nav-item"><a class="nav-link text-purple link"
+                  href="vita-universo.html"><strong>Vita nell'universo<span class="exclamation"></span></strong></a>
+              </li>
+             
+            </ul>
+          </div>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <!-- ===== HERO ===== -->
+  <div class="hero-section">
+    <div class="container position-relative z-2 text-center text-white">
+      <h1 class="display-2 bangers-regular Fadeup hero-title" style="color:#6a1fb3; letter-spacing:1.5px;">Missioni
+        spaziali del Passato</h1>
+      <p class="lead mt-4 Fadeup hero-subtitle">Dalle prime sonde lunari alle esplorazioni di Marte e dei pianeti
+        esterni, scopri le missioni più importanti che hanno segnato la storia dell'umanità nello spazio.</p>
+      <div class="dropdown mt-4 Fadeup hero-btn">
+        <a class="btn btn-lg btn-outline-light" href="#sezione-luna">Esplora le missioni</a>
+
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== LUNA ===== -->
+  <div class="sezione-pianeta sezione-luna" id="sezione-luna">
+    <h1 class="bangers-regular text-center titolo-sezione">🌕 Missioni Lunari</h1>
+    <article class="contenuto-sezione">
+      <p class="programma-label Fadeup">📡 Programma: <strong>Luna</strong> — Unione Sovietica (URSS) · 1959–1976</p>
+      <div class="row row-cols-1 row-cols-md-3 g-4">
+        <div class="col Fadeup">
+          <div class="card h-100" data-bs-toggle="modal" data-bs-target="#modal-luna2">
+            <img
+              src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/cc/Luna_1_-_2_Spacecraft.png/250px-Luna_1_-_2_Spacecraft.png"
+              class="card-img-top" alt="Luna 2"
+              onerror="this.src='https://images-assets.nasa.gov/image/GPN-2003-000009/GPN-2003-000009~thumb.jpg'"
+              style="background-color: white;">
+            <div class="card-body">
+              <h5 class="card-title text-white">🚀 Luna 2 (1959)</h5>
+              <ul class="text-white mt-2">
+                <li>Primo oggetto a raggiungere la Luna.</li>
+                <li>Primo impatto su un altro corpo celeste.</li>
+              </ul>
+            </div>
+            <div class="card-footer crediti-footer"><a href="https://nssdc.gsfc.nasa.gov" target="_blank"
+                rel="noopener">📷 NASA/NSSDCA</a></div>
+            <div class="card-clicca">🔍 Clicca per scoprire di più</div>
+          </div>
+        </div>
+        <div class="col Fadeup">
+          <div class="card h-100" data-bs-toggle="modal" data-bs-target="#modal-luna3">
+            <img
+              src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/86/Luna-3_%28Memorial_Museum_of_Astronautics%29.JPG/330px-Luna-3_%28Memorial_Museum_of_Astronautics%29.JPG"
+              class="card-img-top" alt="Luna 3"
+              onerror="this.style.cssText='height:180px;background:linear-gradient(135deg,#1a0035,#0d0020);display:block'">
+            <div class="card-body">
+              <h5 class="card-title text-white">🚀 Luna 3 (1959)</h5>
+              <ul class="text-white mt-2">
+                <li>Prime foto della faccia nascosta della Luna.</li>
+              </ul>
+            </div>
+            <div class="card-footer crediti-footer"><a href="https://it.wikipedia.org/wiki/Luna_3" target="_blank"
+                rel="noopener">📷 Wikipedia Commons</a></div>
+            <div class="card-clicca">🔍 Clicca per scoprire di più</div>
+          </div>
+        </div>
+        <div class="col Fadeup">
+          <div class="card h-100" data-bs-toggle="modal" data-bs-target="#modal-luna9">
+            <img
+              src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e7/Luna_9_Musee_du_Bourget_P1010505.JPG/250px-Luna_9_Musee_du_Bourget_P1010505.JPG"
+              class="card-img-top" alt="Luna 9"
+              onerror="this.style.cssText='height:180px;background:linear-gradient(135deg,#1a0035,#0d0020);display:block'">
+            <div class="card-body">
+              <h5 class="card-title text-white">🚀 Luna 9 (1966)</h5>
+              <ul class="text-white mt-2">
+                <li>Primo atterraggio morbido sulla Luna.</li>
+              </ul>
+            </div>
+            <div class="card-footer crediti-footer"><a href="https://it.wikipedia.org/wiki/Luna_9" target="_blank"
+                rel="noopener">📷 Wikipedia Commons</a></div>
+            <div class="card-clicca">🔍 Clicca per scoprire di più</div>
+          </div>
+        </div>
+        <div class="col Fadeup">
+          <div class="card h-100" data-bs-toggle="modal" data-bs-target="#modal-luna16">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/bb/Luna_16.jpg/330px-Luna_16.jpg"
+              class="card-img-top" alt="Luna 16"
+              onerror="this.style.cssText='height:180px;background:linear-gradient(135deg,#1a0035,#0d0020);display:block'">
+            <div class="card-body">
+              <h5 class="card-title text-white">🚀 Luna 16 (1970)</h5>
+              <ul class="text-white mt-2">
+                <li>Prima missione robotica a riportare campioni lunari sulla Terra.</li>
+              </ul>
+            </div>
+            <div class="card-footer crediti-footer"><a href="https://it.wikipedia.org/wiki/Luna_16" target="_blank"
+                rel="noopener">📷 Wikipedia Commons</a></div>
+            <div class="card-clicca">🔍 Clicca per scoprire di più</div>
+          </div>
+        </div>
+        <div class="col Fadeup">
+          <div class="card h-100" data-bs-toggle="modal" data-bs-target="#modal-luna17">
+            <img src="https://images-assets.nasa.gov/image/as15-88-11901/as15-88-11901~thumb.jpg" class="card-img-top"
+              alt="Luna 17 – Lunokhod"
+              onerror="this.style.cssText='height:180px;background:linear-gradient(135deg,#1a0035,#0d0020);display:block'">
+            <div class="card-body">
+              <h5 class="card-title text-white">🚀 Luna 17 (1970)</h5>
+              <ul class="text-white mt-2">
+                <li>Portò sulla Luna il primo rover telecomandato (Lunokhod 1).</li>
+              </ul>
+            </div>
+            <div class="card-footer crediti-footer"><a href="https://it.wikipedia.org/wiki/Lunokhod_1" target="_blank"
+                rel="noopener">📷 Wikipedia Commons</a></div>
+            <div class="card-clicca">🔍 Clicca per scoprire di più</div>
+          </div>
+        </div>
+      </div>
+
+      <p class="programma-label Fadeup">🚀 Programma: <strong>Apollo</strong> — NASA / Stati Uniti · 1961–1972</p>
+      <div class="row row-cols-1 row-cols-md-3 g-4">
+        <div class="col Fadeup">
+          <div class="card h-100" data-bs-toggle="modal" data-bs-target="#modal-apollo8">
+            <img src="https://images-assets.nasa.gov/image/as08-14-2383/as08-14-2383~thumb.jpg" class="card-img-top"
+              alt="Apollo 8"
+              onerror="this.style.cssText='height:180px;background:linear-gradient(135deg,#1a0035,#0d0020);display:block'">
+            <div class="card-body">
+              <h5 class="card-title text-white">🚀 Apollo 8 (1968)</h5>
+              <ul class="text-white mt-2">
+                <li>Primo equipaggio umano in orbita attorno alla Luna.</li>
+              </ul>
+            </div>
+            <div class="card-footer crediti-footer"><a href="https://images.nasa.gov/details-as08-14-2383"
+                target="_blank" rel="noopener">📷 NASA</a></div>
+            <div class="card-clicca">🔍 Clicca per scoprire di più</div>
+          </div>
+        </div>
+        <div class="col Fadeup">
+          <div class="card h-100" data-bs-toggle="modal" data-bs-target="#modal-apollo11">
+            <img src="https://images-assets.nasa.gov/image/as11-40-5875/as11-40-5875~thumb.jpg" class="card-img-top"
+              alt="Apollo 11"
+              onerror="this.style.cssText='height:180px;background:linear-gradient(135deg,#1a0035,#0d0020);display:block'">
+            <div class="card-body">
+              <h5 class="card-title text-white">🚀 Apollo 11 (1969)</h5>
+              <ul class="text-white mt-2">
+                <li>Primo allunaggio con astronauti.</li>
+                <li>Neil Armstrong fu il primo uomo sulla Luna.</li>
+              </ul>
+            </div>
+            <div class="card-footer crediti-footer"><a href="https://images.nasa.gov/details-as11-40-5875"
+                target="_blank" rel="noopener">📷 NASA</a></div>
+            <div class="card-clicca">🔍 Clicca per scoprire di più</div>
+          </div>
+        </div>
+        <div class="col Fadeup">
+          <div class="card h-100" data-bs-toggle="modal" data-bs-target="#modal-apollo12">
+            <img
+              src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/57/Apollo_12_crew.jpg/330px-Apollo_12_crew.jpg"
+              class="card-img-top" alt="Apollo 12"
+              onerror="this.style.cssText='height:180px;background:linear-gradient(135deg,#1a0035,#0d0020);display:block'">
+            <div class="card-body">
+              <h5 class="card-title text-white">🚀 Apollo 12 (1969)</h5>
+              <ul class="text-white mt-2">
+                <li>Secondo allunaggio con equipaggio.</li>
+              </ul>
+            </div>
+            <div class="card-footer crediti-footer"><a href="https://commons.wikimedia.org/wiki/File:Apollo_12_crew.jpg"
+                target="_blank" rel="noopener">📷 Wikipedia Commons</a></div>
+            <div class="card-clicca">🔍 Clicca per scoprire di più</div>
+          </div>
+        </div>
+        <div class="col Fadeup">
+          <div class="card h-100" data-bs-toggle="modal" data-bs-target="#modal-apollo13">
+            <img src="https://images-assets.nasa.gov/image/S70-35615/S70-35615~thumb.jpg" class="card-img-top"
+              alt="Apollo 13"
+              onerror="this.style.cssText='height:180px;background:linear-gradient(135deg,#1a0035,#0d0020);display:block'">
+            <div class="card-body">
+              <h5 class="card-title text-white">🚀 Apollo 13 (1970)</h5>
+              <ul class="text-white mt-2">
+                <li>Missione con grave problema tecnico, ma equipaggio salvato.</li>
+              </ul>
+            </div>
+            <div class="card-footer crediti-footer"><a href="https://images.nasa.gov/details-S70-35615" target="_blank"
+                rel="noopener">📷 NASA</a></div>
+            <div class="card-clicca">🔍 Clicca per scoprire di più</div>
+          </div>
+        </div>
+        <div class="col Fadeup">
+          <div class="card h-100" data-bs-toggle="modal" data-bs-target="#modal-apollo15">
+            <img src="https://images-assets.nasa.gov/image/as15-88-11901/as15-88-11901~thumb.jpg" class="card-img-top"
+              alt="Apollo 15"
+              onerror="this.style.cssText='height:180px;background:linear-gradient(135deg,#1a0035,#0d0020);display:block'">
+            <div class="card-body">
+              <h5 class="card-title text-white">🚀 Apollo 15 (1971)</h5>
+              <ul class="text-white mt-2">
+                <li>Primo uso del rover lunare.</li>
+              </ul>
+            </div>
+            <div class="card-footer crediti-footer"><a href="https://images.nasa.gov/details-as15-88-11901"
+                target="_blank" rel="noopener">📷 NASA</a></div>
+            <div class="card-clicca">🔍 Clicca per scoprire di più</div>
+          </div>
+        </div>
+        <div class="col Fadeup">
+          <div class="card h-100" data-bs-toggle="modal" data-bs-target="#modal-apollo17">
+            <img
+              src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/2c/The_Apollo_17_crew_at_pad_39-A_on_rollout_day.jpg/330px-The_Apollo_17_crew_at_pad_39-A_on_rollout_day.jpg"
+              class="card-img-top" alt="Apollo 17"
+              onerror="this.style.cssText='height:180px;background:linear-gradient(135deg,#1a0035,#0d0020);display:block'">
+            <div class="card-body">
+              <h5 class="card-title text-white">🚀 Apollo 17 (1972)</h5>
+              <ul class="text-white mt-2">
+                <li>Ultima missione con astronauti sulla Luna.</li>
+              </ul>
+            </div>
+            <div class="card-footer crediti-footer"><a
+                href="https://commons.wikimedia.org/wiki/File:The_Apollo_17_crew_at_pad_39-A_on_rollout_day.jpg"
+                target="_blank" rel="noopener">📷 Wikipedia Commons</a></div>
+            <div class="card-clicca">🔍 Clicca per scoprire di più</div>
+          </div>
+        </div>
+      </div>
+    </article>
+  </div>
+
+  <!-- ===== MARTE ===== -->
+  <div class="sezione-pianeta sezione-marte" id="marte">
+    <h1 class="bangers-regular text-center titolo-sezione">🔴 Missioni su Marte</h1>
+    <article class="contenuto-sezione">
+      <p class="programma-label programma-label-center Fadeup">🔴 Programma: <strong>Mars Exploration</strong> — NASA ·
+        1975–1997</p>
+      <div class="row row-cols-1 row-cols-md-2 g-4">
+        <div class="col Fadeup">
+          <div class="card h-100" data-bs-toggle="modal" data-bs-target="#modal-viking">
+            <img src="https://images-assets.nasa.gov/image/PIA00567/PIA00567~thumb.jpg" class="card-img-top"
+              alt="Viking"
+              onerror="this.style.cssText='height:180px;background:linear-gradient(135deg,#1a0035,#0d0020);display:block'">
+            <div class="card-body">
+              <h5 class="card-title text-white">🚀 Viking 1 & 2 (1976)</h5>
+              <ul class="text-white mt-2">
+                <li>Primi lander su Marte.</li>
+                <li>Cercarono tracce di vita nel suolo marziano.</li>
+              </ul>
+            </div>
+            <div class="card-footer crediti-footer"><a href="https://images.nasa.gov/details-PIA00567" target="_blank"
+                rel="noopener">📷 NASA/JPL</a></div>
+            <div class="card-clicca">🔍 Clicca per scoprire di più</div>
+          </div>
+        </div>
+        <div class="col Fadeup">
+          <div class="card h-100" data-bs-toggle="modal" data-bs-target="#modal-pathfinder">
+            <img src="https://images-assets.nasa.gov/image/PIA00988/PIA00988~thumb.jpg" class="card-img-top"
+              alt="Sojourner"
+              onerror="this.style.cssText='height:180px;background:linear-gradient(135deg,#1a0035,#0d0020);display:block'">
+            <div class="card-body">
+              <h5 class="card-title text-white">🚀 Mars Pathfinder / Sojourner (1997)</h5>
+              <ul class="text-white mt-2">
+                <li>Primo rover su Marte.</li>
+                <li>Aprì la strada all'esplorazione robotica.</li>
+              </ul>
+            </div>
+            <div class="card-footer crediti-footer"><a href="https://images.nasa.gov/details-PIA00988" target="_blank"
+                rel="noopener">📷 NASA/JPL</a></div>
+            <div class="card-clicca">🔍 Clicca per scoprire di più</div>
+          </div>
+        </div>
+      </div>
+    </article>
+  </div>
+
+  <!-- ===== SOLE ===== -->
+  <div class="sezione-pianeta sezione-sole" id="sole">
+    <h1 class="bangers-regular text-center titolo-sezione">☀️ Sole & Stelle</h1>
+    <article class="contenuto-sezione">
+      <p class="programma-label programma-label-center Fadeup">☀️ Programma: <strong>Solar and Heliospheric Observatory
+          (SOHO)</strong> — ESA/NASA · 1995–oggi</p>
+      <div class="row row-cols-1 g-4">
+        <div class="col Fadeup">
+          <div class="card h-100" data-bs-toggle="modal" data-bs-target="#modal-soho">
+            <img
+              src="https://images-assets.nasa.gov/image/GSFC_20171208_Archive_e000693/GSFC_20171208_Archive_e000693~thumb.jpg"
+              class="card-img-top" alt="SOHO" style="max-height:320px;object-fit:cover;"
+              onerror="this.style.cssText='height:180px;background:linear-gradient(135deg,#1a0035,#0d0020);display:block'">
+            <div class="card-body">
+              <h5 class="card-title text-white">🚀 SOHO (1995 – ancora operativo)</h5>
+              <ul class="text-white mt-2">
+                <li>Osservatorio solare tra le missioni più longeve della storia spaziale.</li>
+                <li>Ha scoperto oltre 4.000 comete.</li>
+              </ul>
+            </div>
+            <div class="card-footer crediti-footer"><a
+                href="https://images.nasa.gov/details-GSFC_20171208_Archive_e000693" target="_blank" rel="noopener">📷
+                NASA/GSFC</a></div>
+            <div class="card-clicca">🔍 Clicca per scoprire di più</div>
+          </div>
+        </div>
+      </div>
+    </article>
+  </div>
+
+  <!-- ===== GIOVE & SATURNO ===== -->
+  <div class="sezione-pianeta sezione-giove" id="giove-saturno">
+    <h1 class="bangers-regular text-center titolo-sezione">🪐 Giove & Saturno</h1>
+    <article class="contenuto-sezione">
+      <p class="programma-label programma-label-center Fadeup">🪐 Programma: <strong>Pioneer, Voyager, Galileo,
+          Cassini-Huygens</strong> — NASA / ESA / ASI · 1972–2017</p>
+      <div class="row row-cols-1 row-cols-md-2 g-4">
+        <div class="col Fadeup">
+          <div class="card h-100" data-bs-toggle="modal" data-bs-target="#modal-pioneer">
+            <img
+              src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/98/Pioneer_10_or_11_in_outer_solar_system.jpg/330px-Pioneer_10_or_11_in_outer_solar_system.jpg"
+              class="card-img-top" alt="Pioneer 10"
+              onerror="this.style.cssText='height:180px;background:linear-gradient(135deg,#1a0035,#0d0020);display:block'">
+            <div class="card-body">
+              <h5 class="card-title text-white">🚀 Pioneer 10 & 11</h5>
+              <ul class="text-white mt-2">
+                <li>Prime sonde a sorvolare Giove e Saturno.</li>
+                <li>Pioneer 10 fu il primo oggetto a lasciare il Sistema Solare.</li>
+              </ul>
+            </div>
+            <div class="card-footer crediti-footer"><a
+                href="https://commons.wikimedia.org/wiki/File:Pioneer_10_or_11_in_outer_solar_system.jpg"
+                target="_blank" rel="noopener">📷 Wikipedia Commons</a></div>
+            <div class="card-clicca">🔍 Clicca per scoprire di più</div>
+          </div>
+        </div>
+        <div class="col Fadeup">
+          <div class="card h-100" data-bs-toggle="modal" data-bs-target="#modal-voyager">
+            <img src="https://images-assets.nasa.gov/image/PIA00011/PIA00011~thumb.jpg" class="card-img-top"
+              alt="Voyager"
+              onerror="this.style.cssText='height:180px;background:linear-gradient(135deg,#1a0035,#0d0020);display:block'">
+            <div class="card-body">
+              <h5 class="card-title text-white">🚀 Voyager 1 & 2</h5>
+              <ul class="text-white mt-2">
+                <li>Esplorarono Giove, Saturno, Urano e Nettuno.</li>
+                <li>Voyager 1 è l'oggetto più lontano mai costruito dall'uomo.</li>
+              </ul>
+            </div>
+            <div class="card-footer crediti-footer"><a href="https://images.nasa.gov/details-PIA00011" target="_blank"
+                rel="noopener">📷 NASA/JPL</a></div>
+            <div class="card-clicca">🔍 Clicca per scoprire di più</div>
+          </div>
+        </div>
+        <div class="col Fadeup">
+          <div class="card h-100" data-bs-toggle="modal" data-bs-target="#modal-galileo">
+            <img src="https://images-assets.nasa.gov/image/PIA00400/PIA00400~thumb.jpg" class="card-img-top"
+              alt="Galileo Giove"
+              onerror="this.style.cssText='height:180px;background:linear-gradient(135deg,#1a0035,#0d0020);display:block'">
+            <div class="card-body">
+              <h5 class="card-title text-white">🚀 Galileo (Giove)</h5>
+              <ul class="text-white mt-2">
+                <li>Prima sonda in orbita attorno a Giove.</li>
+                <li>Scoprì possibili oceani sotto il ghiaccio di Europa.</li>
+              </ul>
+            </div>
+            <div class="card-footer crediti-footer"><a href="https://images.nasa.gov/details-PIA00400" target="_blank"
+                rel="noopener">📷 NASA/JPL</a></div>
+            <div class="card-clicca">🔍 Clicca per scoprire di più</div>
+          </div>
+        </div>
+        <div class="col Fadeup">
+          <div class="card h-100" data-bs-toggle="modal" data-bs-target="#modal-cassini">
+            <img src="https://images-assets.nasa.gov/image/PIA06193/PIA06193~thumb.jpg" class="card-img-top"
+              alt="Cassini Saturno"
+              onerror="this.style.cssText='height:180px;background:linear-gradient(135deg,#1a0035,#0d0020);display:block'">
+            <div class="card-body">
+              <h5 class="card-title text-white">🚀 Cassini-Huygens (Saturno)</h5>
+              <ul class="text-white mt-2">
+                <li>13 anni in orbita attorno a Saturno.</li>
+                <li>Sganciò Huygens su Titano. Scoprì geyser su Encelado.</li>
+              </ul>
+            </div>
+            <div class="card-footer crediti-footer"><a href="https://images.nasa.gov/details-PIA06193" target="_blank"
+                rel="noopener">📷 NASA/JPL</a></div>
+            <div class="card-clicca">🔍 Clicca per scoprire di più</div>
+          </div>
+        </div>
+      </div>
+    </article>
+  </div>
+
+  <!-- ===== PRIMATI STORICI ===== -->
+  <div class="sezione-pianeta sezione-altri" id="altri">
+    <h1 class="bangers-regular text-center titolo-sezione">🛰️ Primati Storici</h1>
+    <article class="contenuto-sezione">
+      <p class="programma-label programma-label-center Fadeup">🛰️ Programma: <strong>Sputnik / Vostok</strong> — URSS ·
+        1957–1963</p>
+      <div class="row row-cols-1 row-cols-md-2 g-4">
+        <div class="col Fadeup">
+          <div class="card h-100" data-bs-toggle="modal" data-bs-target="#modal-sputnik">
+            <img src="https://images-assets.nasa.gov/image/GPN-2003-000009/GPN-2003-000009~thumb.jpg"
+              class="card-img-top" alt="Sputnik 1"
+              onerror="this.src='https://upload.wikimedia.org/wikipedia/commons/thumb/b/be/Sputnik_asm.jpg/400px-Sputnik_asm.jpg'">
+            <div class="card-body">
+              <h5 class="card-title text-white">🛰️ Sputnik 1 (1957)</h5>
+              <ul class="text-white mt-2">
+                <li>Primo satellite artificiale della storia.</li>
+                <li>Lanciato dall'URSS il 4 ottobre 1957.</li>
+              </ul>
+            </div>
+            <div class="card-footer crediti-footer"><a href="https://images.nasa.gov/details-GPN-2003-000009"
+                target="_blank" rel="noopener">📷 NASA</a></div>
+            <div class="card-clicca">🔍 Clicca per scoprire di più</div>
+          </div>
+        </div>
+        <div class="col Fadeup">
+          <div class="card h-100" data-bs-toggle="modal" data-bs-target="#modal-vostok1">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c7/Vostokpanel.JPG/250px-Vostokpanel.JPG"
+              class="card-img-top" alt="Gagarin Vostok 1"
+              onerror="this.src='https://upload.wikimedia.org/wikipedia/commons/thumb/8/8d/Yuri_Gagarin_%281961%29_-_Restoration.jpg/400px-Yuri_Gagarin_%281961%29_-_Restoration.jpg'">
+            <div class="card-body">
+              <h5 class="card-title text-white">🚀 Vostok 1 (1961)</h5>
+              <ul class="text-white mt-2">
+                <li>Primo volo umano nello spazio.</li>
+                <li>Yuri Gagarin orbitò la Terra in 108 minuti.</li>
+              </ul>
+            </div>
+            <div class="card-footer crediti-footer"><a href="https://commons.wikimedia.org/wiki/File:Vostokpanel.JPG"
+                target="_blank" rel="noopener">📷 Wikipedia Commons</a></div>
+            <div class="card-clicca">🔍 Clicca per scoprire di più</div>
+          </div>
+        </div>
+      </div>
+      <div class="text-center mt-5 mb-2 Fadeup">
+
+      </div>
+    </article>
+  </div>
+
+
+  <!-- ============================================================ -->
+  <!-- ==================== MODAL BOOTSTRAP ======================= -->
+  <!-- ============================================================ -->
+
+  <!-- LUNA 2 -->
+  <div class="modal fade" id="modal-luna2" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-fullscreen modal-dialog-scrollable">
+      <div class="modal-content modal-missione-content">
+        <div class="modal-header modal-missione-header">
+          <h2 class="modal-title bangers-regular text-purple">🌕 Luna 2 (1959)</h2>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body p-0">
+          <ul class="nav nav-tabs modal-tabs" role="tablist">
+            <li class="nav-item"><button class="nav-link active" data-bs-toggle="tab" data-bs-target="#luna2-storia">📖
+                Storia</button></li>
+            <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#luna2-costruzione">🔧
+                Costruzione</button></li>
+            <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#luna2-funzionamento">⚙️
+                Funzionamento</button></li>
+            <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#luna2-curiosita">💡
+                Curiosità</button></li>
+          </ul>
+          <div class="tab-content modal-tab-content">
+            <div class="tab-pane fade show active p-4" id="luna2-storia">
+              <div class="modal-info-box">
+                <h5>Contesto storico</h5>
+                <p>La sonda <strong>Luna 2</strong> fu lanciata il <strong>12 settembre 1959</strong>
+                  dall'<strong>Unione Sovietica</strong> nel contesto della <span class="termine"
+                    data-bs-toggle="tooltip" data-bs-placement="top"
+                    title="Competizione tecnologica e spaziale tra USA e URSS (1957–1969) scatenata dal lancio di Sputnik 1. Portò all'allunaggio Apollo 11 nel 1969.">Corsa
+                    allo Spazio</span>. Dopo circa <strong>33 ore di viaggio</strong>, impattò sulla superficie lunare
+                  il <strong>14 settembre 1959</strong>, diventando il <strong>primo oggetto costruito
+                    dall'uomo</strong> a raggiungere un altro corpo celeste.</p>
+                <p>La missione fu un vantaggio <span class="termine" data-bs-toggle="tooltip" data-bs-placement="top"
+                    title="Uso di eventi politici o scientifici a fini di persuasione pubblica internazionale durante la Guerra Fredda.">propagandistico</span>
+                  enorme per l'URSS. Prima di Luna 2, <strong>Luna 1</strong> aveva sfuggito la gravità terrestre senza
+                  raggiungere la Luna.
+                <p class="fonte-credito">Fonte: <a href="https://nssdc.gsfc.nasa.gov/planetary/lunar/lunarussr.html"
+                    target="_blank" rel="noopener">NASA/NSSDCA</a></p>
+              </div>
+            </div>
+            <div class="tab-pane fade p-4" id="luna2-costruzione">
+              <div class="modal-info-box">
+                <h5>Come fu costruita</h5>
+                <p><strong>Luna 2</strong> era una sfera di circa <strong>90 cm di diametro</strong>, progettata
+                  dall'ufficio <span class="termine" data-bs-toggle="tooltip" data-bs-placement="top"
+                    title="OKB-1: Ufficio di Progettazione Sperimentale n. 1, principale bureau aerospaziale sovietico diretto da Sergei Korolev.">OKB-1</span>
+                  guidato da <span class="termine" data-bs-toggle="tooltip" data-bs-placement="top"
+                    title="Ingegnere capo del programma spaziale sovietico (1907–1966), padre segreto di Sputnik, Vostok e delle missioni Luna. La sua identità fu tenuta segreta fino alla morte.">Sergei
+                    Korolev</span>. Pesava ~<strong>390 kg</strong> e portava <span class="termine"
+                    data-bs-toggle="tooltip" data-bs-placement="top"
+                    title="Strumenti che misurano intensità e direzione del campo magnetico nello spazio.">magnetometri</span>,
+                  <span class="termine" data-bs-toggle="tooltip" data-bs-placement="top"
+                    title="Rilevatori di radiazioni ionizzanti: contano particelle alpha, beta e raggi gamma.">contatori
+                    Geiger</span> e rivelatori di <span class="termine" data-bs-toggle="tooltip" data-bs-placement="top"
+                    title="Radiazioni di alta energia provenienti dallo spazio profondo, principalmente protoni e nuclei atomici accelerati a velocità prossime a quelle della luce.">raggi
+                    cosmici</span>.</p>
+                <p>La sonda non aveva propulsione propria: seguì una <span class="termine" data-bs-toggle="tooltip"
+                    data-bs-placement="top"
+                    title="Traiettoria percorsa senza motori attivi, determinata esclusivamente dalla gravità — come la traiettoria di un proiettile.">traiettoria
+                    balistica</span> calcolata per colpire la Luna dopo la separazione dal razzo <strong>Luna
+                    8K72</strong>.</p>
+                <p class="fonte-credito">Fonte: <a href="https://nssdc.gsfc.nasa.gov/planetary/lunar/lunarussr.html"
+                    target="_blank" rel="noopener">NASA/NSSDCA</a></p>
+              </div>
+            </div>
+            <div class="tab-pane fade p-4" id="luna2-funzionamento">
+              <div class="modal-info-box">
+                <h5>Come funzionava</h5>
+                <p>Luna 2 trasmetteva dati scientifici tramite <span class="termine" data-bs-toggle="tooltip"
+                    data-bs-placement="top"
+                    title="Dispositivi che convertono segnali elettrici in onde radio emesse nello spazio, ricevute da stazioni a terra.">trasmettitori
+                    radio</span> su frequenze diverse. I dati confermarono l'assenza di un forte <span class="termine"
+                    data-bs-toggle="tooltip" data-bs-placement="top"
+                    title="Campo di forze generato da un nucleo metallico liquido in rotazione. La Luna non ne possiede uno globale significativo, a differenza della Terra.">campo
+                    magnetico globale</span> lunare. Le <span class="termine" data-bs-toggle="tooltip"
+                    data-bs-placement="top"
+                    title="Pile chimiche non ricaricabili che convertono energia chimica in elettrica. Sufficienti per ~33 ore di funzionamento.">batterie
+                    chimiche</span> garantivano tutta la durata del viaggio.</p>
+                <p class="fonte-credito">Fonte: <a href="https://nssdc.gsfc.nasa.gov/planetary/lunar/lunarussr.html"
+                    target="_blank" rel="noopener">NASA/NSSDCA</a></p>
+              </div>
+            </div>
+            <div class="tab-pane fade p-4" id="luna2-curiosita">
+              <div class="modal-info-box">
+                <h5>Curiosità</h5>
+                <ul>
+                  <li>Il premier <strong>Khrushchev</strong> donò una copia delle sfere commemorative (<span
+                      class="termine" data-bs-toggle="tooltip" data-bs-placement="top"
+                      title="Piccole sfere metalliche con gagliardetti sovietici, disperse sulla Luna all'impatto di Luna 2.">pennant</span>)
+                    al presidente <strong>Eisenhower</strong>.</li>
+                  <li><strong>Luna 1</strong> mancò la Luna di ~<strong>6.000 km</strong>, diventando il primo oggetto
+                    in orbita attorno al Sole.</li>
+                  <li>L'impatto fu osservato globalmente: gli astronomi notarono una <span class="termine"
+                      data-bs-toggle="tooltip" data-bs-placement="top"
+                      title="Particelle solide finissime sollevate dall'impatto, visibili come un lampo o nube luminosa nella zona d'impatto.">nube
+                      di polvere</span> lunare.</li>
+                  <li>Luna 2 non aveva telecamere: era una sonda d'impatto pura, progettata solo per misurare e poi
+                    colpire.</li>
+                </ul>
+                <p class="fonte-credito">Fonte: <a href="https://nssdc.gsfc.nasa.gov" target="_blank"
+                    rel="noopener">NASA/NSSDCA</a></p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- LUNA 3 -->
+  <div class="modal fade" id="modal-luna3" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-fullscreen modal-dialog-scrollable">
+      <div class="modal-content modal-missione-content">
+        <div class="modal-header modal-missione-header">
+          <h2 class="modal-title bangers-regular text-purple">🌕 Luna 3 (1959)</h2>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body p-0">
+          <ul class="nav nav-tabs modal-tabs" role="tablist">
+            <li class="nav-item"><button class="nav-link active" data-bs-toggle="tab" data-bs-target="#luna3-storia">📖
+                Storia</button></li>
+            <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#luna3-costruzione">🔧
+                Costruzione</button></li>
+            <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#luna3-funzionamento">⚙️
+                Funzionamento</button></li>
+            <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#luna3-curiosita">💡
+                Curiosità</button></li>
+          </ul>
+          <div class="tab-content modal-tab-content">
+            <div class="tab-pane fade show active p-4" id="luna3-storia">
+              <div class="modal-info-box">
+                <h5>Contesto storico</h5>
+                <p>Lanciata il <strong>4 ottobre 1959</strong>, nel secondo anniversario di <span class="termine"
+                    data-bs-toggle="tooltip" data-bs-placement="top"
+                    title="Sputnik 1: primo satellite artificiale della storia, lanciato il 4 ottobre 1957 dall'URSS.">Sputnik</span>,
+                  <strong>Luna 3</strong> fu la prima missione a fotografare la <span class="termine"
+                    data-bs-toggle="tooltip" data-bs-placement="top"
+                    title="Il lato della Luna mai rivolto verso la Terra, a causa della rotazione sincrona: la Luna ruota attorno al proprio asse nello stesso tempo in cui orbita attorno alla Terra (27,3 giorni).">faccia
+                    nascosta della Luna</span>. Le <strong>29 immagini trasmesse</strong> rivelarono una superficie
+                  quasi priva di <span class="termine" data-bs-toggle="tooltip" data-bs-placement="top"
+                    title="Vaste pianure basaltiche scure formate da antiche eruzioni vulcaniche. In latino 'mare' significa oceano — gli astronomi li scambiarono per distese d'acqua.">mari
+                    lunari</span> e con molti più crateri rispetto alla faccia visibile.</p>
+                <p class="fonte-credito">Fonte: <a href="https://it.wikipedia.org/wiki/Luna_3" target="_blank"
+                    rel="noopener">Wikipedia</a></p>
+              </div>
+            </div>
+            <div class="tab-pane fade p-4" id="luna3-costruzione">
+              <div class="modal-info-box">
+                <h5>Come fu costruita</h5>
+                <p>Luna 3 era un cilindro di ~<strong>130 cm</strong> con due <span class="termine"
+                    data-bs-toggle="tooltip" data-bs-placement="top"
+                    title="Superfici con celle fotovoltaiche che convertono la luce solare in elettricità per alimentare i sistemi della sonda.">pannelli
+                    solari</span>. Pesava <strong>278 kg</strong>. A bordo era presente il sistema <span class="termine"
+                    data-bs-toggle="tooltip" data-bs-placement="top"
+                    title="Sistema fotografico automatico: scattava, sviluppava chimicamente le foto nello spazio e le scansionava otticamente per trasmetterle via radio — una prima assoluta nella storia.">Yenisei-2</span>
+                  con obiettivi da 200 e 500 mm. La pellicola veniva <span class="terme termine"
+                    data-bs-toggle="tooltip" data-bs-placement="top"
+                    title="Processo chimico (sviluppatore, arresto, fissaggio) che rende visibile l'immagine latente sulla pellicola. Qui avveniva automaticamente a bordo della sonda nello spazio.">sviluppata
+                    automaticamente</span> a bordo e scansionata per la trasmissione radio.</p>
+                <p class="fonte-credito">Fonte: <a href="https://it.wikipedia.org/wiki/Luna_3" target="_blank"
+                    rel="noopener">Wikipedia</a></p>
+              </div>
+            </div>
+            <div class="tab-pane fade p-4" id="luna3-funzionamento">
+              <div class="modal-info-box">
+                <h5>Come funzionava</h5>
+                <p>Luna 3 seguì una <span class="terme termine" data-bs-toggle="tooltip" data-bs-placement="top"
+                    title="Traiettoria in cui la sonda passa vicino a un corpo celeste senza entrare in orbita permanente, permettendo osservazioni ravvicinate.">traiettoria
+                    di sorvolo</span>, passando dietro la Luna a ~<strong>6.200 km</strong> e scattando 29 foto in 40
+                  minuti. Le immagini furono trasmesse a <strong>183 MHz</strong> con <span class="terme termine"
+                    data-bs-toggle="tooltip" data-bs-placement="top"
+                    title="Metodo di trasmissione immagini dove ogni riga viene inviata lentamente, pixel per pixel — usato prima del digitale per trasmettere foto via radio da grandi distanze.">scansione
+                    lenta</span>.</p>
+                <p class="fonte-credito">Fonte: <a href="https://it.wikipedia.org/wiki/Luna_3" target="_blank"
+                    rel="noopener">Wikipedia</a></p>
+              </div>
+            </div>
+            <div class="tab-pane fade p-4" id="luna3-curiosita">
+              <div class="modal-info-box">
+                <h5>Curiosità</h5>
+                <ul>
+                  <li>I sovietici nominarono i crateri della faccia nascosta; molti nomi furono poi accettati dall'<span
+                      class="termine" data-bs-toggle="tooltip" data-bs-placement="top"
+                      title="UAI (IAU): organismo internazionale che coordina la ricerca astronomica e assegna ufficialmente i nomi a corpi celesti.">Unione
+                      Astronomica Internazionale</span>.</li>
+                  <li>Fu la prima sonda a sfruttare la <span class="termine" data-bs-toggle="tooltip"
+                      data-bs-placement="top"
+                      title="Tecnica che sfrutta la gravità di un pianeta o luna per modificare velocità e direzione di una sonda senza consumare propellente.">fionda
+                      gravitazionale</span> lunare per modificare la propria traiettoria.</li>
+                  <li>La sonda rientrò nell'atmosfera terrestre nel 1960, meno di un anno dopo il lancio.</li>
+                </ul>
+                <p class="fonte-credito">Fonte: <a href="https://it.wikipedia.org/wiki/Luna_3" target="_blank"
+                    rel="noopener">Wikipedia</a></p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- LUNA 9 -->
+  <div class="modal fade" id="modal-luna9" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-fullscreen modal-dialog-scrollable">
+      <div class="modal-content modal-missione-content">
+        <div class="modal-header modal-missione-header">
+          <h2 class="modal-title bangers-regular text-purple">🌕 Luna 9 (1966)</h2>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body p-0">
+          <ul class="nav nav-tabs modal-tabs" role="tablist">
+            <li class="nav-item"><button class="nav-link active" data-bs-toggle="tab" data-bs-target="#luna9-storia">📖
+                Storia</button></li>
+            <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#luna9-costruzione">🔧
+                Costruzione</button></li>
+            <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#luna9-funzionamento">⚙️
+                Funzionamento</button></li>
+            <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#luna9-curiosita">💡
+                Curiosità</button></li>
+          </ul>
+          <div class="tab-content modal-tab-content">
+            <div class="tab-pane fade show active p-4" id="luna9-storia">
+              <div class="modal-info-box">
+                <h5>Storia</h5>
+                <p>Luna 9 atterrò il <strong>3 febbraio 1966</strong> con il primo <span class="termine"
+                    data-bs-toggle="tooltip" data-bs-placement="top"
+                    title="Atterraggio morbido (soft landing): discesa controllata con retrorazzi che riduce la velocità a quasi zero prima del contatto — opposto all'impatto intenzionale.">atterraggio
+                    morbido</span> su un altro corpo celeste. Alcuni scienziati temevano che la superficie fosse coperta
+                  da una profonda <span class="termine" data-bs-toggle="tooltip" data-bs-placement="top"
+                    title="Strato superficiale di polvere e detriti che copre la Luna, formato da miliardi di anni di impatti meteoritici. Luna 9 dimostrò che era solida e percorribile.">regolite
+                    polverosa</span> in grado di inghiottire qualsiasi lander.</p>
+                <p class="fonte-credito">Fonte: <a href="https://nssdc.gsfc.nasa.gov" target="_blank"
+                    rel="noopener">NASA/NSSDCA</a></p>
+              </div>
+            </div>
+            <div class="tab-pane fade p-4" id="luna9-costruzione">
+              <div class="modal-info-box">
+                <h5>Costruzione</h5>
+                <p>Il lander pesava <strong>99 kg</strong> in una capsula sferica di <strong>58 cm</strong> che si
+                  apriva con quattro <span class="termine" data-bs-toggle="tooltip" data-bs-placement="top"
+                    title="Petali metallici che si aprono dopo l'atterraggio per stabilizzare il lander su qualsiasi terreno irregolare e orientare antenne e telecamera.">petali
+                    stabilizzatori</span>. Il sistema usava <span class="termine" data-bs-toggle="tooltip"
+                    data-bs-placement="top"
+                    title="Motori a razzo che sparano nella direzione del moto per decelerare il veicolo prima dell'atterraggio.">retrorazzi</span>
+                  e <span class="termine" data-bs-toggle="tooltip" data-bs-placement="top"
+                    title="Sfere d'aria gonfiabili che ammortizzano l'impatto finale — tecnologia poi usata da Mars Pathfinder (1997) e dai Mars Exploration Rovers (2004).">airbag</span>.
+                </p>
+                <p class="fonte-credito">Fonte: <a href="https://nssdc.gsfc.nasa.gov" target="_blank"
+                    rel="noopener">NASA/NSSDCA</a></p>
+              </div>
+            </div>
+            <div class="tab-pane fade p-4" id="luna9-funzionamento">
+              <div class="modal-info-box">
+                <h5>Funzionamento</h5>
+                <p>Dopo l'atterraggio la <span class="terme termine" data-bs-toggle="tooltip" data-bs-placement="top"
+                    title="Telecamera panoramica che ruotava di 360° scattando immagini a diverse altitudini per creare una visione completa del paesaggio.">telecamera
+                    panoramica</span> ruotò di 360°, trasmettendo in <span class="terme termine"
+                    data-bs-toggle="tooltip" data-bs-placement="top"
+                    title="SSTV: sistema di trasmissione immagini dove ogni riga viene inviata una alla volta via radio — usato prima del digitale.">formato
+                    televisivo lento</span>. La stazione <span class="termine" data-bs-toggle="tooltip"
+                    data-bs-placement="top"
+                    title="Jodrell Bank Observatory: grande radiotelescopio nel Cheshire, UK (antenna da 76 m). Intercettò e pubblicò le immagini di Luna 9 prima dell'annuncio sovietico.">Jodrell
+                    Bank</span> le intercettò causando imbarazzo diplomatico.</p>
+                <p class="fonte-credito">Fonte: <a href="https://nssdc.gsfc.nasa.gov" target="_blank"
+                    rel="noopener">NASA/NSSDCA</a></p>
+              </div>
+            </div>
+            <div class="tab-pane fade p-4" id="luna9-curiosita">
+              <div class="modal-info-box">
+                <h5>Curiosità</h5>
+                <ul>
+                  <li>Jodrell Bank pubblicò le immagini prima dei sovietici, usando una normale apparecchiatura per fax
+                    fotografici.</li>
+                  <li>Luna 9 smentì la teoria della polvere profonda — una delle principali paure per l'<span
+                      class="termine" data-bs-toggle="tooltip" data-bs-placement="top"
+                      title="Atterraggio di una navicella spaziale con equipaggio sulla superficie lunare. Il primo fu Apollo 11 il 20 luglio 1969.">allunaggio</span>
+                    umano.</li>
+                  <li>La missione durò solo <strong>3 giorni</strong> prima che le batterie si esaurissero.</li>
+                </ul>
+                <p class="fonte-credito">Fonte: <a href="https://nssdc.gsfc.nasa.gov" target="_blank"
+                    rel="noopener">NASA/NSSDCA</a></p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- LUNA 16 -->
+  <div class="modal fade" id="modal-luna16" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-fullscreen modal-dialog-scrollable">
+      <div class="modal-content modal-missione-content">
+        <div class="modal-header modal-missione-header">
+          <h2 class="modal-title bangers-regular text-purple">🌕 Luna 16 (1970)</h2>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body p-0">
+          <ul class="nav nav-tabs modal-tabs" role="tablist">
+            <li class="nav-item"><button class="nav-link active" data-bs-toggle="tab" data-bs-target="#luna16-storia">📖
+                Storia</button></li>
+            <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#luna16-costruzione">🔧
+                Costruzione</button></li>
+            <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#luna16-funzionamento">⚙️
+                Funzionamento</button></li>
+            <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#luna16-curiosita">💡
+                Curiosità</button></li>
+          </ul>
+          <div class="tab-content modal-tab-content">
+            <div class="tab-pane fade show active p-4" id="luna16-storia">
+              <div class="modal-info-box">
+                <h5>Storia</h5>
+                <p>Luna 16 fu la prima missione <span class="termine" data-bs-toggle="tooltip" data-bs-placement="top"
+                    title="Missione condotta interamente da macchine senza astronauti, controllata da operatori a Terra via radio.">robotica</span>
+                  a riportare <span class="termine" data-bs-toggle="tooltip" data-bs-placement="top"
+                    title="Campioni di suolo lunare (regolite): frammenti di roccia e polvere prelevati dalla superficie con un trapano robotico, fondamentali per capire la geologia della Luna.">campioni
+                    lunari</span> sulla Terra, atterrando nel <span class="termine" data-bs-toggle="tooltip"
+                    data-bs-placement="top"
+                    title="Mare Fecunditatis: pianura basaltica sul lato visibile della Luna, a circa 0°N 56°E.">Mare
+                    della Fecondità</span> nel settembre 1970. I <strong>101 grammi</strong> di <span class="termine"
+                    data-bs-toggle="tooltip" data-bs-placement="top"
+                    title="Strato superficiale di frammenti rocciosi e polvere creato da miliardi di anni di impatti meteoritici.">regolite</span>
+                  sono tuttora conservati in Russia.</p>
+                <p class="fonte-credito">Fonte: <a href="https://it.wikipedia.org/wiki/Luna_16" target="_blank"
+                    rel="noopener">Wikipedia</a></p>
+              </div>
+            </div>
+            <div class="tab-pane fade p-4" id="luna16-costruzione">
+              <div class="modal-info-box">
+                <h5>Costruzione</h5>
+                <p>Luna 16 pesava <strong>5.600 kg</strong>. Un <span class="termine" data-bs-toggle="tooltip"
+                    data-bs-placement="top"
+                    title="Braccio con trapano a percussione rotante che forava il suolo lunare fino a 35 cm, raccogliendo materiale in un contenitore sigillato.">braccio
+                    robotico con trapano</span> perforava fino a <strong>35 cm</strong>. Il <span class="termine"
+                    data-bs-toggle="tooltip" data-bs-placement="top"
+                    title="Stadio superiore con motore a propellente liquido: si separava dal modulo di discesa e tornava in orbita lunare con i campioni.">modulo
+                    di ascesa</span> tornava in orbita, poi la <span class="termine" data-bs-toggle="tooltip"
+                    data-bs-placement="top"
+                    title="Piccola capsula che si staccava in orbita lunare e rientrava sulla Terra con paracadute, senza controllo attivo.">capsula
+                    di rientro</span> scendeva con paracadute.</p>
+                <p class="fonte-credito">Fonte: <a href="https://it.wikipedia.org/wiki/Luna_16" target="_blank"
+                    rel="noopener">Wikipedia</a></p>
+              </div>
+            </div>
+            <div class="tab-pane fade p-4" id="luna16-funzionamento">
+              <div class="modal-info-box">
+                <h5>Funzionamento</h5>
+                <p>L'atterraggio era guidato autonomamente. Il braccio effettuava perforazione e campionamento
+                  automaticamente. Il modulo di ascesa si separava e riportava il contenitore in <span class="termine"
+                    data-bs-toggle="tooltip" data-bs-placement="top"
+                    title="Traiettoria ellittica attorno alla Luna a ~110 km di quota, da cui la capsula veniva rilasciata per il viaggio verso la Terra.">orbita
+                    lunare</span>. Tutto senza alcun intervento umano in tempo reale.</p>
+                <p class="fonte-credito">Fonte: <a href="https://it.wikipedia.org/wiki/Luna_16" target="_blank"
+                    rel="noopener">Wikipedia</a></p>
+              </div>
+            </div>
+            <div class="tab-pane fade p-4" id="luna16-curiosita">
+              <div class="modal-info-box">
+                <h5>Curiosità</h5>
+                <ul>
+                  <li>Un campione fu venduto da <span class="termine" data-bs-toggle="tooltip" data-bs-placement="top"
+                      title="Sotheby's: famosa casa d'aste fondata nel 1744. Tra i pochi luoghi dove campioni lunari sovietici possono essere venduti legalmente (quelli NASA non possono essere venduti).">Sotheby's</span>
+                    nel 1993 per <strong>442.500 dollari</strong>.</li>
+                  <li>Luna 16 dimostrò che i robot potevano raccogliere campioni lunari senza mettere a rischio vite
+                    umane.</li>
+                  <li>Luna 20 (1972) e Luna 24 (1976) usarono la stessa tecnica.</li>
+                </ul>
+                <p class="fonte-credito">Fonte: <a href="https://it.wikipedia.org/wiki/Luna_16" target="_blank"
+                    rel="noopener">Wikipedia</a></p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- LUNA 17 / LUNOKHOD 1 -->
+  <div class="modal fade" id="modal-luna17" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-fullscreen modal-dialog-scrollable">
+      <div class="modal-content modal-missione-content">
+        <div class="modal-header modal-missione-header">
+          <h2 class="modal-title bangers-regular text-purple">🌕 Luna 17 / Lunokhod 1 (1970)</h2>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body p-0">
+          <ul class="nav nav-tabs modal-tabs" role="tablist">
+            <li class="nav-item"><button class="nav-link active" data-bs-toggle="tab" data-bs-target="#luna17-storia">📖
+                Storia</button></li>
+            <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#luna17-costruzione">🔧
+                Costruzione</button></li>
+            <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#luna17-funzionamento">⚙️
+                Funzionamento</button></li>
+            <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#luna17-curiosita">💡
+                Curiosità</button></li>
+          </ul>
+          <div class="tab-content modal-tab-content">
+            <div class="tab-pane fade show active p-4" id="luna17-storia">
+              <div class="modal-info-box">
+                <h5>Storia</h5>
+                <p><span class="termine" data-bs-toggle="tooltip" data-bs-placement="top"
+                    title="Луноход: 'camminatore sulla Luna' in russo. Rover a 8 ruote telecomandato dalla Terra con ritardo di 1,5–2 secondi.">Lunokhod
+                    1</span>, trasportato da <strong>Luna 17</strong>, fu il primo rover a muoversi su un altro corpo
+                  celeste. Operò per <strong>321 giorni</strong> (nov. 1970 – ott. 1971), percorrendo <strong>10,54
+                    km</strong>. Era telecomandato da un <span class="termine" data-bs-toggle="tooltip"
+                    data-bs-placement="top"
+                    title="Team di 5 operatori (pilota, navigatore, ingegnere motori, ingegnere antenna, comandante) in una stazione in Crimea.">team
+                    di 5 operatori</span> con ritardo radio di 1,5–2 secondi.</p>
+                <p class="fonte-credito">Fonte: <a href="https://it.wikipedia.org/wiki/Lunokhod_1" target="_blank"
+                    rel="noopener">Wikipedia</a></p>
+              </div>
+            </div>
+            <div class="tab-pane fade p-4" id="luna17-costruzione">
+              <div class="modal-info-box">
+                <h5>Costruzione</h5>
+                <p>Lunokhod 1 pesava <strong>756 kg</strong> con forma a vasca da bagno. Montava <strong>8 ruote motrici
+                    indipendenti</strong>. Il coperchio era un <span class="termine" data-bs-toggle="tooltip"
+                    data-bs-placement="top"
+                    title="Pannello fotovoltaico apribile durante il giorno lunare (14 giorni terrestri) per ricaricare le batterie, chiuso di notte per proteggere l'interno dal freddo (-150°C).">pannello
+                    solare apribile</span>. Un sistema a <span class="termine" data-bs-toggle="tooltip"
+                    data-bs-placement="top"
+                    title="Polonio-210: isotopo radioattivo con emivita di 138 giorni, usato come sorgente di calore per riscaldare l'elettronica durante le notti lunari a -150°C.">Polonio-210</span>
+                  riscaldava l'interno di notte.</p>
+                <p class="fonte-credito">Fonte: <a href="https://it.wikipedia.org/wiki/Lunokhod_1" target="_blank"
+                    rel="noopener">Wikipedia</a></p>
+              </div>
+            </div>
+            <div class="tab-pane fade p-4" id="luna17-funzionamento">
+              <div class="modal-info-box">
+                <h5>Funzionamento</h5>
+                <p>Guidato da remoto tramite <span class="termine" data-bs-toggle="tooltip" data-bs-placement="top"
+                    title="Telecamere frontali con 360° di visuale: il pilota vedeva la superficie con un ritardo di 1,5–2 secondi, rendendo ogni movimento lento e pianificato.">telecamere
+                    frontali</span>. Di notte il coperchio si chiudeva e il <span class="termine"
+                    data-bs-toggle="tooltip" data-bs-placement="top"
+                    title="Sistema di riscaldamento a Polonio-210: genera calore dal decadimento radioattivo — fondamentale perché le batterie non sopravviverebbero alle temperature notturne lunari.">sistema
+                    isotopico</span> manteneva la temperatura. Di giorno si riattivava automaticamente.</p>
+                <p class="fonte-credito">Fonte: <a href="https://it.wikipedia.org/wiki/Lunokhod_1" target="_blank"
+                    rel="noopener">Wikipedia</a></p>
+              </div>
+            </div>
+            <div class="tab-pane fade p-4" id="luna17-curiosita">
+              <div class="modal-info-box">
+                <h5>Curiosità</h5>
+                <ul>
+                  <li>Il <span class="termine" data-bs-toggle="tooltip" data-bs-placement="top"
+                      title="Array di prismi retrocalcolanti che riflette un laser esattamente nella direzione di arrivo. Usato per misurare la distanza Terra-Luna con precisione millimetrica.">riflettore
+                      laser</span> fu ritrovato nel 2010 da un team americano che vi sparò sopra un laser dalla Terra.
+                  </li>
+                  <li>Il rover fu venduto all'asta nel 1993 per <strong>68.500 dollari</strong> al figlio del regista di
+                    <em>2001: Odissea nello Spazio</em>.</li>
+                  <li>I piloti erano selezionati tra i migliori conducenti di <span class="termine"
+                      data-bs-toggle="tooltip" data-bs-placement="top"
+                      title="Veicoli blindati militari: i piloti di Lunokhod erano scelti per la capacità di guidare in condizioni difficili con visibilità limitata, abilità analoga al guidare un rover con immagini ritardate.">veicoli
+                      blindati</span> dell'esercito sovietico.</li>
+                  <li>Lunokhod 1 analizzò <strong>537 campioni</strong> e scattò oltre <strong>20.000
+                      fotografie</strong>.</li>
+                </ul>
+                <p class="fonte-credito">Fonte: <a href="https://it.wikipedia.org/wiki/Lunokhod_1" target="_blank"
+                    rel="noopener">Wikipedia</a></p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- APOLLO 8 -->
+  <div class="modal fade" id="modal-apollo8" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-fullscreen modal-dialog-scrollable">
+      <div class="modal-content modal-missione-content">
+        <div class="modal-header modal-missione-header">
+          <h2 class="modal-title bangers-regular text-purple">🌕 Apollo 8 (1968)</h2>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body p-0">
+          <ul class="nav nav-tabs modal-tabs" role="tablist">
+            <li class="nav-item"><button class="nav-link active" data-bs-toggle="tab"
+                data-bs-target="#apollo8-storia">📖 Storia</button></li>
+            <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#apollo8-costruzione">🔧
+                Costruzione</button></li>
+            <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#apollo8-curiosita">💡
+                Curiosità</button></li>
+          </ul>
+          <div class="tab-content modal-tab-content">
+            <div class="tab-pane fade show active p-4" id="apollo8-storia">
+              <div class="modal-info-box">
+                <h5>Storia</h5>
+                <p>Apollo 8, lanciata il <strong>21 dicembre 1968</strong>, fu la prima missione a lasciare l'<span
+                    class="termine" data-bs-toggle="tooltip" data-bs-placement="top"
+                    title="LEO (Low Earth Orbit): fascia tra ~200 e ~2.000 km dove orbitano la ISS e i satelliti. Apollo 8 fu la prima missione umana a uscirne.">orbita
+                    terrestre bassa</span> e orbitare attorno alla Luna. La vigilia di Natale fu scattata <span
+                    class="termine" data-bs-toggle="tooltip" data-bs-placement="top"
+                    title="Earthrise: fotografia scattata da William Anders il 24 dicembre 1968 — la prima immagine a colori della Terra che sorge sull'orizzonte lunare. Votata foto più influente del XX secolo da Life Magazine.">Earthrise</span>,
+                  una delle immagini più influenti della storia.</p>
+                <p class="fonte-credito">Fonte: <a href="https://www.nasa.gov/mission/apollo-8/" target="_blank"
+                    rel="noopener">NASA</a></p>
+              </div>
+            </div>
+            <div class="tab-pane fade p-4" id="apollo8-costruzione">
+              <div class="modal-info-box">
+                <h5>Costruzione e tecnica</h5>
+                <p>Apollo 8 usava il <span class="termine" data-bs-toggle="tooltip" data-bs-placement="top"
+                    title="Saturn V: razzo più potente mai costruito, 111 m di altezza, 3.400 t al decollo, 5 motori F-1. Non ha mai perso un volo con equipaggio.">Saturn
+                    V</span> e il <span class="termine" data-bs-toggle="tooltip" data-bs-placement="top"
+                    title="CSM: Modulo di Comando (3 astronauti) + Modulo di Servizio (motore, serbatoi, celle a combustibile). Il Modulo Lunare non era ancora pronto.">Modulo
+                    di Comando/Servizio</span> senza Modulo Lunare. Fu accelerata grazie a <span class="termine"
+                    data-bs-toggle="tooltip" data-bs-placement="top"
+                    title="Intelligence CIA indicava che l'URSS stava preparando una missione con equipaggio attorno alla Luna. Apollo 8 fu decisa in 4 mesi per arrivare per primi.">intelligence
+                    su un possibile volo lunare sovietico</span>.</p>
+                <p class="fonte-credito">Fonte: <a href="https://www.nasa.gov/mission/apollo-8/" target="_blank"
+                    rel="noopener">NASA</a></p>
+              </div>
+            </div>
+            <div class="tab-pane fade p-4" id="apollo8-curiosita">
+              <div class="modal-info-box">
+                <h5>Curiosità</h5>
+                <ul>
+                  <li>"Earthrise" fu votata la foto più influente del XX secolo da <em>Life</em>.</li>
+                  <li>La missione fu decisa in soli <strong>4 mesi</strong>.</li>
+                  <li>Borman soffriva di mal di spazio durante il volo; la NASA tenne il fatto segreto per anni.</li>
+                  <li>Fu la prima volta che gli esseri umani videro la Terra come un'<span class="termine"
+                      data-bs-toggle="tooltip" data-bs-placement="top"
+                      title="La prima volta in assoluto che un essere umano vedeva l'intera Terra come una sfera nell'oscurità — contribuì alla nascita del movimento ambientalista.">unica
+                      piccola sfera nell'oscurità</span>.</li>
+                </ul>
+                <p class="fonte-credito">Fonte: <a href="https://www.nasa.gov/mission/apollo-8/" target="_blank"
+                    rel="noopener">NASA</a></p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- APOLLO 11 -->
+  <div class="modal fade" id="modal-apollo11" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-fullscreen modal-dialog-scrollable">
+      <div class="modal-content modal-missione-content">
+        <div class="modal-header modal-missione-header">
+          <h2 class="modal-title bangers-regular text-purple">🌕 Apollo 11 (1969)</h2>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body p-0">
+          <ul class="nav nav-tabs modal-tabs" role="tablist">
+            <li class="nav-item"><button class="nav-link active" data-bs-toggle="tab" data-bs-target="#ap11-storia">📖
+                Storia</button></li>
+            <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#ap11-costruzione">🔧
+                Costruzione</button></li>
+            <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#ap11-funzionamento">⚙️
+                Funzionamento</button></li>
+            <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#ap11-curiosita">💡
+                Curiosità</button></li>
+          </ul>
+          <div class="tab-content modal-tab-content">
+            <div class="tab-pane fade show active p-4" id="ap11-storia">
+              <div class="modal-info-box">
+                <h5>Contesto storico</h5>
+                <p><strong>Apollo 11</strong> fu la prima a portare esseri umani sulla Luna. Il <strong>20 luglio
+                    1969</strong>, Armstrong e Aldrin atterrarono nel <span class="termine" data-bs-toggle="tooltip"
+                    data-bs-placement="top"
+                    title="Mare Tranquillitatis: pianura basaltica sul lato visibile della Luna. Scelta per la relativa piattezza e assenza di grandi crateri.">Mare
+                    della Tranquillità</span>, mentre <strong>Michael Collins</strong> orbitava nel <span
+                    class="termine" data-bs-toggle="tooltip" data-bs-placement="top"
+                    title="Modulo di Comando Columbia: la parte abitabile del veicolo Apollo dove vivevano gli astronauti durante il viaggio. È l'unica parte che tornò sulla Terra.">Modulo
+                    di Comando</span>. Circa <strong>600 milioni di persone</strong> seguirono l'evento.</p>
+                <p class="fonte-credito">Fonte: <a href="https://www.nasa.gov/mission/apollo-11/" target="_blank"
+                    rel="noopener">NASA</a></p>
+              </div>
+            </div>
+            <div class="tab-pane fade p-4" id="ap11-costruzione">
+              <div class="modal-info-box">
+                <h5>Come fu costruita</h5>
+                <p>Il sistema Apollo era composto da tre moduli: il <strong>Modulo di Comando Columbia</strong> (North
+                  American Rockwell), il <strong>Modulo di Servizio</strong> e il <strong>Modulo Lunare Eagle</strong>
+                  (<span class="termine" data-bs-toggle="tooltip" data-bs-placement="top"
+                    title="Grumman Aircraft Engineering: costruì il Modulo Lunare Eagle. Con due stadi — discesa e ascesa — il progetto era così insolito che fu detto 'una macchina che non avrebbe mai dovuto volare nell'atmosfera'.">Grumman</span>).
+                  Il razzo vettore era il <span class="termine" data-bs-toggle="tooltip" data-bs-placement="top"
+                    title="Saturn V: 111 m di altezza, 2.800 t al decollo. Non ha mai perso un volo con equipaggio.">Saturn
+                    V</span>. Lo sviluppo totale costò circa <strong>25 miliardi di dollari</strong>.</p>
+                <p class="fonte-credito">Fonte: <a href="https://www.nasa.gov/mission/apollo-11/" target="_blank"
+                    rel="noopener">NASA</a></p>
+              </div>
+            </div>
+            <div class="tab-pane fade p-4" id="ap11-funzionamento">
+              <div class="modal-info-box">
+                <h5>Come funzionava</h5>
+                <p>Il Saturn V bruciava ~<strong>2.000 t di propellente</strong> nei primi 2,5 minuti. Il Modulo di
+                  Comando era guidato dall'<span class="termine" data-bs-toggle="tooltip" data-bs-placement="top"
+                    title="AGC (Apollo Guidance Computer): 4 KB di RAM, 72 KB di ROM. Circa 100 miliardi di volte meno potente di un iPhone moderno. Il primo computer integrato usato in volo.">AGC</span>
+                  con soli <strong>4 KB di RAM</strong>. Armstrong prese il controllo manuale per evitare un campo di
+                  massi. Lo <span class="termine" data-bs-toggle="tooltip" data-bs-placement="top"
+                    title="Rivestimento in AVCOAT che si ablava bruciando durante il rientro, assorbendo il calore da attrito atmosferico fino a 2.800°C.">scudo
+                    termico ablativo</span> raggiunse <strong>2.800°C</strong>.</p>
+                <p class="fonte-credito">Fonte: <a href="https://www.nasa.gov/mission/apollo-11/" target="_blank"
+                    rel="noopener">NASA</a></p>
+              </div>
+            </div>
+            <div class="tab-pane fade p-4" id="ap11-curiosita">
+              <div class="modal-info-box">
+                <h5>Curiosità</h5>
+                <ul>
+                  <li>L'<span class="termine" data-bs-toggle="tooltip" data-bs-placement="top"
+                      title="AGC: 4 KB di RAM. Un iPhone moderno è circa 100 miliardi di volte più potente.">AGC</span>
+                    aveva meno potenza di un moderno orologio digitale.</li>
+                  <li>I <strong>21,55 kg di rocce lunari</strong> vengono ancora studiati oggi in laboratori di tutto il
+                    mondo.</li>
+                  <li>Nixon aveva preparato un <span class="termine" data-bs-toggle="tooltip" data-bs-placement="top"
+                      title="Discorso 'In Event of Moon Disaster', redatto da William Safire e mai letto. Scoperto e pubblicato nel 1999.">discorso
+                      di condoglianze</span> per il caso di fallimento della missione.</li>
+                </ul>
+                <p class="fonte-credito">Fonte: <a href="https://www.nasa.gov/mission/apollo-11/" target="_blank"
+                    rel="noopener">NASA</a></p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- APOLLO 12 -->
+  <div class="modal fade" id="modal-apollo12" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-fullscreen modal-dialog-scrollable">
+      <div class="modal-content modal-missione-content">
+        <div class="modal-header modal-missione-header">
+          <h2 class="modal-title bangers-regular text-purple">🌕 Apollo 12 (1969)</h2>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body p-0">
+          <ul class="nav nav-tabs modal-tabs" role="tablist">
+            <li class="nav-item"><button class="nav-link active" data-bs-toggle="tab"
+                data-bs-target="#apollo12-storia">📖 Storia</button></li>
+            <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#apollo12-curiosita">💡
+                Curiosità</button></li>
+          </ul>
+          <div class="tab-content modal-tab-content">
+            <div class="tab-pane fade show active p-4" id="apollo12-storia">
+              <div class="modal-info-box">
+                <h5>Storia</h5>
+                <p>Apollo 12 atterrò nell'<span class="termine" data-bs-toggle="tooltip" data-bs-placement="top"
+                    title="Oceanus Procellarum: 'Oceano delle Tempeste' — il più grande mare lunare, ~2.500 km di diametro.">Oceanus
+                    Procellarum</span> il <strong>19 novembre 1969</strong>, a soli <strong>183 m</strong> dalla sonda
+                  <span class="terme termine" data-bs-toggle="tooltip" data-bs-placement="top"
+                    title="Surveyor 3: sonda robotica NASA atterrata il 20 aprile 1967. Apollo 12 atterrò accanto per recuperarne parti e studiare 2 anni di esposizione all'ambiente lunare.">Surveyor
+                    3</span>. L'equipaggio recuperò una fotocamera con <span class="terme termine"
+                    data-bs-toggle="tooltip" data-bs-placement="top"
+                    title="Streptococcus mitis: batterio trovato nella fotocamera. La sua sopravvivenza fu poi messa in dubbio come contaminazione avvenuta al momento dell'apertura sulla Terra.">batteri
+                    vivi</span> dopo 2 anni nello spazio. Due fulmini colpirono il razzo durante il lancio: li salvò il
+                  controllore <span class="termine" data-bs-toggle="tooltip" data-bs-placement="top"
+                    title="John Aaron: controllore NASA che riconobbe il pattern dei dati degradati dai fulmini e suggerì di attivare il circuito SCE/Auxiliary, riportando tutti i sistemi online.">John
+                    Aaron</span>.</p>
+                <p class="fonte-credito">Fonte: <a href="https://www.nasa.gov/mission/apollo-12/" target="_blank"
+                    rel="noopener">NASA</a></p>
+              </div>
+            </div>
+            <div class="tab-pane fade p-4" id="apollo12-curiosita">
+              <div class="modal-info-box">
+                <h5>Curiosità</h5>
+                <ul>
+                  <li>I batteri trovati aprirono il dibattito sulla <span class="termine" data-bs-toggle="tooltip"
+                      data-bs-placement="top"
+                      title="Panspermia: teoria che la vita possa diffondersi tra pianeti tramite meteoriti. Il caso Surveyor 3 fu poi messo in dubbio come contaminazione terrestre.">panspermia</span>.
+                  </li>
+                  <li>Il <span class="termine" data-bs-toggle="tooltip" data-bs-placement="top"
+                      title="Il Saturn V in volo aveva ionizzato l'atmosfera carica di temporale, fungendo da parafulmine — un rischio non previsto prima di Apollo 12.">canale
+                      ionizzato creato dal razzo</span> aveva innescato i fulmini.</li>
+                  <li>Conrad si scommise con una giornalista che avrebbe detto una frase specifica sulla Luna: la disse,
+                    e vinse.</li>
+                </ul>
+                <p class="fonte-credito">Fonte: <a href="https://www.nasa.gov/mission/apollo-12/" target="_blank"
+                    rel="noopener">NASA</a></p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- APOLLO 13 -->
+  <div class="modal fade" id="modal-apollo13" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-fullscreen modal-dialog-scrollable">
+      <div class="modal-content modal-missione-content">
+        <div class="modal-header modal-missione-header">
+          <h2 class="modal-title bangers-regular text-purple">🌕 Apollo 13 (1970)</h2>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body p-0">
+          <ul class="nav nav-tabs modal-tabs" role="tablist">
+            <li class="nav-item"><button class="nav-link active" data-bs-toggle="tab"
+                data-bs-target="#apollo13-storia">📖 Storia</button></li>
+            <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#apollo13-curiosita">💡
+                Curiosità</button></li>
+          </ul>
+          <div class="tab-content modal-tab-content">
+            <div class="tab-pane fade show active p-4" id="apollo13-storia">
+              <div class="modal-info-box">
+                <h5>Storia</h5>
+                <p>Apollo 13 fu lanciata l'<strong>11 aprile 1970</strong>. A <strong>321.860 km</strong> dalla Terra un
+                  <span class="termine" data-bs-toggle="tooltip" data-bs-placement="top"
+                    title="Serbatoio ossigeno n. 2 del Modulo di Servizio: esplose a causa di un termostato difettoso del 1968. Danneggiò anche il serbatoio n. 1, privando la capsula di ossigeno ed elettricità.">serbatoio
+                    di ossigeno</span> esplose. L'equipaggio si rifugiò nel <span class="termine"
+                    data-bs-toggle="tooltip" data-bs-placement="top"
+                    title="Modulo Lunare Aquarius: progettato per 2 persone per 2 giorni — dovette ospitare 3 astronauti per 4 giorni come scialuppa di salvataggio.">Modulo
+                    Lunare come scialuppa</span>. Costruirono un <span class="termine" data-bs-toggle="tooltip"
+                    data-bs-placement="top"
+                    title="Adattatore improvvisato: cartucce tonde di LiOH incompatibili con i supporti quadrati del CM. Gli ingegneri inventarono in tempo reale un adattatore con nastro adesivo, tubi di plastica e sacchi di nylon.">filtro
+                    CO₂ improvvisato</span>. Il <strong>17 aprile</strong> ammaraggiarono sani e salvi.</p>
+                <p class="fonte-credito">Fonte: <a href="https://www.nasa.gov/mission/apollo-13/" target="_blank"
+                    rel="noopener">NASA</a></p>
+              </div>
+            </div>
+            <div class="tab-pane fade p-4" id="apollo13-curiosita">
+              <div class="modal-info-box">
+                <h5>Curiosità</h5>
+                <ul>
+                  <li>La frase <span class="termine" data-bs-toggle="tooltip" data-bs-placement="top"
+                      title="La frase originale di Jack Swigert fu 'Houston, we've had a problem' (passato). Il film del 1995 la cambiò in presente per renderla più drammatica.">"Houston,
+                      abbiamo un problema"</span> è in realtà al passato — il film la modificò.</li>
+                  <li>L'equipaggio bevve appena <strong>200 ml</strong> di acqua al giorno, disidratandosi gravemente.
+                  </li>
+                  <li>Il <span class="terme termine" data-bs-toggle="tooltip" data-bs-placement="top"
+                      title="Termostato da 65V installato nel 1968: quando il serbatoio fu riscaldato in prova, non aprì e il riscaldatore bruciò l'isolamento dei fili — un difetto dormiente per 2 anni.">termostato
+                      difettoso</span> era stato installato anni prima e mai aggiornato.</li>
+                </ul>
+                <p class="fonte-credito">Fonte: <a href="https://www.nasa.gov/mission/apollo-13/" target="_blank"
+                    rel="noopener">NASA</a></p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- APOLLO 15 -->
+  <div class="modal fade" id="modal-apollo15" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-fullscreen modal-dialog-scrollable">
+      <div class="modal-content modal-missione-content">
+        <div class="modal-header modal-missione-header">
+          <h2 class="modal-title bangers-regular text-purple">🌕 Apollo 15 (1971)</h2>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body p-0">
+          <ul class="nav nav-tabs modal-tabs" role="tablist">
+            <li class="nav-item"><button class="nav-link active" data-bs-toggle="tab"
+                data-bs-target="#apollo15-storia">📖 Storia</button></li>
+            <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#apollo15-curiosita">💡
+                Curiosità</button></li>
+          </ul>
+          <div class="tab-content modal-tab-content">
+            <div class="tab-pane fade show active p-4" id="apollo15-storia">
+              <div class="modal-info-box">
+                <h5>Storia</h5>
+                <p>Apollo 15 fu la prima missione <span class="termine" data-bs-toggle="tooltip" data-bs-placement="top"
+                    title="Missioni 'J': Apollo 15, 16 e 17 — lunghe permanenze (3 giorni sulla Luna), rover LRV e raccolta scientifica intensiva.">di
+                    tipo «J»</span>, atterrando alle pendici del <span class="termine" data-bs-toggle="tooltip"
+                    data-bs-placement="top"
+                    title="Mons Hadley: rilievo lunare alto ~4.500 m. La zona fu scelta per la presenza di rocce primordiali esposte dalle frane lungo i pendii.">Monte
+                    Hadley</span> nel luglio 1971. Per la prima volta fu portato il <span class="termine"
+                    data-bs-toggle="tooltip" data-bs-placement="top"
+                    title="LRV (Lunar Roving Vehicle): buggy elettrico a 4 ruote, lungo 3 m, pesante 210 kg. Velocità max 18 km/h. Permetteva di esplorare fino a 9,7 km dal LM.">LRV</span>.
+                  Fu trovata la <span class="termine" data-bs-toggle="tooltip" data-bs-placement="top"
+                    title="Genesis Rock (campione 15415): anortossite pura, vecchia 4,5 miliardi di anni — quasi l'età del Sistema Solare. Il campione lunare più prezioso mai raccolto.">Genesis
+                    Rock</span>.</p>
+                <p class="fonte-credito">Fonte: <a href="https://www.nasa.gov/mission/apollo-15/" target="_blank"
+                    rel="noopener">NASA</a></p>
+              </div>
+            </div>
+            <div class="tab-pane fade p-4" id="apollo15-curiosita">
+              <div class="modal-info-box">
+                <h5>Curiosità</h5>
+                <ul>
+                  <li>David Scott dimostrò la <span class="termine" data-bs-toggle="tooltip" data-bs-placement="top"
+                      title="Legge di caduta libera di Galileo: tutti i corpi cadono alla stessa accelerazione nel vuoto. Senza atmosfera, un martello e una piuma cadono in sincronia.">legge
+                      di Galileo</span> lasciando cadere insieme un martello e una piuma.</li>
+                  <li>Il <span class="terme termine" data-bs-toggle="tooltip" data-bs-placement="top"
+                      title="LRV: raggiunse 18 km/h su Apollo 15, guidato da James Irwin — record di velocità sulla Luna.">LRV</span>
+                    raggiunse la velocità record di <strong>18 km/h</strong>.</li>
+                  <li>Al rientro, uno dei tre <span class="termine" data-bs-toggle="tooltip" data-bs-placement="top"
+                      title="3 paracadute da 25 m ciascuno. Su Apollo 15 uno non si aprì: la capsula ammarò a 40 km/h invece di 35, dentro i limiti di sicurezza.">paracadute
+                      principali</span> non si aprì — capsula ammarò più duramente ma in sicurezza.</li>
+                </ul>
+                <p class="fonte-credito">Fonte: <a href="https://www.nasa.gov/mission/apollo-15/" target="_blank"
+                    rel="noopener">NASA</a></p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- APOLLO 17 -->
+  <div class="modal fade" id="modal-apollo17" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-fullscreen modal-dialog-scrollable">
+      <div class="modal-content modal-missione-content">
+        <div class="modal-header modal-missione-header">
+          <h2 class="modal-title bangers-regular text-purple">🌕 Apollo 17 (1972)</h2>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body p-0">
+          <ul class="nav nav-tabs modal-tabs" role="tablist">
+            <li class="nav-item"><button class="nav-link active" data-bs-toggle="tab"
+                data-bs-target="#apollo17-storia">📖 Storia</button></li>
+            <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#apollo17-curiosita">💡
+                Curiosità</button></li>
+          </ul>
+          <div class="tab-content modal-tab-content">
+            <div class="tab-pane fade show active p-4" id="apollo17-storia">
+              <div class="modal-info-box">
+                <h5>Storia</h5>
+                <p>Apollo 17, lanciata il <strong>7 dicembre 1972</strong>, fu l'ultima missione con esseri umani sulla
+                  Luna. <span class="termine" data-bs-toggle="tooltip" data-bs-placement="top"
+                    title="Eugene Cernan (1934–2017): comandante di Apollo 17, l'ultimo uomo a camminare sulla Luna. Scrisse le iniziali della figlia Tracy (TDC) nella regolite.">Cernan</span>,
+                  <span class="termine" data-bs-toggle="tooltip" data-bs-placement="top"
+                    title="Harrison Schmitt: geologo e astronauta, unico scienziato a camminare sulla Luna. Trovò il suolo arancione — vetro vulcanico di 3,64 miliardi di anni.">Schmitt</span>
+                  e Evans stabilirono record: <strong>74h 59min</strong> sulla Luna, <strong>35,7 km</strong> col rover,
+                  <strong>110,5 kg</strong> di campioni. Fu scattata <span class="terme termine"
+                    data-bs-toggle="tooltip" data-bs-placement="top"
+                    title="The Blue Marble (AS17-148-22727): fotografia della Terra intera scattata a ~45.000 km il 7 dicembre 1972. Una delle immagini più riprodotte nella storia umana.">The
+                    Blue Marble</span>.</p>
+                <p class="fonte-credito">Fonte: <a href="https://www.nasa.gov/mission/apollo-17/" target="_blank"
+                    rel="noopener">NASA</a></p>
+              </div>
+            </div>
+            <div class="tab-pane fade p-4" id="apollo17-curiosita">
+              <div class="modal-info-box">
+                <h5>Curiosità</h5>
+                <ul>
+                  <li>Schmitt trovò <span class="terme termine" data-bs-toggle="tooltip" data-bs-placement="top"
+                      title="Suolo arancione (campione 74220): vetro vulcanico di 3,64 miliardi di anni, formatosi da un'eruzione esplosiva. La più grande sorpresa geologica del programma Apollo.">suolo
+                      arancione</span>, poi identificato come vetro vulcanico antico.</li>
+                  <li>Cernan scrisse <span class="terme termine" data-bs-toggle="tooltip" data-bs-placement="top"
+                      title="TDC: iniziali di Tracy Dawn Cernan, la figlia. Scritte con il dito nella regolite — rimarranno per milioni di anni senza vento che le cancelli.">TDC</span>
+                    nella regolite: le iniziali della figlia, destinate a durare milioni di anni.</li>
+                  <li>Fu l'ultimo lancio notturno di un <span class="termine" data-bs-toggle="tooltip"
+                      data-bs-placement="top"
+                      title="Saturn V: il lancio notturno di Apollo 17 (00:33 del 7 dic.) fu l'unico della serie — la fiamma illuminò il cielo ed era visibile a occhio nudo fino a 800 km.">Saturn
+                      V</span>: visibile a occhio nudo fino a <strong>800 km</strong>.</li>
+                </ul>
+                <p class="fonte-credito">Fonte: <a href="https://www.nasa.gov/mission/apollo-17/" target="_blank"
+                    rel="noopener">NASA</a></p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SPUTNIK -->
+  <div class="modal fade" id="modal-sputnik" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-fullscreen modal-dialog-scrollable">
+      <div class="modal-content modal-missione-content">
+        <div class="modal-header modal-missione-header">
+          <h2 class="modal-title bangers-regular text-purple">🛰️ Sputnik 1 (1957)</h2>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body p-0">
+          <ul class="nav nav-tabs modal-tabs" role="tablist">
+            <li class="nav-item"><button class="nav-link active" data-bs-toggle="tab" data-bs-target="#sp1-storia">📖
+                Storia</button></li>
+            <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#sp1-costruzione">🔧
+                Costruzione</button></li>
+            <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#sp1-funzionamento">⚙️
+                Funzionamento</button></li>
+            <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#sp1-curiosita">💡
+                Curiosità</button></li>
+          </ul>
+          <div class="tab-content modal-tab-content">
+            <div class="tab-pane fade show active p-4" id="sp1-storia">
+              <div class="modal-info-box">
+                <h5>Contesto storico</h5>
+                <p>Il <strong>4 ottobre 1957</strong> l'URSS lanciò <strong>Sputnik 1</strong>, il primo <span
+                    class="termine" data-bs-toggle="tooltip" data-bs-placement="top"
+                    title="Satellite artificiale: oggetto costruito dall'uomo posto in orbita tramite un razzo. In orbita, la velocità orizzontale bilancia la caduta gravitazionale.">satellite
+                    artificiale</span> della storia. Il cosiddetto <span class="termine" data-bs-toggle="tooltip"
+                    data-bs-placement="top"
+                    title="Momento Sputnik: il trauma psicologico negli USA causato dal lancio. Fece capire che l'URSS poteva colpire qualsiasi punto della Terra con missili balistici intercontinentali.">momento
+                    Sputnik</span> spinse gli USA a fondare la <span class="termine" data-bs-toggle="tooltip"
+                    data-bs-placement="top"
+                    title="NASA – National Aeronautics and Space Administration: fondata il 29 luglio 1958 come risposta diretta a Sputnik.">NASA</span>
+                  nel 1958.</p>
+                <p class="fonte-credito">Fonte: <a href="https://it.wikipedia.org/wiki/Sputnik_1" target="_blank"
+                    rel="noopener">Wikipedia</a></p>
+              </div>
+            </div>
+            <div class="tab-pane fade p-4" id="sp1-costruzione">
+              <div class="modal-info-box">
+                <h5>Come fu costruito</h5>
+                <p>Sputnik 1 era una sfera di <span class="termine" data-bs-toggle="tooltip" data-bs-placement="top"
+                    title="Lega leggera di alluminio, magnesio e titanio usata nell'industria aerospaziale per basso peso e alta resistenza meccanica.">alluminio-magnesio-titanio</span>,
+                  diametro <strong>58 cm</strong>, peso <strong>83,6 kg</strong>. Conteneva due <span class="termine"
+                    data-bs-toggle="tooltip" data-bs-placement="top"
+                    title="Trasmettitori a 20 e 40 MHz: i bip erano udibili dai radioamatori con normali ricevitori HF.">trasmettitori
+                    radio a batteria</span> e un <span class="termine" data-bs-toggle="tooltip" data-bs-placement="top"
+                    title="Barometro di controllo integrità: se uno strato fosse stato perforato da un micrometeorità, la pressione sarebbe calata cambiando i bip.">barometro
+                    di controllo integrità</span>. Progettato in tre mesi da Korolev per il razzo <span
+                    class="terme termine" data-bs-toggle="tooltip" data-bs-placement="top"
+                    title="R-7 Semyorka: primo ICBM al mondo, sviluppato per portare testate nucleari negli USA — riconvertito per lanciare Sputnik e poi Gagarin.">R-7</span>.
+                </p>
+                <p class="fonte-credito">Fonte: <a href="https://it.wikipedia.org/wiki/Sputnik_1" target="_blank"
+                    rel="noopener">Wikipedia</a></p>
+              </div>
+            </div>
+            <div class="tab-pane fade p-4" id="sp1-funzionamento">
+              <div class="modal-info-box">
+                <h5>Come funzionava</h5>
+                <p>Trasmetteva due segnali alternati a <strong>20,005</strong> e <strong>40,002 MHz</strong>. La durata
+                  dei bip variava con temperatura e pressione. Le batterie garantirono <strong>21 giorni</strong>. Poi
+                  rimase in <span class="termine" data-bs-toggle="tooltip" data-bs-placement="top"
+                    title="Orbita ellittica tra 215 e 939 km, periodo 96 minuti. 1.440 orbite prima del rientro il 4 gennaio 1958.">orbita
+                    ellittica</span> silenziosa fino al rientro il <strong>4 gennaio 1958</strong>.</p>
+                <p class="fonte-credito">Fonte: <a href="https://it.wikipedia.org/wiki/Sputnik_1" target="_blank"
+                    rel="noopener">Wikipedia</a></p>
+              </div>
+            </div>
+            <div class="tab-pane fade p-4" id="sp1-curiosita">
+              <div class="modal-info-box">
+                <h5>Curiosità</h5>
+                <ul>
+                  <li>In russo, "<span class="termine" data-bs-toggle="tooltip" data-bs-placement="top"
+                      title="Слу́тник: 'compagno di viaggio' o 'satellite'. La parola è entrata come prestito in molte lingue.">sputnik</span>"
+                    significa "compagno di viaggio".</li>
+                  <li>I segnali erano captabili con normali <span class="terme termine" data-bs-toggle="tooltip"
+                      data-bs-placement="top"
+                      title="Radioamatori: appassionati che usano attrezzatura domestica per ricevere segnali radio. Nel 1957 potevano captare Sputnik su onde corte.">radio
+                      amatori</span> di tutto il mondo.</li>
+                  <li>Sputnik pesava meno di un adulto eppure cambiò la <span class="terme termine"
+                      data-bs-toggle="tooltip" data-bs-placement="top"
+                      title="Geopolitica: relazioni politiche tra stati basate sul potere militare ed economico. Sputnik spostò l'equilibrio percepito verso l'URSS durante la Guerra Fredda.">geopolitica</span>
+                    mondiale.</li>
+                </ul>
+                <p class="fonte-credito">Fonte: <a href="https://it.wikipedia.org/wiki/Sputnik_1" target="_blank"
+                    rel="noopener">Wikipedia</a></p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- VIKING -->
+  <div class="modal fade" id="modal-viking" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-fullscreen modal-dialog-scrollable">
+      <div class="modal-content modal-missione-content">
+        <div class="modal-header modal-missione-header">
+          <h2 class="modal-title bangers-regular text-purple">🔴 Viking 1 & 2 (1976)</h2>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body p-0">
+          <ul class="nav nav-tabs modal-tabs" role="tablist">
+            <li class="nav-item"><button class="nav-link active" data-bs-toggle="tab" data-bs-target="#viking-storia">📖
+                Storia</button></li>
+            <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#viking-curiosita">💡
+                Curiosità</button></li>
+          </ul>
+          <div class="tab-content modal-tab-content">
+            <div class="tab-pane fade show active p-4" id="viking-storia">
+              <div class="modal-info-box">
+                <h5>Storia</h5>
+                <p>Viking 1 e 2 furono le prime missioni NASA su Marte (1976), composte da un <span class="termine"
+                    data-bs-toggle="tooltip" data-bs-placement="top"
+                    title="Orbiter: modulo che rimane in orbita fotografando la superficie e facendo da ponte radio per il lander.">orbiter</span>
+                  e un <span class="termine" data-bs-toggle="tooltip" data-bs-placement="top"
+                    title="Lander: modulo che atterra sulla superficie usando paracadute + aerofreno + retrorazzi — prima volta su Marte.">lander</span>.
+                  Viking 1 atterrò nel <span class="termine" data-bs-toggle="tooltip" data-bs-placement="top"
+                    title="Chryse Planitia: 'Pianura dell'Oro' — pianura marziana piatta, scelta per la sicurezza dell'atterraggio.">Chryse
+                    Planitia</span> il 20 luglio 1976. I tre esperimenti biologici diedero risultati <span
+                    class="termine" data-bs-toggle="tooltip" data-bs-placement="top"
+                    title="Risultati ambigui: il Labeled Release experiment rilevò CO₂ come da metabolismo microbico. La spiegazione più accettata è chimica inorganica (perclorati nel suolo), ma alcuni scienziati non escludono la vita.">ambigui
+                    e controversi</span>.</p>
+                <p class="fonte-credito">Fonte: <a href="https://www.nasa.gov/mission/viking/" target="_blank"
+                    rel="noopener">NASA</a></p>
+              </div>
+            </div>
+            <div class="tab-pane fade p-4" id="viking-curiosita">
+              <div class="modal-info-box">
+                <h5>Curiosità</h5>
+                <ul>
+                  <li>Viking fotografò la <span class="termine" data-bs-toggle="tooltip" data-bs-placement="top"
+                      title="'Faccia su Marte': collina di 2 km nella regione Cydonia. Sembrava un volto per l'illuminazione radente. Mars Reconnaissance Orbiter (2006) mostrò una normale mesa collinare.">Faccia
+                      su Marte</span>: poi dimostrata essere una normale collina.</li>
+                  <li>Il <span class="termine" data-bs-toggle="tooltip" data-bs-placement="top"
+                      title="Labeled Release (LR): iniettava nutrienti radioattivi (C-14) nel suolo. Rilevò CO₂ come da metabolismo — ancora dibattuto.">Labeled
+                      Release experiment</span> rilevò CO₂ come da metabolismo: ancora controverso.</li>
+                  <li>Viking 1 rimase operativo fino al <strong>1982</strong>, inviando oltre <strong>57.000
+                      fotografie</strong>.</li>
+                </ul>
+                <p class="fonte-credito">Fonte: <a href="https://www.nasa.gov/mission/viking/" target="_blank"
+                    rel="noopener">NASA</a></p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PATHFINDER -->
+  <div class="modal fade" id="modal-pathfinder" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-fullscreen modal-dialog-scrollable">
+      <div class="modal-content modal-missione-content">
+        <div class="modal-header modal-missione-header">
+          <h2 class="modal-title bangers-regular text-purple">🔴 Mars Pathfinder / Sojourner (1997)</h2>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body p-0">
+          <ul class="nav nav-tabs modal-tabs" role="tablist">
+            <li class="nav-item"><button class="nav-link active" data-bs-toggle="tab" data-bs-target="#pf-storia">📖
+                Storia</button></li>
+            <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#pf-curiosita">💡
+                Curiosità</button></li>
+          </ul>
+          <div class="tab-content modal-tab-content">
+            <div class="tab-pane fade show active p-4" id="pf-storia">
+              <div class="modal-info-box">
+                <h5>Storia</h5>
+                <p>Mars Pathfinder atterrò il <strong>4 luglio 1997</strong> con <span class="termine"
+                    data-bs-toggle="tooltip" data-bs-placement="top"
+                    title="24 sfere d'aria gonfiabili che racchiudevano il lander. Dopo paracadute e retrorazzi, rimbalzò fino a 15 volte prima di fermarsi.">airbag
+                    gonfiabili</span>. Dal lander discese <span class="terme termine" data-bs-toggle="tooltip"
+                    data-bs-placement="top"
+                    title="Sojourner ('Residente temporaneo'): 65×48×30 cm, 10,6 kg, si muoveva a 1 cm/s. Progettato per 7 giorni: operò 83.">Sojourner</span>,
+                  il primo rover su Marte. Analizzò <strong>16 rocce</strong>, trovando tracce di <span
+                    class="terme termine" data-bs-toggle="tooltip" data-bs-placement="top"
+                    title="La composizione delle rocce (minerali idratati, ematite) suggerisce che Marte aveva acqua liquida miliardi di anni fa.">acqua
+                    antica</span>.</p>
+                <p class="fonte-credito">Fonte: <a href="https://mars.nasa.gov/mars-exploration/missions/pathfinder/"
+                    target="_blank" rel="noopener">NASA</a></p>
+              </div>
+            </div>
+            <div class="tab-pane fade p-4" id="pf-curiosita">
+              <div class="modal-info-box">
+                <h5>Curiosità</h5>
+                <ul>
+                  <li>Il sito fu chiamato <span class="termine" data-bs-toggle="tooltip" data-bs-placement="top"
+                      title="Carl Sagan (1934–1996): astronomo e divulgatore, autore di Cosmos. Morì il 20 dicembre 1996, 7 mesi prima dell'atterraggio.">Stazione
+                      Commemorativa Carl Sagan</span>.</li>
+                  <li>Le trasmissioni web del 1997 collassarono i server NASA con <strong>47 milioni di accessi in un
+                      giorno</strong>.</li>
+                  <li>Sojourner doveva durare 7 giorni: operò per <strong>83 giorni</strong>, 12 volte il previsto.</li>
+                  <li>Le rocce furono soprannominate <span class="terme termine" data-bs-toggle="tooltip"
+                      data-bs-placement="top"
+                      title="I tecnici soprannominarono le rocce: Yogi, Barnacle Bill, Casper. La tradizione continuò con tutti i rover successivi.">Yogi,
+                      Barnacle Bill e Casper</span>.</li>
+                </ul>
+                <p class="fonte-credito">Fonte: <a href="https://mars.nasa.gov/mars-exploration/missions/pathfinder/"
+                    target="_blank" rel="noopener">NASA</a></p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SOHO -->
+  <div class="modal fade" id="modal-soho" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-fullscreen modal-dialog-scrollable">
+      <div class="modal-content modal-missione-content">
+        <div class="modal-header modal-missione-header">
+          <h2 class="modal-title bangers-regular text-purple">☀️ SOHO (1995 – operativo)</h2>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body p-0">
+          <ul class="nav nav-tabs modal-tabs" role="tablist">
+            <li class="nav-item"><button class="nav-link active" data-bs-toggle="tab" data-bs-target="#soho-storia">📖
+                Storia</button></li>
+            <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#soho-curiosita">💡
+                Curiosità</button></li>
+          </ul>
+          <div class="tab-content modal-tab-content">
+            <div class="tab-pane fade show active p-4" id="soho-storia">
+              <div class="modal-info-box">
+                <h5>Storia</h5>
+                <p>SOHO (Solar and Heliospheric Observatory), missione ESA/NASA lanciata nel <strong>dicembre
+                    1995</strong>, ancora operativa nel 2025. Posizionata nel <span class="termine"
+                    data-bs-toggle="tooltip" data-bs-placement="top"
+                    title="Punto di Lagrange L1: posizione di equilibrio gravitazionale tra Terra e Sole, a ~1,5 milioni di km dalla Terra. La sonda orbita attorno al Sole insieme alla Terra, sempre tra i due corpi.">punto
+                    di Lagrange L1</span>, osserva il Sole 24/7. Ha rivoluzionato <span class="termine"
+                    data-bs-toggle="tooltip" data-bs-placement="top"
+                    title="Eliosismologia: studio delle onde sismiche nel Sole per dedurne la struttura interna — come la sismologia usa i terremoti per studiare l'interno della Terra.">l'eliosismologia</span>,
+                  il <span class="terme termine" data-bs-toggle="tooltip" data-bs-placement="top"
+                    title="Vento solare: flusso di particelle cariche (protoni, elettroni) emesso dal Sole a 400–800 km/s. Causa le aurore e può danneggiare satelliti.">vento
+                    solare</span> e le <span class="terme termine" data-bs-toggle="tooltip" data-bs-placement="top"
+                    title="CME: espulsioni di miliardi di tonnellate di plasma a milioni di km/h. Se colpiscono la Terra causano blackout elettrici e interruzioni GPS.">espulsioni
+                    di massa coronale</span>. Scoperta inattesa: ha rilevato oltre <strong>4.000 comete</strong>.</p>
+                <p class="fonte-credito">Fonte: <a href="https://soho.nascom.nasa.gov/" target="_blank"
+                    rel="noopener">ESA/NASA</a></p>
+              </div>
+            </div>
+            <div class="tab-pane fade p-4" id="soho-curiosita">
+              <div class="modal-info-box">
+                <h5>Curiosità</h5>
+                <ul>
+                  <li>La maggior parte delle comete scoperte da SOHO furono identificate da <span class="terme termine"
+                      data-bs-toggle="tooltip" data-bs-placement="top"
+                      title="Citizen scientists: volontari non professionisti che analizzano immagini pubbliche di SOHO online — hanno scoperto migliaia di comete 'sungrazers'.">cittadini
+                      comuni</span> online.</li>
+                  <li>Nel 1998 SOHO perse il contatto per <strong>3 mesi</strong> per errore operativo: fu recuperata
+                    contro ogni aspettativa.</li>
+                  <li>SOHO ha superato di <strong>30 anni</strong> la durata prevista di 2 anni.</li>
+                  <li>Le immagini in tempo reale sono usate per <span class="terme termine" data-bs-toggle="tooltip"
+                      data-bs-placement="top"
+                      title="Space weather forecasting: monitoraggio di eruzioni solari e CME per proteggere satelliti, reti elettriche, GPS e astronauti.">previsioni
+                      del clima spaziale</span>.</li>
+                </ul>
+                <p class="fonte-credito">Fonte: <a href="https://soho.nascom.nasa.gov/" target="_blank"
+                    rel="noopener">ESA/NASA</a></p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PIONEER -->
+  <div class="modal fade" id="modal-pioneer" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-fullscreen modal-dialog-scrollable">
+      <div class="modal-content modal-missione-content">
+        <div class="modal-header modal-missione-header">
+          <h2 class="modal-title bangers-regular text-purple">🪐 Pioneer 10 & 11</h2>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body p-0">
+          <ul class="nav nav-tabs modal-tabs" role="tablist">
+            <li class="nav-item"><button class="nav-link active" data-bs-toggle="tab"
+                data-bs-target="#pioneer-storia">📖 Storia</button></li>
+            <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#pioneer-curiosita">💡
+                Curiosità</button></li>
+          </ul>
+          <div class="tab-content modal-tab-content">
+            <div class="tab-pane fade show active p-4" id="pioneer-storia">
+              <div class="modal-info-box">
+                <h5>Storia</h5>
+                <p>Pioneer 10 (1972) fu il primo veicolo ad attraversare la <span class="termine"
+                    data-bs-toggle="tooltip" data-bs-placement="top"
+                    title="Fascia degli Asteroidi: zona tra Marte e Giove con milioni di asteroidi. Temuta dai progettisti — Pioneer 10 dimostrò che era sicura da attraversare.">Fascia
+                    degli Asteroidi</span> e sorvolare Giove (1973). Pioneer 11 sorvolò Giove (1974) e poi Saturno.
+                  Pioneer 10 superò l'orbita di Nettuno nel 1983. L'ultimo segnale fu ricevuto nel
+                  <strong>2003</strong>.</p>
+                <p class="fonte-credito">Fonte: <a href="https://www.nasa.gov/missions/pioneer/" target="_blank"
+                    rel="noopener">NASA</a></p>
+              </div>
+            </div>
+            <div class="tab-pane fade p-4" id="pioneer-curiosita">
+              <div class="modal-info-box">
+                <h5>Curiosità</h5>
+                <ul>
+                  <li>Entrambe portano la <span class="termine" data-bs-toggle="tooltip" data-bs-placement="top"
+                      title="Targa Pioneer: placca in alluminio dorato con posizione del Sistema Solare rispetto a 14 pulsar, sagome di uomo e donna, schema dell'atomo di idrogeno. Progettata da Sagan e Drake in 3 settimane.">Targa
+                      Pioneer</span>: messaggio per civiltà aliene.</li>
+                  <li>L'<span class="terme termine" data-bs-toggle="tooltip" data-bs-placement="top"
+                      title="Anomalia Pioneer: le sonde erano lievemente più lente del previsto. Per decenni attribuita a forze misteriose — nel 2012 spiegata dalla pressione della radiazione termica degli RTG.">Anomalia
+                      Pioneer</span> fu un enigma per decenni.</li>
+                  <li>Pioneer 10 era previsto per 21 mesi: trasmise dati per oltre <strong>30 anni</strong>.</li>
+                </ul>
+                <p class="fonte-credito">Fonte: <a href="https://www.nasa.gov/missions/pioneer/" target="_blank"
+                    rel="noopener">NASA</a></p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- VOYAGER -->
+  <div class="modal fade" id="modal-voyager" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-fullscreen modal-dialog-scrollable">
+      <div class="modal-content modal-missione-content">
+        <div class="modal-header modal-missione-header">
+          <h2 class="modal-title bangers-regular text-purple">🪐 Voyager 1 & 2</h2>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body p-0">
+          <ul class="nav nav-tabs modal-tabs" role="tablist">
+            <li class="nav-item"><button class="nav-link active" data-bs-toggle="tab"
+                data-bs-target="#voyager-storia">📖 Storia</button></li>
+            <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#voyager-curiosita">💡
+                Curiosità</button></li>
+          </ul>
+          <div class="tab-content modal-tab-content">
+            <div class="tab-pane fade show active p-4" id="voyager-storia">
+              <div class="modal-info-box">
+                <h5>Storia</h5>
+                <p>Voyager 1 e 2 (1977) sfruttarono un raro <span class="termine" data-bs-toggle="tooltip"
+                    data-bs-placement="top"
+                    title="Allineamento del 'Grand Tour' (ogni 175 anni): nel 1977 Giove, Saturno, Urano e Nettuno erano allineati per 4 fionde gravitazionali consecutive.">allineamento
+                    planetario</span>. Voyager 2 fu l'unica sonda a visitare <span class="terme termine"
+                    data-bs-toggle="tooltip" data-bs-placement="top"
+                    title="Urano (flyby 1986): pianeta inclinato di 98° sul proprio asse. Voyager 2 scoprì 10 nuove lune e 2 nuovi anelli.">Urano</span>
+                  (1986) e <span class="terme termine" data-bs-toggle="tooltip" data-bs-placement="top"
+                    title="Nettuno (flyby 1989): Voyager 2 scoprì la Grande Macchia Scura e i geyser di azoto su Tritone.">Nettuno</span>
+                  (1989). Entrambe sono ancora operative nello <span class="terme termine" data-bs-toggle="tooltip"
+                    data-bs-placement="top"
+                    title="Spazio interstellare: la regione oltre l'eliosfera. Voyager 1 l'ha raggiunta nel 2012, Voyager 2 nel 2018. I dati impiegano 22 ore per arrivare sulla Terra.">spazio
+                    interstellare</span>.</p>
+                <p class="fonte-credito">Fonte: <a href="https://voyager.jpl.nasa.gov/" target="_blank"
+                    rel="noopener">NASA/JPL</a></p>
+              </div>
+            </div>
+            <div class="tab-pane fade p-4" id="voyager-curiosita">
+              <div class="modal-info-box">
+                <h5>Curiosità</h5>
+                <ul>
+                  <li>Entrambe portano il <span class="terme termine" data-bs-toggle="tooltip" data-bs-placement="top"
+                      title="Disco d'Oro: disco in rame dorato con suoni della Terra, 27 brani musicali, 116 immagini codificate e messaggi. Progettato da Carl Sagan in 6 settimane.">Disco
+                      d'Oro</span>: messaggio per civiltà aliene.</li>
+                  <li>Voyager 1 è l'oggetto più lontano dalla Terra: oltre <strong>24 miliardi di km</strong> nel 2025.
+                  </li>
+                  <li>La <span class="terme termine" data-bs-toggle="tooltip" data-bs-placement="top"
+                      title="Pale Blue Dot: fotografia della Terra a ~6 miliardi di km, scattata il 14 febbraio 1990 su proposta di Carl Sagan. La Terra appare come un pallido punto azzurro in un raggio di luce.">Pale
+                      Blue Dot</span> fu scattata nel 1990 su proposta di Carl Sagan.</li>
+                </ul>
+                <p class="fonte-credito">Fonte: <a href="https://voyager.jpl.nasa.gov/" target="_blank"
+                    rel="noopener">NASA/JPL</a></p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- GALILEO -->
+  <div class="modal fade" id="modal-galileo" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-fullscreen modal-dialog-scrollable">
+      <div class="modal-content modal-missione-content">
+        <div class="modal-header modal-missione-header">
+          <h2 class="modal-title bangers-regular text-purple">🪐 Galileo (Giove)</h2>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body p-0">
+          <ul class="nav nav-tabs modal-tabs" role="tablist">
+            <li class="nav-item"><button class="nav-link active" data-bs-toggle="tab"
+                data-bs-target="#galileo-storia">📖 Storia</button></li>
+            <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#galileo-curiosita">💡
+                Curiosità</button></li>
+          </ul>
+          <div class="tab-content modal-tab-content">
+            <div class="tab-pane fade show active p-4" id="galileo-storia">
+              <div class="modal-info-box">
+                <h5>Storia</h5>
+                <p>Galileo (lanciata 1989, arrivata a Giove 1995) fu la prima sonda in orbita attorno a un pianeta
+                  esterno. In 8 anni e 34 orbite la scoperta più importante fu un <span class="termine"
+                    data-bs-toggle="tooltip" data-bs-placement="top"
+                    title="Oceano di Europa: strato d'acqua salata liquida sotto il ghiaccio di Europa, profondo ~100 km. Contiene più acqua di tutti gli oceani terrestri. Potenzialmente abitabile da vita microbica.">oceano
+                    salato sotto il ghiaccio di Europa</span>. La missione terminò il <strong>21 settembre 2003</strong>
+                  con un tuffo controllato in Giove per <span class="terme termine" data-bs-toggle="tooltip"
+                    data-bs-placement="top"
+                    title="Protezione planetaria: protocollo internazionale per evitare che sonde contaminino ambienti potenzialmente abitabili con batteri terrestri.">protezione
+                    planetaria</span>.</p>
+                <p class="fonte-credito">Fonte: <a href="https://solarsystem.nasa.gov/missions/galileo/" target="_blank"
+                    rel="noopener">NASA</a></p>
+              </div>
+            </div>
+            <div class="tab-pane fade p-4" id="galileo-curiosita">
+              <div class="modal-info-box">
+                <h5>Curiosità</h5>
+                <ul>
+                  <li>Galileo osservò l'impatto di <span class="terme termine" data-bs-toggle="tooltip"
+                      data-bs-placement="top"
+                      title="Cometa Shoemaker-Levy 9: si frantumò in 21 frammenti prima di colpire Giove nel luglio 1994. I frammenti crearono cicatrici grandi quanto la Terra.">Shoemaker-Levy
+                      9</span> su Giove (1994) dal lato nascosto.</li>
+                  <li>L'antenna principale non si aprì mai: gli ingegnieri trasmisero i dati <strong>10 volte più
+                      lentamente</strong> con l'antenna di riserva.</li>
+                  <li>Scoprì vulcani di zolfo su <span class="terme termine" data-bs-toggle="tooltip"
+                      data-bs-placement="top"
+                      title="Io: luna di Giove, il corpo geologicamente più attivo del Sistema Solare. Ha oltre 400 vulcani attivi con lava a 1.600°C.">Io</span>
+                    con lava a 1.600°C.</li>
+                </ul>
+                <p class="fonte-credito">Fonte: <a href="https://solarsystem.nasa.gov/missions/galileo/" target="_blank"
+                    rel="noopener">NASA</a></p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CASSINI -->
+  <div class="modal fade" id="modal-cassini" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-fullscreen modal-dialog-scrollable">
+      <div class="modal-content modal-missione-content">
+        <div class="modal-header modal-missione-header">
+          <h2 class="modal-title bangers-regular text-purple">🪐 Cassini-Huygens (Saturno)</h2>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body p-0">
+          <ul class="nav nav-tabs modal-tabs" role="tablist">
+            <li class="nav-item"><button class="nav-link active" data-bs-toggle="tab"
+                data-bs-target="#cassini-storia">📖 Storia</button></li>
+            <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#cassini-costruzione">🔧
+                Costruzione</button></li>
+            <li class="nav-item"><button class="nav-link" data-bs-toggle="tab"
+                data-bs-target="#cassini-funzionamento">⚙️ Funzionamento</button></li>
+            <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#cassini-curiosita">💡
+                Curiosità</button></li>
+          </ul>
+          <div class="tab-content modal-tab-content">
+            <div class="tab-pane fade show active p-4" id="cassini-storia">
+              <div class="modal-info-box">
+                <h5>Storia</h5>
+                <p>Cassini-Huygens (NASA/ESA/ASI, lanciata 1997, a Saturno 2004) orbitò per <strong>13 anni</strong>. La
+                  sonda <span class="termine" data-bs-toggle="tooltip" data-bs-placement="top"
+                    title="Huygens: sonda ESA di 2,7 m scesa su Titano il 14 gennaio 2005, sopravvivendo all'ingresso a 6 km/s. Prima trasmissione dalla superficie di una luna extraterrestre.">Huygens</span>
+                  scese su <span class="terme termine" data-bs-toggle="tooltip" data-bs-placement="top"
+                    title="Titano: la luna più grande di Saturno. Ha atmosfera densa di azoto con piogge di metano, laghi e fiumi di idrocarburi. Considerata analoga alla Terra primordiale.">Titano</span>.
+                  Cassini scoprì geyser su <span class="terme termine" data-bs-toggle="tooltip" data-bs-placement="top"
+                    title="Encelado: luna di ghiaccio da 504 km. I geyser del polo sud sparano vapore acqueo a 1.400 km/h — alimentati da un oceano salato sotto il ghiaccio.">Encelado</span>.
+                  Terminò il <strong>15 settembre 2017</strong> con il "Grand Finale".</p>
+                <p class="fonte-credito">Fonte: <a href="https://solarsystem.nasa.gov/missions/cassini/" target="_blank"
+                    rel="noopener">NASA</a></p>
+              </div>
+            </div>
+            <div class="tab-pane fade p-4" id="cassini-costruzione">
+              <div class="modal-info-box">
+                <h5>Costruzione</h5>
+                <p>Cassini pesava <strong>5.712 kg</strong> (alta 6,7 m, larga 4 m). Per arrivare a Saturno sfruttò 4
+                  <span class="termine" data-bs-toggle="tooltip" data-bs-placement="top"
+                    title="Assistenze gravitazionali: Cassini eseguì 2 flyby di Venere, 1 della Terra e 1 di Giove per accelerare senza consumare propellente — un viaggio diretto avrebbe richiesto un razzo molto più grande.">assistenze
+                    gravitazionali</span>. L'alimentazione veniva da 3 <span class="termine" data-bs-toggle="tooltip"
+                    data-bs-placement="top"
+                    title="RTG (Radioisotope Thermoelectric Generator): generatori che convertono il calore del decadimento del plutonio-238 in elettricità (~880 W). Indispensabili oltre Marte dove il Sole è troppo debole.">RTG
+                    al plutonio-238</span>.</p>
+                <p class="fonte-credito">Fonte: <a href="https://solarsystem.nasa.gov/missions/cassini/" target="_blank"
+                    rel="noopener">NASA</a></p>
+              </div>
+            </div>
+            <div class="tab-pane fade p-4" id="cassini-funzionamento">
+              <div class="modal-info-box">
+                <h5>Funzionamento</h5>
+                <p>Le comunicazioni avvenivano con ritardi fino a <strong>85 minuti</strong>. Il <span
+                    class="terme termine" data-bs-toggle="tooltip" data-bs-placement="top"
+                    title="Radar SAR di Cassini: penetrava le nubi di Titano rivelando laghi e fiumi di metano-etano — l'unica tecnologia capace di vedere attraverso l'atmosfera opaca.">radar</span>
+                  penetrava le nubi di Titano. Huygens aprì <span class="terme termine" data-bs-toggle="tooltip"
+                    data-bs-placement="top"
+                    title="3 paracadute in sequenza: pilota (2,6 m), principale (8,3 m), frenante (3 m). Discesa di 2h 27min da 1.270 km di quota.">tre
+                    paracadute in sequenza</span> durante la discesa di 2 ore su Titano.</p>
+                <p class="fonte-credito">Fonte: <a href="https://solarsystem.nasa.gov/missions/cassini/" target="_blank"
+                    rel="noopener">NASA</a></p>
+              </div>
+            </div>
+            <div class="tab-pane fade p-4" id="cassini-curiosita">
+              <div class="modal-info-box">
+                <h5>Curiosità</h5>
+                <ul>
+                  <li>Encelado è uno dei luoghi più promettenti per la ricerca di vita: i geyser contengono acqua salata
+                    con <span class="terme termine" data-bs-toggle="tooltip" data-bs-placement="top"
+                      title="Organici complessi e molecole di idrogeno — indizi di reazioni idrotermali che sulla Terra supportano la vita nelle profondità oceaniche.">organici
+                      complessi</span>.</li>
+                  <li>Huygens trasmise dati per <strong>72 minuti</strong> dalla superficie di Titano, molto più del
+                    previsto.</li>
+                  <li>Il <span class="terme termine" data-bs-toggle="tooltip" data-bs-placement="top"
+                      title="Grand Finale 2017: 22 orbite tra Saturno e gli anelli (gap di ~2.000 km), territorio inesplorato, prima di disintegrarsi nell'atmosfera il 15 settembre 2017.">Grand
+                      Finale</span>: 22 orbite tra Saturno e i suoi anelli prima di disintegrarsi.</li>
+                </ul>
+                <p class="fonte-credito">Fonte: <a href="https://solarsystem.nasa.gov/missions/cassini/" target="_blank"
+                    rel="noopener">NASA</a></p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- VOSTOK 1 -->
+  <div class="modal fade" id="modal-vostok1" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-fullscreen modal-dialog-scrollable">
+      <div class="modal-content modal-missione-content">
+        <div class="modal-header modal-missione-header">
+          <h2 class="modal-title bangers-regular text-purple">🚀 Vostok 1 – Yuri Gagarin (1961)</h2>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body p-0">
+          <ul class="nav nav-tabs modal-tabs" role="tablist">
+            <li class="nav-item"><button class="nav-link active" data-bs-toggle="tab"
+                data-bs-target="#vostok1-storia">📖 Storia</button></li>
+            <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#vostok1-costruzione">🔧
+                Costruzione</button></li>
+            <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#vostok1-curiosita">💡
+                Curiosità</button></li>
+          </ul>
+          <div class="tab-content modal-tab-content">
+            <div class="tab-pane fade show active p-4" id="vostok1-storia">
+              <div class="modal-info-box">
+                <h5>Storia</h5>
+                <p>Il <strong>12 aprile 1961</strong>, <span class="termine" data-bs-toggle="tooltip"
+                    data-bs-placement="top"
+                    title="Yuri Gagarin (1934–1968): cosmonauta sovietico, primo essere umano nello spazio. Scelto tra 20 candidati anche per la statura di 1,57 m. Morì nel 1968 in un incidente aereo su MiG-15.">Yuri
+                    Gagarin</span> divenne il primo essere umano nello spazio. Il volo durò <strong>1 ora 48
+                    minuti</strong> — un'unica <span class="termine" data-bs-toggle="tooltip" data-bs-placement="top"
+                    title="Orbita terrestre: quota tra 169 km (perigeo) e 327 km (apogeo). Completata in 89 minuti prima del rientro.">orbita
+                    terrestre</span>. Al rientro si <span class="terme termine" data-bs-toggle="tooltip"
+                    data-bs-placement="top"
+                    title="Gagarin si eiettò a 7 km di quota con seggiolino eiettabile e scese con paracadute — tecnica prevista perché Vostok non aveva motori per un atterraggio morbido.">eiettò
+                    dalla capsula a 7 km di quota</span>.</p>
+                <p class="fonte-credito">Fonte: <a href="https://it.wikipedia.org/wiki/Vostok_1" target="_blank"
+                    rel="noopener">Wikipedia</a></p>
+              </div>
+            </div>
+            <div class="tab-pane fade p-4" id="vostok1-costruzione">
+              <div class="modal-info-box">
+                <h5>Costruzione</h5>
+                <p>Vostok 1 era una sfera di 2,3 m con <span class="termine" data-bs-toggle="tooltip"
+                    data-bs-placement="top"
+                    title="Rivestimento ablativo: strato di resine fenoliche che si brucia consumandosi durante il rientro, assorbendo il calore da attrito (fino a 1.600°C). Il consumo progressivo protegge l'interno.">rivestimento
+                    ablativo</span>. La capsula era automatica: Gagarin era essenzialmente un passeggero. Il codice di
+                  emergenza per sbloccare i controlli manuali era <span class="terme termine" data-bs-toggle="tooltip"
+                    data-bs-placement="top"
+                    title="Combinazione 1-2-5: fornita in busta sigillata per evitare che un astronauta confuso l'aprisse accidentalmente. Gagarin aprì la busta prima del volo e conosceva già il codice.">1-2-5</span>.
+                </p>
+                <p class="fonte-credito">Fonte: <a href="https://it.wikipedia.org/wiki/Vostok_1" target="_blank"
+                    rel="noopener">Wikipedia</a></p>
+              </div>
+            </div>
+            <div class="tab-pane fade p-4" id="vostok1-curiosita">
+              <div class="modal-info-box">
+                <h5>Curiosità</h5>
+                <ul>
+                  <li>Il 12 aprile è celebrato come <span class="terme termine" data-bs-toggle="tooltip"
+                      data-bs-placement="top"
+                      title="Yuri's Night: celebrazione mondiale in 75 paesi. In Russia è il Giorno della Cosmonautica. È anche la data del primo Space Shuttle (Columbia, 1981).">Yuri's
+                      Night</span> in tutto il mondo.</li>
+                  <li>Gagarin non tornò mai più nello spazio dopo il volo storico: morì nel 1968 in un incidente aereo.
+                  </li>
+                  <li>L'eiettarsi fu tenuto segreto dalla <span class="terme termine" data-bs-toggle="tooltip"
+                      data-bs-placement="top"
+                      title="FAI (Fédération Aéronautique Internationale): richiedeva che il pilota atterrasse col veicolo per ottenere il record. I sovietici nascosero per anni che Gagarin si era eiettato.">FAI</span>
+                    per anni: il regolamento richiedeva che il pilota atterrasse dentro il veicolo per ottenere il
+                    record ufficiale.</li>
+                </ul>
+                <p class="fonte-credito">Fonte: <a href="https://it.wikipedia.org/wiki/Vostok_1" target="_blank"
+                    rel="noopener">Wikipedia</a></p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <div class="speigazione-sito">
+      <h3 class="logo bangers-regular text-purple">Universum</h3>
+      <p class="siegazione-desc">
+        Universum è un piccolo progetto dedicato alla scoperta dello spazio e dell'universo. Qui si esplorano missioni
+        storiche, stelle, pianeti e tecnologie spaziali, con spiegazioni accessibili a tutti. Un viaggio tra scienza,
+        misteri cosmici e innovazione per chi ama guardare oltre la Terra.
+      </p>
+    </div>
+    <div class="link-utili">
+      <h3 class="bangers-regular">Esplora ancora!</h3>
+      <ul>
+        <li><a href="index.html" class="link">Home<span class="exclamation"></span></a></li>
+        <li><a href="esplorazioni-spaziali.html" class="link">Esplorazione spaziale<span class="exclamation"></span></a>
+        </li>
+        <li><a href="astromia-universo.html" class="link">Astronomia & universo<span class="exclamation"></span></a>
+        </li>
+        <li><a href="pianeti-corpi-celesti.html" class="link">Pianeti & corpi celesti<span
+              class="exclamation"></span></a></li>
+        <li><a href="tecnologie-spaziali.html" class="link">Tecnologie spaziali<span class="exclamation"></span></a>
+        </li>
+        <li><a href="vita-universo.html" class="link">Vita nell'universo<span class="exclamation"></span></a></li>
+      </ul>
+    </div>
+    <div class="fonti">
+      <h3 class="bangers-regular">Fonti e crediti</h3>
+      <ul>
+        <li><a href="https://www.nasa.gov/" target="_blank" rel="noopener">NASA (pubblico dominio)</a></li>
+        <li><a href="https://images.nasa.gov/" target="_blank" rel="noopener">NASA Image Library</a></li>
+        <li><a href="https://www.esa.int/" target="_blank" rel="noopener">ESA</a></li>
+        <li><a href="https://www.nationalgeographic.com/" target="_blank" rel="noopener">National Geographic</a></li>
+        <li><a href="https://www.wikipedia.org/" target="_blank" rel="noopener">Wikipedia</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <script src="sfondo.js" defer></script>
+</body>
+
+</html>

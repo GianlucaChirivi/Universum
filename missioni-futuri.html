@@ -1,0 +1,1635 @@
+<!DOCTYPE html>
+<html lang="it">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="shortcut icon" href="immagini/universum.png" type="image/x-icon" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+    integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous" />
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bangers&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="sfondo.css">
+  <link rel="stylesheet" href="animation.css">
+  <link rel="stylesheet" href="miss-sto.css">
+  <link rel="stylesheet" href="crediti.css">
+  <link rel="stylesheet" href="footer.css">
+  <link rel="stylesheet" href="nav.css" />
+  <link rel="stylesheet" href="tooltip.css">
+  <script src="tooltip.js" defer></script>
+  <title>Universum - Progetti Futuri</title>
+  <style>
+    .badge-futura {
+      display: inline-block;
+      background: rgba(0, 180, 255, 0.15);
+      border: 1px solid rgba(0, 180, 255, 0.4);
+      color: #00b4ff;
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      padding: 2px 8px;
+      border-radius: 10px;
+      margin-left: 6px;
+      vertical-align: middle;
+    }
+
+    .badge-commerciale {
+      display: inline-block;
+      background: rgba(255, 160, 0, 0.15);
+      border: 1px solid rgba(255, 160, 0, 0.4);
+      color: #ffa000;
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      padding: 2px 8px;
+      border-radius: 10px;
+      margin-left: 6px;
+      vertical-align: middle;
+    }
+
+    .badge-incertezza {
+      display: inline-block;
+      background: rgba(255, 80, 80, 0.12);
+      border: 1px solid rgba(255, 80, 80, 0.35);
+      color: #ff6060;
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      padding: 2px 8px;
+      border-radius: 10px;
+      margin-left: 6px;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+
+<body>
+  <canvas id="outerspace"></canvas>
+
+  <!-- ===== NAVBAR ===== -->
+    <header>
+    <nav class="navbar navbar-dark fixed-top" style="background-color: #070010">
+      <div class="container-fluid">
+        <p class="logo bangers-regular" style="margin:0">
+          <a href="index.html" class="text-purple">
+            <img src="immagini/universum.png" alt="torna alla home" width="70px" height="70px" />
+            Universum
+          </a>
+        </p>
+        <button class="navbar-toggler" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasDarkNavbar"
+          aria-controls="offcanvasDarkNavbar" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="offcanvas offcanvas-end text-bg-dark" tabindex="-1" id="offcanvasDarkNavbar"
+          aria-labelledby="offcanvasDarkNavbarLabel">
+          <div class="offcanvas-header" style="background-color:#070010">
+            <h5 class="offcanvas-title" id="offcanvasDarkNavbarLabel">
+              <p class="logo bangers-regular" style="background-color:#070010; margin:0">
+                <a href="index.html" class="text-purple">
+                  <img src="immagini/universum.png" alt="torna alla home" width="70px" height="70px" />
+                  Universum
+                </a>
+              </p>
+            </h5>
+            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas"
+              aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body" style="background-color:#070010; overflow-x:hidden">
+            <ul class="navbar-nav justify-content-end flex-grow-1 pe-3">
+              <li class="nav-item"><a class="nav-link active text-purple link" href="index.html"><strong>Home
+                    <span class="exclamation"></span></strong></a></li>
+              <li class="nav-item dropdown">
+                <a class="nav-link dropdown-toggle text-purple link" href="esplorazioni-spaziali.html"
+                  role="button" data-bs-toggle="dropdown"><strong>Esplorazione spaziale<span
+                      class="exclamation"></span></strong></a>
+                <ul class="dropdown-menu dropdown-menu-dark">
+                  <li><a class="dropdown-item text-purple"
+                      href="esplorazioni-spaziali.html#miss-storiche"><strong>Missioni storiche</strong></a></li>
+                  <li><a class="dropdown-item text-purple"
+                      href="esplorazioni-spaziali.html#miss-attuali"><strong>Missioni attuali</strong></a></li>
+                  <li><a class="dropdown-item text-purple"
+                      href="esplorazioni-spaziali.html#prog-futuri"><strong>Progetti futuri</strong></a></li>
+                </ul>
+              </li>
+              <li class="nav-item dropdown">
+                <a class="nav-link dropdown-toggle text-purple link" href="#" role="button"
+                  data-bs-toggle="dropdown"><strong>Astronomia & Universo<span class="exclamation"></span></strong></a>
+                <ul class="dropdown-menu dropdown-menu-dark">
+                  <li><a class="dropdown-item text-purple" href="astromia-universo.html#stelle"><strong>Stelle e
+                        galassie</strong></a></li>
+                  <li><a class="dropdown-item text-purple" href="astromia-universo.html#origine"><strong>Origine
+                        dell'Universo</strong></a></li>
+                  <li><a class="dropdown-item text-purple" href="astromia-universo.html#cosmo"><strong>Fenomeni
+                        cosmici</strong></a></li>
+                </ul>
+              </li>
+              <li class="nav-item dropdown">
+                <a class="nav-link dropdown-toggle text-purple link" href="#" role="button"
+                  data-bs-toggle="dropdown"><strong>Pianeti & corpi celesti<span
+                      class="exclamation"></span></strong></a>
+                <ul class="dropdown-menu dropdown-menu-dark">
+                  <li><a class="dropdown-item text-purple" href="pianeti-corpi-celesti.html#pianeti"><strong>Pianeti del
+                        Sistema Solare</strong></a></li>
+                  <li><a class="dropdown-item text-purple" href="pianeti-corpi-celesti.html#corpi"><strong>Corpi
+                        minori</strong></a></li>
+                  <li><a class="dropdown-item text-purple" href="pianeti-corpi-celesti.html#luna"><strong>Lune e
+                        satelliti (naturali)</strong></a></li>
+                  <li><a class="dropdown-item text-purple" href="pianeti-corpi-celesti.html#extrasolari"><strong>Pianeti
+                        extrasolari</strong></a></li>
+                </ul>
+              </li>
+              <li class="nav-item dropdown">
+                <a class="nav-link dropdown-toggle text-purple link" href="#" role="button"
+                  data-bs-toggle="dropdown"><strong>Tecnologie spaziali<span class="exclamation"></span></strong></a>
+                <ul class="dropdown-menu dropdown-menu-dark">
+                  <li><a class="dropdown-item text-purple" href="tecnologie-spaziali.html#razzi"><strong>Razzi e veicoli
+                        spaziali</strong></a></li>
+                  <li><a class="dropdown-item text-purple" href="tecnologie-spaziali.html#satelliti"><strong>Satelliti
+                        (artificiali)</strong></a></li>
+                  <li><a class="dropdown-item text-purple" href="tecnologie-spaziali.html#spaziali"><strong>Stazioni
+                        spaziali</strong></a></li>
+                  <li><a class="dropdown-item text-purple" href="tecnologie-spaziali.html#strumenti"><strong>Strumenti
+                        scientifici</strong></a></li>
+                </ul>
+              </li>
+              <li class="nav-item"><a class="nav-link text-purple link"
+                  href="vita-universo.html"><strong>Vita nell'universo<span class="exclamation"></span></strong></a>
+              </li>
+             
+            </ul>
+          </div>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <!-- ===== HERO ===== -->
+  <div class="hero-section">
+    <div class="container position-relative z-2 text-center text-white">
+      <h1 class="display-2 bangers-regular Fadeup hero-title" style="color:#6a1fb3; letter-spacing:1.5px;">Progetti
+        Spaziali Futuri</h1>
+      <p class="lead mt-4 Fadeup hero-subtitle">Ritorni sulla Luna con equipaggio, rover su Titano, sonde che cercano
+        vita su Europa. Ecco le missioni pianificate nei prossimi anni — con dati aggiornati a marzo 2026.</p>
+      <div class="dropdown mt-4 Fadeup hero-btn">
+        <a class="btn btn-lg btn-outline-light" href="#sezione-luna">Esplora le missioni</a>
+
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== LUNA ===== -->
+  <div class="sezione-pianeta sezione-luna" id="sezione-luna">
+    <h1 class="bangers-regular text-center titolo-sezione">🌕 Luna – Artemis & Gateway</h1>
+    <article class="contenuto-sezione">
+      <p class="programma-label programma-label-center Fadeup">🌕 Programma: <strong>Artemis / Lunar Gateway</strong> —
+        NASA · 2026–2030+</p>
+      <div class="row row-cols-1 row-cols-md-2 g-4">
+
+        <!-- ARTEMIS II -->
+        <div class="col Fadeup">
+          <div class="card h-100" data-bs-toggle="modal" data-bs-target="#modal-art2">
+            <img src="https://images-assets.nasa.gov/image/NHQ202211160028/NHQ202211160028~thumb.jpg"
+              class="card-img-top" alt="Artemis II – SLS con equipaggio"
+              onerror="this.style.cssText='height:180px;background:linear-gradient(135deg,#1a0035,#0d0020);display:block'">
+            <div class="card-body">
+              <h5 class="card-title text-white">🚀 Artemis II <span class="badge-futura">● Prevista 2026</span></h5>
+              <ul class="text-white mt-2">
+                <li>Primo volo con equipaggio di SLS e Orion verso la Luna.</li>
+                <li>4 astronauti compiono un flyby lunare di 10 giorni senza allunare.</li>
+                <li>Lancio previsto: non prima di aprile 2026 da KSC.</li>
+              </ul>
+            </div>
+            <div class="card-footer crediti-footer"><a href="https://www.nasa.gov/mission/artemis-ii/" target="_blank"
+                rel="noopener">📷 NASA – Artemis II</a></div>
+            <div class="card-clicca">🔍 Clicca per scoprire di più</div>
+          </div>
+        </div>
+
+        <!-- ARTEMIS III/IV -->
+        <div class="col Fadeup">
+          <div class="card h-100" data-bs-toggle="modal" data-bs-target="#modal-art34">
+            <img src="https://images-assets.nasa.gov/image/as11-40-5875/as11-40-5875~thumb.jpg" class="card-img-top"
+              alt="Artemis III – allunaggio polo sud"
+              onerror="this.style.cssText='height:180px;background:linear-gradient(135deg,#1a0035,#0d0020);display:block'">
+            <div class="card-body">
+              <h5 class="card-title text-white">🌕 Artemis III & IV <span class="badge-futura">● Previste
+                  2027–2028</span></h5>
+              <ul class="text-white mt-2">
+                <li>Artemis III (2027): test in orbita bassa con lander SpaceX/Blue Origin — non atterrerà sulla Luna.
+                </li>
+                <li>Artemis IV (2028): primo allunaggio umano dal 1972, con docking al Gateway.</li>
+                <li>Prima donna e prima persona di colore sulla Luna, al Polo Sud.</li>
+              </ul>
+            </div>
+            <div class="card-footer crediti-footer"><a href="https://www.nasa.gov/artemis/" target="_blank"
+                rel="noopener">📷 NASA – Artemis</a></div>
+            <div class="card-clicca">🔍 Clicca per scoprire di più</div>
+          </div>
+        </div>
+
+        <!-- LUNAR GATEWAY -->
+        <div class="col Fadeup">
+          <div class="card h-100" data-bs-toggle="modal" data-bs-target="#modal-gateway">
+            <img
+              src="https://images-assets.nasa.gov/image/GSFC_20171208_Archive_e000954/GSFC_20171208_Archive_e000954~thumb.jpg"
+              class="card-img-top" alt="Lunar Gateway – stazione spaziale lunare"
+              onerror="this.style.cssText='height:180px;background:linear-gradient(135deg,#1a0035,#0d0020);display:block'">
+            <div class="card-body">
+              <h5 class="card-title text-white">🛸 Lunar Gateway <span class="badge-futura">● Lancio entro dic.
+                  2027</span></h5>
+              <ul class="text-white mt-2">
+                <li>Prima stazione spaziale in orbita lunare permanente.</li>
+                <li>I moduli PPE e HALO partono su Falcon Heavy entro dicembre 2027.</li>
+                <li>Partnership NASA, ESA, JAXA, CSA, UAE. Canadarm3 a bordo.</li>
+              </ul>
+            </div>
+            <div class="card-footer crediti-footer"><a href="https://www.nasa.gov/missions/artemis/gateway/"
+                target="_blank" rel="noopener">📷 NASA – Gateway</a></div>
+            <div class="card-clicca">🔍 Clicca per scoprire di più</div>
+          </div>
+        </div>
+
+        <!-- CINA POLO SUD + CLPS -->
+        <div class="col Fadeup">
+          <div class="card h-100" data-bs-toggle="modal" data-bs-target="#modal-cina-luna">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQEJLAFvVQXbkpDqFf61MXiNGOG6IX2DSSfvQ&s"
+              class="card-img-top" alt="Missioni lunari cinesi e CLPS"
+              onerror="this.style.cssText='height:180px;background:linear-gradient(135deg,#1a0035,#0d0020);display:block'">
+            <div class="card-body">
+              <h5 class="card-title text-white">🌕 Cina Polo Sud & CLPS <span class="badge-futura">● 2026–2030</span>
+              </h5>
+              <ul class="text-white mt-2">
+                <li>Cina punta ad allunare astronauti al Polo Sud entro il 2030.</li>
+                <li>Chang'e 7 e 8 precursori robotici al polo sud (2026–2028).</li>
+                <li>NASA CLPS: lander commerciali (Intuitive Machines, Firefly) portano carichi scientifici ogni anno.
+                </li>
+              </ul>
+            </div>
+            <div class="card-footer crediti-footer"><a href="https://www.nasa.gov/commercial-lunar-payload-services/"
+                target="_blank" rel="noopener">📷 NASA – CLPS</a></div>
+            <div class="card-clicca">🔍 Clicca per scoprire di più</div>
+          </div>
+        </div>
+
+      </div>
+    </article>
+  </div>
+
+  <!-- ===== MARTE ===== -->
+  <div class="sezione-pianeta sezione-marte" id="sezione-marte">
+    <h1 class="bangers-regular text-center titolo-sezione">🔴 Marte</h1>
+    <article class="contenuto-sezione">
+      <p class="programma-label programma-label-center Fadeup">🔴 Programma: <strong>ExoMars Rosalind Franklin / Mars
+          Sample Return / Tianwen-3</strong> — ESA / CNSA · 2028–2030s</p>
+      <div class="row row-cols-1 row-cols-md-3 g-4">
+
+        <!-- EXOMARS ROSALIND FRANKLIN -->
+        <div class="col Fadeup">
+          <div class="card h-100" data-bs-toggle="modal" data-bs-target="#modal-exomars">
+            <img src="https://images-assets.nasa.gov/image/PIA00567/PIA00567~thumb.jpg" class="card-img-top"
+              alt="ExoMars Rosalind Franklin rover Marte"
+              onerror="this.style.cssText='height:180px;background:linear-gradient(135deg,#1a0035,#0d0020);display:block'">
+            <div class="card-body">
+              <h5 class="card-title text-white">🤖 ExoMars – Rosalind Franklin <span class="badge-futura">● Lancio
+                  2028</span></h5>
+              <ul class="text-white mt-2">
+                <li>Rover ESA con trapano che scava fino a 2 metri sotto la superficie.</li>
+                <li>Cerca tracce di vita passata protette dalle radiazioni in profondità.</li>
+                <li>Lancio previsto 2028 su vettore USA; atterraggio 2030 a Oxia Planum.</li>
+              </ul>
+            </div>
+            <div class="card-footer crediti-footer"><a
+                href="https://www.esa.int/Science_Exploration/Human_and_Robotic_Exploration/Exploration/ExoMars"
+                target="_blank" rel="noopener">📷 ESA – ExoMars</a></div>
+            <div class="card-clicca">🔍 Clicca per scoprire di più</div>
+          </div>
+        </div>
+
+        <!-- MARS SAMPLE RETURN -->
+        <div class="col Fadeup">
+          <div class="card h-100" data-bs-toggle="modal" data-bs-target="#modal-msr">
+            <img src="https://images-assets.nasa.gov/image/PIA23764/PIA23764~thumb.jpg" class="card-img-top"
+              alt="Mars Sample Return – campioni Perseverance"
+              onerror="this.style.cssText='height:180px;background:linear-gradient(135deg,#1a0035,#0d0020);display:block'">
+            <div class="card-body">
+              <h5 class="card-title text-white">🔬 Mars Sample Return <span class="badge-incertezza">● Futuro
+                  incerto</span></h5>
+              <ul class="text-white mt-2">
+                <li>Missione NASA/ESA per riportare i campioni di Perseverance sulla Terra.</li>
+                <li>Il Congresso USA ha confermato a gennaio 2026 il taglio dei fondi NASA: MSR è di fatto cancellata
+                  sul lato americano.</li>
+                <li>ESA mantiene l'Earth Return Orbiter in sviluppo. La Cina lavora a Tianwen-3 (2028) come alternativa.
+                </li>
+              </ul>
+            </div>
+            <div class="card-footer crediti-footer"><a href="https://science.nasa.gov/mission/mars-sample-return/"
+                target="_blank" rel="noopener">📷 NASA/JPL-Caltech</a></div>
+            <div class="card-clicca">🔍 Clicca per scoprire di più</div>
+          </div>
+        </div>
+
+        <!-- TIANWEN-3 -->
+        <div class="col Fadeup">
+          <div class="card h-100" data-bs-toggle="modal" data-bs-target="#modal-tianwen3">
+            <img src="https://images-assets.nasa.gov/image/PIA00988/PIA00988~thumb.jpg" class="card-img-top"
+              alt="Tianwen-3 ritorno campioni Marte Cina"
+              onerror="this.style.cssText='height:180px;background:linear-gradient(135deg,#1a0035,#0d0020);display:block'">
+            <div class="card-body">
+              <h5 class="card-title text-white">🚀 Tianwen-3 (CNSA) <span class="badge-futura">● Prevista 2028</span>
+              </h5>
+              <ul class="text-white mt-2">
+                <li>Missione cinese per ritorno di campioni da Marte, prevista per il 2028.</li>
+                <li>Composta da lander/ascent vehicle e orbiter di rientro.</li>
+                <li>Potrebbe precedere qualsiasi alternativa occidentale al MSR cancellato.</li>
+              </ul>
+            </div>
+            <div class="card-footer crediti-footer"><a href="https://www.cnsa.gov.cn/" target="_blank" rel="noopener">📷
+                CNSA</a></div>
+            <div class="card-clicca">🔍 Clicca per scoprire di più</div>
+          </div>
+        </div>
+
+      </div>
+    </article>
+  </div>
+
+  <!-- ===== GIOVE – LUNE GHIACCIATE ===== -->
+  <div class="sezione-pianeta sezione-giove" id="sezione-giove">
+    <h1 class="bangers-regular text-center titolo-sezione">🌊 Giove – Lune Ghiacciate</h1>
+    <article class="contenuto-sezione">
+      <p class="programma-label programma-label-center Fadeup">🌊 Programma: <strong>Europa Clipper / JUICE</strong> —
+        NASA / ESA · arrivo 2030–2031</p>
+      <div class="row row-cols-1 row-cols-md-2 g-4">
+
+        <!-- EUROPA CLIPPER -->
+        <div class="col Fadeup">
+          <div class="card h-100" data-bs-toggle="modal" data-bs-target="#modal-clipper">
+            <img src="https://images-assets.nasa.gov/image/PIA01211/PIA01211~thumb.jpg" class="card-img-top"
+              alt="Europa Clipper – luna di Giove con oceano"
+              onerror="this.style.cssText='height:180px;background:linear-gradient(135deg,#1a0035,#0d0020);display:block'">
+            <div class="card-body">
+              <h5 class="card-title text-white">🌊 Europa Clipper <span class="badge-futura">● In viaggio – arrivo
+                  2030</span></h5>
+              <ul class="text-white mt-2">
+                <li>Lanciata il 14 ottobre 2024 su Falcon Heavy.</li>
+                <li>Arriverà a Giove nell'aprile 2030, eseguendo 49 sorvoli di Europa.</li>
+                <li>Cercherà se l'oceano sotto il ghiaccio di Europa è abitabile.</li>
+              </ul>
+            </div>
+            <div class="card-footer crediti-footer"><a href="https://science.nasa.gov/mission/europa-clipper/"
+                target="_blank" rel="noopener">📷 NASA/JPL-Caltech</a></div>
+            <div class="card-clicca">🔍 Clicca per scoprire di più</div>
+          </div>
+        </div>
+
+        <!-- JUICE -->
+        <div class="col Fadeup">
+          <div class="card h-100" data-bs-toggle="modal" data-bs-target="#modal-juice">
+            <img src="https://images-assets.nasa.gov/image/PIA00400/PIA00400~thumb.jpg" class="card-img-top"
+              alt="JUICE ESA – Ganimede Europa Callisto"
+              onerror="this.style.cssText='height:180px;background:linear-gradient(135deg,#1a0035,#0d0020);display:block'">
+            <div class="card-body">
+              <h5 class="card-title text-white">🪐 JUICE – ESA <span class="badge-futura">● In viaggio – arrivo
+                  2031</span></h5>
+              <ul class="text-white mt-2">
+                <li>Lanciata da ESA nel 2023, arriverà a Giove nel luglio 2031.</li>
+                <li>Studierà Ganimede, Callisto ed Europa per 2,5 anni.</li>
+                <li>Entrerà in orbita attorno a Ganimede nel 2034: primo satellite ad orbitare una luna di Giove.</li>
+              </ul>
+            </div>
+            <div class="card-footer crediti-footer"><a
+                href="https://www.esa.int/Science_Exploration/Space_Science/Juice" target="_blank" rel="noopener">📷 ESA
+                – JUICE</a></div>
+            <div class="card-clicca">🔍 Clicca per scoprire di più</div>
+          </div>
+        </div>
+
+      </div>
+    </article>
+  </div>
+
+  <!-- ===== SATURNO – TITANO ===== -->
+  <div class="sezione-pianeta sezione-luna" id="sezione-saturno">
+    <h1 class="bangers-regular text-center titolo-sezione">🪐 Saturno – Titano</h1>
+    <article class="contenuto-sezione">
+      <p class="programma-label programma-label-center Fadeup">🪐 Programma: <strong>Dragonfly</strong> — NASA · lancio
+        2028, arrivo 2034</p>
+      <div class="row row-cols-1 g-4">
+
+        <!-- DRAGONFLY -->
+        <div class="col Fadeup">
+          <div class="card h-100" data-bs-toggle="modal" data-bs-target="#modal-dragonfly">
+            <img src="https://images-assets.nasa.gov/image/PIA06193/PIA06193~thumb.jpg" class="card-img-top"
+              alt="Dragonfly rotorcraft Titano NASA"
+              onerror="this.style.cssText='height:180px;background:linear-gradient(135deg,#1a0035,#0d0020);display:block'">
+            <div class="card-body">
+              <h5 class="card-title text-white">🚁 Dragonfly – Titano <span class="badge-futura">● Lancio luglio
+                  2028</span></h5>
+              <ul class="text-white mt-2">
+                <li>Rotorcraft nucleare delle dimensioni di un'auto, primo aereo su una luna.</li>
+                <li>Lancio: luglio 2028 su Falcon Heavy; arrivo a Titano nel 2034.</li>
+                <li>Ha superato la Critical Design Review nell'aprile 2025: costruzione in corso.</li>
+                <li>Volerà per oltre 3 anni esplorando decine di siti su Titano.</li>
+              </ul>
+            </div>
+            <div class="card-footer crediti-footer"><a href="https://science.nasa.gov/mission/dragonfly/"
+                target="_blank" rel="noopener">📷 NASA/Johns Hopkins APL</a></div>
+            <div class="card-clicca">🔍 Clicca per scoprire di più</div>
+          </div>
+        </div>
+
+      </div>
+    </article>
+  </div>
+
+  <!-- ===== ASTEROIDI ===== -->
+  <div class="sezione-pianeta sezione-marte" id="sezione-asteroidi">
+    <h1 class="bangers-regular text-center titolo-sezione">🪨 Asteroidi</h1>
+    <article class="contenuto-sezione">
+      <p class="programma-label programma-label-center Fadeup">🪨 Programma: <strong>Psyche / OSIRIS-APEX</strong> —
+        NASA · 2026–2029</p>
+      <div class="row row-cols-1 row-cols-md-2 g-4">
+
+        <!-- PSYCHE -->
+        <div class="col Fadeup">
+          <div class="card h-100" data-bs-toggle="modal" data-bs-target="#modal-psyche">
+            <img src="https://images-assets.nasa.gov/image/PIA23185/PIA23185~thumb.jpg" class="card-img-top"
+              alt="Psyche asteroide metallico NASA"
+              onerror="this.style.cssText='height:180px;background:linear-gradient(135deg,#1a0035,#0d0020);display:block'">
+            <div class="card-body">
+              <h5 class="card-title text-white">🪨 Psyche <span class="badge-futura">● In viaggio – arrivo 2026</span>
+              </h5>
+              <ul class="text-white mt-2">
+                <li>Lanciata nel 2023, arriverà all'asteroide (16) Psyche nell'agosto 2026.</li>
+                <li>Studierà il primo asteroide prevalentemente metallico mai esplorato da vicino.</li>
+                <li>Potrebbe essere il nucleo esposto di un pianeta primordiale distrutto.</li>
+              </ul>
+            </div>
+            <div class="card-footer crediti-footer"><a href="https://science.nasa.gov/mission/psyche/" target="_blank"
+                rel="noopener">📷 NASA/JPL-Caltech/ASU</a></div>
+            <div class="card-clicca">🔍 Clicca per scoprire di più</div>
+          </div>
+        </div>
+
+        <!-- OSIRIS-APEX / APOPHIS -->
+        <div class="col Fadeup">
+          <div class="card h-100" data-bs-toggle="modal" data-bs-target="#modal-apophis">
+            <img src="https://images-assets.nasa.gov/image/PIA00452/PIA00452~thumb.jpg" class="card-img-top"
+              alt="OSIRIS-APEX – asteroide Apophis 2029"
+              onerror="this.style.cssText='height:180px;background:linear-gradient(135deg,#1a0035,#0d0020);display:block'">
+            <div class="card-body">
+              <h5 class="card-title text-white">🪨 OSIRIS-APEX / Apophis <span class="badge-futura">● Incontro apr.
+                  2029</span></h5>
+              <ul class="text-white mt-2">
+                <li>Ex OSIRIS-REx, ora diretta all'asteroide Apophis.</li>
+                <li>Il 13 aprile 2029 Apophis passerà a soli 32.000 km dalla Terra.</li>
+                <li>OSIRIS-APEX sarà in orbita attorno ad Apophis durante il flyby ravvicinato.</li>
+              </ul>
+            </div>
+            <div class="card-footer crediti-footer"><a href="https://science.nasa.gov/mission/osiris-rex/"
+                target="_blank" rel="noopener">📷 NASA/Goddard/U. Arizona</a></div>
+            <div class="card-clicca">🔍 Clicca per scoprire di più</div>
+          </div>
+        </div>
+
+      </div>
+    </article>
+  </div>
+
+  <!-- ===== PRIVATI & COMMERCIALI ===== -->
+  <div class="sezione-pianeta sezione-altri" id="sezione-commerciale">
+    <h1 class="bangers-regular text-center titolo-sezione">🚀 Privati & Commerciali</h1>
+    <article class="contenuto-sezione">
+      <p class="programma-label programma-label-center Fadeup">🚀 Programma: <strong>SpaceX Starship / Blue Origin New
+          Glenn</strong> — SpaceX / Blue Origin · 2026–2030s</p>
+      <div class="row row-cols-1 row-cols-md-2 g-4">
+
+        <!-- SPACEX STARSHIP -->
+        <div class="col Fadeup">
+          <div class="card h-100" data-bs-toggle="modal" data-bs-target="#modal-starship">
+            <img src="https://images-assets.nasa.gov/image/NHQ202211160028/NHQ202211160028~thumb.jpg"
+              class="card-img-top" alt="SpaceX Starship – missione luna e marte"
+              onerror="this.style.cssText='height:180px;background:linear-gradient(135deg,#1a0035,#0d0020);display:block'">
+            <div class="card-body">
+              <h5 class="card-title text-white">🚀 SpaceX Starship <span class="badge-commerciale">● Sviluppo
+                  attivo</span></h5>
+              <ul class="text-white mt-2">
+                <li>Il razzo più potente mai costruito: 33 motori Raptor per 72.000 kN di spinta.</li>
+                <li>Versione HLS (Lunar) selezionata da NASA come lander per Artemis IV.</li>
+                <li>Elon Musk punta a missioni cargo non-abitate su Marte entro il 2026–2027.</li>
+              </ul>
+            </div>
+            <div class="card-footer crediti-footer"><a href="https://www.spacex.com/vehicles/starship/" target="_blank"
+                rel="noopener">📷 NASA / SpaceX</a></div>
+            <div class="card-clicca">🔍 Clicca per scoprire di più</div>
+          </div>
+        </div>
+
+        <!-- BLUE ORIGIN NEW GLENN + BLUE MOON -->
+        <div class="col Fadeup">
+          <div class="card h-100" data-bs-toggle="modal" data-bs-target="#modal-bluemoon">
+            <img
+              src="https://images-assets.nasa.gov/image/GSFC_20171208_Archive_e000693/GSFC_20171208_Archive_e000693~thumb.jpg"
+              class="card-img-top" alt="Blue Origin New Glenn Blue Moon lander"
+              onerror="this.style.cssText='height:180px;background:linear-gradient(135deg,#1a0035,#0d0020);display:block'">
+            <div class="card-body">
+              <h5 class="card-title text-white">🚀 Blue Origin – New Glenn & Blue Moon <span class="badge-commerciale">●
+                  Sviluppo attivo</span></h5>
+              <ul class="text-white mt-2">
+                <li>New Glenn: razzo orbitale pesante riutilizzabile, primo lancio nel 2025.</li>
+                <li>Blue Moon: lander lunare selezionato da NASA per Artemis V.</li>
+                <li>Jeff Bezos punta a istituire una presenza permanente in orbita lunare.</li>
+              </ul>
+            </div>
+            <div class="card-footer crediti-footer"><a href="https://www.blueorigin.com/" target="_blank"
+                rel="noopener">📷 Blue Origin</a></div>
+            <div class="card-clicca">🔍 Clicca per scoprire di più</div>
+          </div>
+        </div>
+
+      </div>
+
+
+    </article>
+  </div>
+
+
+  <!-- ARTEMIS II -->
+  <div class="modal fade" id="modal-art2" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-fullscreen modal-dialog-scrollable">
+      <div class="modal-content modal-missione-content">
+        <div class="modal-header modal-missione-header">
+          <h2 class="modal-title bangers-regular text-purple">🚀 Artemis II – Primo volo con equipaggio</h2>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body p-0">
+          <ul class="nav nav-tabs modal-tabs" role="tablist">
+            <li class="nav-item"><button class="nav-link active" data-bs-toggle="tab" data-bs-target="#art2-st">📖
+                Missione</button></li>
+            <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#art2-eq">👨‍🚀
+                Equipaggio</button></li>
+            <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#art2-cu">💡
+                Curiosità</button></li>
+          </ul>
+          <div class="tab-content modal-tab-content">
+            <div class="tab-pane fade show active p-4" id="art2-st">
+              <div class="modal-info-box">
+                <h5>La missione</h5>
+                <p><strong>Artemis II</strong> sarà il primo volo con equipaggio di <span class="termine"
+                    data-bs-toggle="tooltip" data-bs-placement="top"
+                    title="SLS (Space Launch System): razzo super-pesante NASA alto 98 m, con 4 motori RS-25 (eredità dello Shuttle) e 2 booster solidi. Spinta totale: 39.000 kN — il più potente razzo NASA dalla fine del Saturn V.">SLS</span>
+                  e capsula <span class="termine" data-bs-toggle="tooltip" data-bs-placement="top"
+                    title="Orion: capsula NASA per 4 astronauti, progettata per missioni oltre l'orbita terrestre bassa. 5,03 m di diametro, scudo termico da 5 m — il più grande mai testato. A bordo di Artemis II userà per la prima volta i sistemi di supporto vitale con equipaggio.">Orion</span>.
+                  I 4 astronauti compiranno un <span class="termine" data-bs-toggle="tooltip" data-bs-placement="top"
+                    title="Flyby (sorvolo): passaggio ravvicinato attorno a un corpo celeste senza inserirsi in orbita permanente — la sonda sfrutta la gravità per cambiare direzione o osservare da vicino, poi prosegue oltre.">flyby</span>
+                  lunare di ~10 giorni senza allunare, seguendo la rotta di Apollo 8 del 1968.</p>
+                <p>Il lancio è previsto non prima di aprile 2026 da <span class="termine" data-bs-toggle="tooltip"
+                    data-bs-placement="top"
+                    title="KSC (Kennedy Space Center): il principale centro di lancio NASA a Cape Canaveral, Florida. È qui che partirono tutti i lanci Apollo, gli Space Shuttle e ora l'SLS.">KSC</span>.
+                  A febbraio 2026 il razzo è stato riportato in hangar per risolvere una perdita rilevata durante test a
+                  terra. Artemis II servirà a certificare i sistemi di supporto alla vita della capsula in volo reale
+                  prima di missioni più profonde.</p>
+                <p class="fonte-credito">Fonte: <a href="https://www.nasa.gov/mission/artemis-ii/" target="_blank"
+                    rel="noopener">NASA – Artemis II</a></p>
+              </div>
+            </div>
+            <div class="tab-pane fade p-4" id="art2-eq">
+              <div class="modal-info-box">
+                <h5>Equipaggio</h5>
+                <ul>
+                  <li><strong>Reid Wiseman</strong> – Comandante (NASA)</li>
+                  <li><strong>Victor Glover</strong> – Pilota (NASA) – primo afroamericano a volare verso la Luna</li>
+                  <li><strong>Christina Koch</strong> – Specialista di missione (NASA) – prima donna a volare verso la
+                    Luna; detiene il record femminile di permanenza sulla <span class="termine" data-bs-toggle="tooltip"
+                      data-bs-placement="top"
+                      title="ISS (International Space Station): stazione spaziale orbitante a ~400 km di quota, abitata continuamente dal 2000. Frutto di una collaborazione tra NASA, Roscosmos, ESA, JAXA e CSA.">ISS</span>
+                    (328 giorni)</li>
+                  <li><strong>Jeremy Hansen</strong> – Specialista (CSA) – primo canadese a lasciare l'<span
+                      class="termine" data-bs-toggle="tooltip" data-bs-placement="top"
+                      title="Orbita terrestre bassa (LEO): fascia tra ~200 e 2.000 km dove orbitano la ISS e i satelliti. Apollo 8 fu la prima missione umana a uscirne; Hansen sarà il quarto canadese nello spazio e il primo oltre la LEO.">orbita
+                      terrestre</span></li>
+                </ul>
+                <p class="fonte-credito">Fonte: <a href="https://www.nasa.gov/mission/artemis-ii/" target="_blank"
+                    rel="noopener">NASA</a></p>
+              </div>
+            </div>
+            <div class="tab-pane fade p-4" id="art2-cu">
+              <div class="modal-info-box">
+                <h5>Curiosità</h5>
+                <ul>
+                  <li>La rotta porterà l'equipaggio a <strong>8.889 km oltre la Luna</strong> — distanza massima dalla
+                    Terra mai raggiunta da esseri umani dal 1970.</li>
+                  <li>Orion <span class="termine" data-bs-toggle="tooltip" data-bs-placement="top"
+                      title="Il flyby libero: Orion non accende il motore per inserirsi in orbita lunare — la traiettoria è calcolata per sfruttare la gravità della Luna come fionda e tornare verso la Terra autonomamente senza propellente aggiuntivo.">sorvolerà
+                      la Luna senza entrare in orbita</span>, risparmiando propellente.</li>
+                  <li>Christina Koch detiene il <span class="termine" data-bs-toggle="tooltip" data-bs-placement="top"
+                      title="328 giorni consecutivi sulla ISS (2019–2020): il record femminile assoluto per una singola missione spaziale. Ha effettuato anche la prima passeggiata spaziale interamente femminile con Jessica Meir.">record
+                      femminile di permanenza spaziale</span>: 328 giorni sulla ISS.</li>
+                  <li>La perdita nell'<span class="termine" data-bs-toggle="tooltip" data-bs-placement="top"
+                      title="SLS: la perdita di idrogeno liquido rilevata durante il test di caricamento carburante a febbraio 2026 ha costretto a riportare il razzo nel Vehicle Assembly Building (VAB) per riparazioni — un rinvio di alcune settimane.">SLS</span>
+                    a febbraio 2026 ha causato un rinvio che potrebbe durare diverse settimane.</li>
+                </ul>
+                <p class="fonte-credito">Fonte: <a href="https://www.nasa.gov/mission/artemis-ii/" target="_blank"
+                    rel="noopener">NASA</a></p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ARTEMIS III & IV -->
+  <div class="modal fade" id="modal-art34" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-fullscreen modal-dialog-scrollable">
+      <div class="modal-content modal-missione-content">
+        <div class="modal-header modal-missione-header">
+          <h2 class="modal-title bangers-regular text-purple">🌕 Artemis III & IV – Ritorno sulla Luna</h2>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body p-0">
+          <ul class="nav nav-tabs modal-tabs" role="tablist">
+            <li class="nav-item"><button class="nav-link active" data-bs-toggle="tab" data-bs-target="#art34-st">📖
+                Missioni</button></li>
+            <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#art34-cu">💡
+                Curiosità</button></li>
+          </ul>
+          <div class="tab-content modal-tab-content">
+            <div class="tab-pane fade show active p-4" id="art34-st">
+              <div class="modal-info-box">
+                <h5>Artemis III – stato attuale (febbraio 2026)</h5>
+                <p>Artemis III (lancio atteso prima metà 2027) non atterrerà sulla Luna come originariamente previsto.
+                  Testerà in <span class="termine" data-bs-toggle="tooltip" data-bs-placement="top"
+                    title="LEO (Low Earth Orbit): orbita terrestre bassa, tra 200 e 2.000 km. Simile alla missione Apollo 9 (1969) che testò il modulo lunare in orbita terrestre prima di inviarlo sulla Luna con Apollo 11.">orbita
+                    terrestre bassa</span> i lander commerciali (<span class="termine" data-bs-toggle="tooltip"
+                    data-bs-placement="top"
+                    title="Starship HLS (Human Landing System): versione del razzo SpaceX Starship modificata per atterrare sulla Luna. Selezionata da NASA nel 2021 con contratto da 2,9 miliardi di dollari per Artemis III/IV.">Starship
+                    HLS</span> e <span class="termine" data-bs-toggle="tooltip" data-bs-placement="top"
+                    title="Blue Moon: lander lunare di Blue Origin, selezionato da NASA per Artemis V. Versione MK1 usata anche per CLPS. Propulsione criogenica idrogeno/ossigeno.">Blue
+                    Moon</span>) e le tute <span class="termine" data-bs-toggle="tooltip" data-bs-placement="top"
+                    title="AxEMU (Axiom Extravehicular Mobility Unit): tute spaziali di nuova generazione progettate da Axiom Space in collaborazione con Prada per design ed ergonomia. Prima volta nella storia che un brand moda collabora con l'industria spaziale per equipaggiamento funzionale.">AxEMU</span>
+                  di Axiom Space.</p>
+                <h5>Artemis IV – Primo allunaggio (previsto 2028)</h5>
+                <p>Artemis IV è ora la prima missione a portare astronauti sulla superficie lunare dal 1972.
+                  L'equipaggio si <span class="termine" data-bs-toggle="tooltip" data-bs-placement="top"
+                    title="Docking: aggancio meccanico tra due veicoli spaziali in orbita. L'equipaggio di Artemis IV si dockherà al Lunar Gateway in orbita lunare, poi due astronauti scenderanno con il lander.">dockherà</span>
+                  al <span class="termine" data-bs-toggle="tooltip" data-bs-placement="top"
+                    title="Lunar Gateway: prima stazione spaziale in orbita lunare, punto di sosta per le missioni Artemis e futura base di partenza verso Marte. Non abitata continuamente come la ISS.">Lunar
+                    Gateway</span>, poi due astronauti scenderanno al <span class="termine" data-bs-toggle="tooltip"
+                    data-bs-placement="top"
+                    title="Polo Sud lunare: zona con crateri in ombra permanente dove il ghiaccio d'acqua non evapora mai (-250°C). Fondamentale per future basi lunari: l'acqua può essere separata in idrogeno (carburante) e ossigeno (aria da respirare).">Polo
+                    Sud</span> con il lander. Saranno la prima donna e la prima persona di colore a camminare sulla
+                  Luna.</p>
+                <p class="fonte-credito">Fonte: <a href="https://www.nasa.gov/artemis/" target="_blank"
+                    rel="noopener">NASA – Artemis</a></p>
+              </div>
+            </div>
+            <div class="tab-pane fade p-4" id="art34-cu">
+              <div class="modal-info-box">
+                <h5>Curiosità</h5>
+                <ul>
+                  <li>Le tute <span class="termine" data-bs-toggle="tooltip" data-bs-placement="top"
+                      title="AxEMU: progettate per resistere alle condizioni del Polo Sud lunare (-200°C nelle zone d'ombra), con maggiore mobilità delle tute Apollo. La collaborazione con Prada riguarda materiali resistenti e design ergonomico.">AxEMU</span>
+                    sono progettate da Axiom Space con Prada — prima collaborazione moda–industria spaziale.</li>
+                  <li>Il Polo Sud riceve luce solare quasi perpendicolare: alcune creste hanno luce quasi continua,
+                    mentre i crateri adiacenti sono in ombra permanente da miliardi di anni.</li>
+                  <li>Il cambio Artemis III → IV come primo allunaggio è stato annunciato il 27 febbraio 2026 dal nuovo
+                    Amministratore NASA <span class="termine" data-bs-toggle="tooltip" data-bs-placement="top"
+                      title="Jared Isaacman: miliardario e pilota, fondatore di Shift4 Payments. Nominato Amministratore NASA dall'Amministrazione Trump nel 2025. Ha comandato la missione privata Inspiration4 (2021) e Polaris Dawn (2024).">Jared
+                      Isaacman</span>.</li>
+                  <li>Il budget Artemis ha ricevuto <strong>6,7 miliardi aggiuntivi</strong> dal Congresso USA per il
+                    2025–2032 attraverso la legge di riconciliazione.</li>
+                </ul>
+                <p class="fonte-credito">Fonte: <a href="https://www.congress.gov/crs-product/IF11643" target="_blank"
+                    rel="noopener">US Congress – Artemis Report</a></p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- LUNAR GATEWAY -->
+  <div class="modal fade" id="modal-gateway" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-fullscreen modal-dialog-scrollable">
+      <div class="modal-content modal-missione-content">
+        <div class="modal-header modal-missione-header">
+          <h2 class="modal-title bangers-regular text-purple">🛸 Lunar Gateway – Prima stazione spaziale lunare</h2>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body p-0">
+          <ul class="nav nav-tabs modal-tabs" role="tablist">
+            <li class="nav-item"><button class="nav-link active" data-bs-toggle="tab" data-bs-target="#gw-st">📖
+                Progetto</button></li>
+            <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#gw-co">🔧
+                Struttura</button></li>
+            <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#gw-cu">💡
+                Curiosità</button></li>
+          </ul>
+          <div class="tab-content modal-tab-content">
+            <div class="tab-pane fade show active p-4" id="gw-st">
+              <div class="modal-info-box">
+                <p>Il Lunar Gateway sarà la prima stazione spaziale in orbita attorno alla Luna. I primi due moduli —
+                  <span class="termine" data-bs-toggle="tooltip" data-bs-placement="top"
+                    title="PPE (Power and Propulsion Element): modulo di propulsione ionica da 60 kW costruito da Maxar Technologies. Il motore ionico usa xenon come propellente, molto efficiente per manovre orbitali lente.">PPE</span>
+                  (Power and Propulsion) e <span class="termine" data-bs-toggle="tooltip" data-bs-placement="top"
+                    title="HALO (Habitation and Logistics Outpost): modulo abitativo costruito da Northrop Grumman, basato sul veicolo Cygnus. Ospiterà 4 astronauti per brevi periodi durante le missioni Artemis.">HALO</span>
+                  (Habitazione) — saranno lanciati entro dicembre 2027 su <span class="termine" data-bs-toggle="tooltip"
+                    data-bs-placement="top"
+                    title="Falcon Heavy: razzo SpaceX a tre booster riutilizzabili, il più potente attualmente in servizio (63.800 kg in LEO). Ha lanciato Europa Clipper (2024), Psyche (2023) e lancerà il Gateway e Dragonfly.">Falcon
+                    Heavy</span>. Gateway non sarà abitata continuamente come la ISS, ma ospiterà equipaggi a rotazione.
+                </p>
+                <p class="fonte-credito">Fonte: <a href="https://www.nasa.gov/missions/artemis/gateway/" target="_blank"
+                    rel="noopener">NASA – Gateway</a></p>
+              </div>
+            </div>
+            <div class="tab-pane fade p-4" id="gw-co">
+              <div class="modal-info-box">
+                <h5>Struttura e partner</h5>
+                <p>Gateway è un progetto internazionale a 5 agenzie: NASA fornisce PPE e HALO; <span class="termine"
+                    data-bs-toggle="tooltip" data-bs-placement="top"
+                    title="ESA (European Space Agency): agenzia spaziale europea fondata nel 1975. Costruisce I-Hab (habitat aggiuntivo) e Lunar Link (sistema di comunicazione) per il Gateway, oltre all'Earth Return Orbiter di MSR.">ESA</span>
+                  costruisce <strong>I-Hab</strong> e il sistema Lunar Link; <span class="termine"
+                    data-bs-toggle="tooltip" data-bs-placement="top"
+                    title="JAXA (Japan Aerospace Exploration Agency): agenzia spaziale giapponese. Progetta i sistemi di supporto vitale del Gateway e il veicolo di rifornimento HTV-XG.">JAXA</span>
+                  i sistemi di supporto vitale; <span class="termine" data-bs-toggle="tooltip" data-bs-placement="top"
+                    title="CSA (Canadian Space Agency): agenzia spaziale canadese. Sviluppa Canadarm3, braccio robotico completamente autonomo capace di riparare se stesso senza intervento umano — evoluzione dei Canadarm1 (Shuttle) e Canadarm2 (ISS).">CSA</span>
+                  sviluppa <strong>Canadarm3</strong>; UAE costruisce l'<span class="termine" data-bs-toggle="tooltip"
+                    data-bs-placement="top"
+                    title="Airlock: camera stagna che permette agli astronauti di uscire nello spazio (EVA) senza perdere l'atmosfera della stazione. Si chiude da un lato (interno), si depressurizza, poi si apre dall'altro lato (spazio).">airlock</span>.
+                  L'orbita scelta è la <span class="termine" data-bs-toggle="tooltip" data-bs-placement="top"
+                    title="NRHO (Near-Rectilinear Halo Orbit): orbita molto allungata attorno alla Luna (da 3.000 a 70.000 km). È gravitazionalmente stabile e raggiungibile sia dalla Terra che dalla superficie lunare con meno carburante di un'orbita circolare.">NRHO</span>.
+                </p>
+                <p class="fonte-credito">Fonte: <a href="https://www.nasa.gov/missions/artemis/gateway/" target="_blank"
+                    rel="noopener">NASA</a></p>
+              </div>
+            </div>
+            <div class="tab-pane fade p-4" id="gw-cu">
+              <div class="modal-info-box">
+                <h5>Curiosità</h5>
+                <ul>
+                  <li>Gateway orbiterà tra 3.000 km e 70.000 km dalla Luna — molto più eccentrica dell'orbita della ISS
+                    intorno alla Terra.</li>
+                  <li>A differenza della ISS (~400 km dalla Terra), Gateway sarà <strong>250.000 volte più
+                      lontana</strong>: in caso di emergenza, il tempo di rientro è di giorni, non ore.</li>
+                  <li>Sarà il primo laboratorio scientifico in <span class="termine" data-bs-toggle="tooltip"
+                      data-bs-placement="top"
+                      title="Spazio cis-lunare: la regione dello spazio tra la Terra e la Luna, inclusa l'orbita lunare. Nessuna stazione spaziale ha mai operato permanentemente in questa zona — la ISS è in LEO, molto più vicina alla Terra.">spazio
+                      cis-lunare</span>, studiando l'effetto delle <span class="termine" data-bs-toggle="tooltip"
+                      data-bs-placement="top"
+                      title="Radiazioni cosmiche profonde: al di là del campo magnetico terrestre, gli astronauti sono esposti a raggi cosmici galattici e protonioni solari senza protezione. La dose accumulata in un anno al Gateway equivale a quella di decenni di esposizione alla ISS.">radiazioni
+                      cosmiche</span> sull'uomo — dati fondamentali per pianificare missioni su Marte.</li>
+                  <li><strong>Canadarm3</strong> sarà completamente autonomo e in grado di riparare se stesso senza
+                    intervento umano.</li>
+                </ul>
+                <p class="fonte-credito">Fonte: <a href="https://www.nasa.gov/missions/artemis/gateway/" target="_blank"
+                    rel="noopener">NASA / ESA / CSA</a></p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CINA LUNA + CLPS -->
+  <div class="modal fade" id="modal-cina-luna" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-fullscreen modal-dialog-scrollable">
+      <div class="modal-content modal-missione-content">
+        <div class="modal-header modal-missione-header">
+          <h2 class="modal-title bangers-regular text-purple">🌕 Missioni lunari cinesi & CLPS commerciali</h2>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body p-0">
+          <ul class="nav nav-tabs modal-tabs" role="tablist">
+            <li class="nav-item"><button class="nav-link active" data-bs-toggle="tab" data-bs-target="#cina-st">📖
+                Missioni Cina</button></li>
+            <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#clps-st">🚀 CLPS
+                commerciale</button></li>
+          </ul>
+          <div class="tab-content modal-tab-content">
+            <div class="tab-pane fade show active p-4" id="cina-st">
+              <div class="modal-info-box">
+                <h5>Programma lunare cinese verso il 2030</h5>
+                <p>La Cina punta ad allunare astronauti entro il 2030 con il vettore <span class="termine"
+                    data-bs-toggle="tooltip" data-bs-placement="top"
+                    title="Long March 10 (CZ-10): razzo a tre corpi in sviluppo, progettato per missioni lunari con equipaggio. Il core centrale è riutilizzabile. Primo volo test previsto intorno al 2026–2027.">Long
+                    March 10</span> e la capsula <span class="termine" data-bs-toggle="tooltip" data-bs-placement="top"
+                    title="Mengzhou ('Nave dei sogni'): capsula spaziale cinese di nuova generazione per 3 astronauti, progettata per missioni oltre la LEO incluse quelle lunari. Analoga alla capsula Orion NASA.">Mengzhou</span>.
+                  Le missioni robotiche preparatorie includono <strong>Chang'e 7 (2026)</strong> — cerca ghiaccio al
+                  Polo Sud — e <strong>Chang'e 8 (2028)</strong>, che sperimenterà la produzione <span class="termine"
+                    data-bs-toggle="tooltip" data-bs-placement="top"
+                    title="ISRU (In-Situ Resource Utilization): utilizzo delle risorse presenti sul posto — ghiaccio d'acqua, ossigeno dal suolo, silicio per pannelli solari. Fondamentale per costruire basi lunari o marziane senza portare tutto dalla Terra.">ISRU</span>
+                  di materiali dal suolo. La base lunare <span class="termine" data-bs-toggle="tooltip"
+                    data-bs-placement="top"
+                    title="ILRS (International Lunar Research Station): base lunare cinese pianificata in collaborazione con Russia e altri paesi, prevista entro il 2035. Alternativa cinese al programma Artemis/Gateway.">ILRS</span>
+                  è in collaborazione con Russia e altri paesi.</p>
+                <p class="fonte-credito">Fonte: <a href="https://www.cnsa.gov.cn/" target="_blank"
+                    rel="noopener">CNSA</a></p>
+              </div>
+            </div>
+            <div class="tab-pane fade p-4" id="clps-st">
+              <div class="modal-info-box">
+                <h5>CLPS – Missioni commerciali lunari NASA</h5>
+                <p><span class="termine" data-bs-toggle="tooltip" data-bs-placement="top"
+                    title="CLPS (Commercial Lunar Payload Services): programma NASA che paga aziende private per consegnare carichi scientifici sulla Luna, anziché costruire lander direttamente. Riduce i costi e stimola l'industria spaziale commerciale.">CLPS</span>
+                  affida a privati la consegna di carichi scientifici. Le aziende includono <strong>Intuitive
+                    Machines</strong> (IM-1 atterrata feb. 2024), <strong>Firefly Aerospace</strong> (<span
+                    class="termine" data-bs-toggle="tooltip" data-bs-placement="top"
+                    title="Blue Ghost: lander di Firefly Aerospace atterrato nel marzo 2025 con 10 payload scientifici NASA, tra cui un rilevatore sismico, un analizzatore di plasma e uno strumento per studiare il campo magnetico lunare.">Blue
+                    Ghost</span>, atterrata mar. 2025) e <strong>Astrobotic</strong>. I payload includono trivelle per
+                  <span class="termine" data-bs-toggle="tooltip" data-bs-placement="top"
+                    title="Ghiaccio d'acqua lunare: confermato dai dati LRO e LCROSS (2009) nei crateri polari in ombra permanente. Una tonnellata di suolo polare potrebbe contenere circa 5–10 kg di ghiaccio — risorsa fondamentale per basi lunari (acqua, ossigeno, idrogeno).">ghiaccio
+                    d'acqua</span>, sismografi, router di comunicazione e strumenti meteo.</p>
+                <p class="fonte-credito">Fonte: <a href="https://www.nasa.gov/commercial-lunar-payload-services/"
+                    target="_blank" rel="noopener">NASA – CLPS</a></p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- EXOMARS -->
+  <div class="modal fade" id="modal-exomars" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-fullscreen modal-dialog-scrollable">
+      <div class="modal-content modal-missione-content">
+        <div class="modal-header modal-missione-header">
+          <h2 class="modal-title bangers-regular text-purple">🤖 ExoMars – Rover Rosalind Franklin (ESA)</h2>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body p-0">
+          <ul class="nav nav-tabs modal-tabs" role="tablist">
+            <li class="nav-item"><button class="nav-link active" data-bs-toggle="tab" data-bs-target="#exo-st">📖
+                Missione</button></li>
+            <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#exo-co">🔧
+                Rover</button></li>
+            <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#exo-cu">💡
+                Curiosità</button></li>
+          </ul>
+          <div class="tab-content modal-tab-content">
+            <div class="tab-pane fade show active p-4" id="exo-st">
+              <div class="modal-info-box">
+                <h5>Missione</h5>
+                <p>Il rover <strong>Rosalind Franklin</strong> era originariamente una missione ESA-Roscosmos,
+                  cancellata nel 2022. ESA ha rifondato il progetto con un nuovo lander europeo autonomo. Lancio 2028,
+                  atterraggio 2030 in <span class="termine" data-bs-toggle="tooltip" data-bs-placement="top"
+                    title="Oxia Planum: pianoro marziano a 18°N, 24°E. Fu un delta fluviale attivo ~3,5 miliardi di anni fa. Le argille rilevate dagli orbiter (fillosilicati) si formano solo in presenza di acqua neutra — condizioni ideali per preservare molecole organiche.">Oxia
+                    Planum</span>. L'obiettivo è cercare tracce di vita passata a <strong>2 metri di
+                    profondità</strong>, dove le molecole organiche sono protette dalle <span class="termine"
+                    data-bs-toggle="tooltip" data-bs-placement="top"
+                    title="Radiazioni UV e cosmiche: Marte non ha campo magnetico globale né uno strato di ozono significativo. La superficie è bombardata da UV solari e raggi cosmici galattici che degradano le molecole organiche. A 2 metri di profondità la dose è ridotta di oltre 1.000 volte.">radiazioni</span>.
+                  Sarà il primo rover a scavare così in profondità.</p>
+                <p class="fonte-credito">Fonte: <a
+                    href="https://www.esa.int/Science_Exploration/Human_and_Robotic_Exploration/Exploration/ExoMars"
+                    target="_blank" rel="noopener">ESA – ExoMars</a></p>
+              </div>
+            </div>
+            <div class="tab-pane fade p-4" id="exo-co">
+              <div class="modal-info-box">
+                <h5>Il rover</h5>
+                <p>Rosalind Franklin pesa ~<strong>310 kg</strong> con trapano da 2 metri. Il laboratorio interno <span
+                    class="termine" data-bs-toggle="tooltip" data-bs-placement="top"
+                    title="Pasteur Payload: suite di 9 strumenti scientifici integrati per l'analisi di campioni. Tra i principali: MOMA (gas cromatografo/spettrometro di massa per molecole organiche), Raman laser, microscopio e radar sottosuolo WISDOM.">Pasteur
+                    Payload</span> include spettrometro Raman, gas cromatografo <span class="termine"
+                    data-bs-toggle="tooltip" data-bs-placement="top"
+                    title="MOMA (Mars Organic Molecule Analyzer): strumento chiave di Rosalind Franklin. Combina un gas cromatografo e uno spettrometro di massa per identificare molecole organiche complesse — incluse quelle associate alla vita — nei campioni di sottosuolo.">MOMA</span>,
+                  radar <span class="termine" data-bs-toggle="tooltip" data-bs-placement="top"
+                    title="WISDOM (Water Ice and Subsurface Deposit Observation on Mars): radar a penetrazione di suolo che studia la struttura geologica fino a 3 metri di profondità, scegliendo i punti migliori dove forare.">WISDOM</span>
+                  e rilevatore di neutroni <span class="termine" data-bs-toggle="tooltip" data-bs-placement="top"
+                    title="ADRON: strumento russo (rimasto nel progetto nonostante la rottura con Roscosmos) che rileva neutroni per identificare la presenza di idrogeno nel suolo — indicatore indiretto di acqua o ghiaccio.">ADRON</span>.
+                  Il rover naviga autonomamente con sistemi AI.</p>
+                <p class="fonte-credito">Fonte: <a
+                    href="https://www.esa.int/Science_Exploration/Human_and_Robotic_Exploration/Exploration/ExoMars"
+                    target="_blank" rel="noopener">ESA</a></p>
+              </div>
+            </div>
+            <div class="tab-pane fade p-4" id="exo-cu">
+              <div class="modal-info-box">
+                <h5>Curiosità</h5>
+                <ul>
+                  <li>È dedicato a <span class="termine" data-bs-toggle="tooltip" data-bs-placement="top"
+                      title="Rosalind Franklin (1920–1958): chimica britannica le cui immagini a raggi X (Foto 51) furono fondamentali per scoprire la struttura a doppia elica del DNA. Watson e Crick la usarono senza citarla adeguatamente — il Nobel per il DNA (1962) andò a Watson, Crick e Wilkins, non a lei.">Rosalind
+                      Franklin</span> — la chimica le cui immagini a raggi X del DNA furono fondamentali, ma non
+                    ricevette il Nobel.</li>
+                  <li>Il nuovo lander europeo autonomo è una prima europea assoluta: ESA non aveva mai atterrato su
+                    Marte da sola (il tentativo Beagle 2 del 2003 fallì).</li>
+                  <li>La profondità di 2 m è fondamentale: tutti i rover precedenti grattano solo la superficie, dove le
+                    radiazioni distruggono le molecole organiche in pochi milioni di anni.</li>
+                  <li>Oxia Planum fu un pianoro alluvionale marziano 3,5 miliardi di anni fa: le <span class="termine"
+                      data-bs-toggle="tooltip" data-bs-placement="top"
+                      title="Fillosilicati (argille): minerali a base di silicio che si formano solo in presenza di acqua liquida neutra (pH ~7). La loro presenza indica un passato acquoso potenzialmente favorevole alla vita primitiva.">argille
+                      fillosilicatiche</span> suggeriscono un ambiente acquoso neutro, ideale per la vita primitiva.
+                  </li>
+                </ul>
+                <p class="fonte-credito">Fonte: <a
+                    href="https://www.esa.int/Science_Exploration/Human_and_Robotic_Exploration/Exploration/ExoMars"
+                    target="_blank" rel="noopener">ESA</a></p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MSR -->
+  <div class="modal fade" id="modal-msr" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-fullscreen modal-dialog-scrollable">
+      <div class="modal-content modal-missione-content">
+        <div class="modal-header modal-missione-header">
+          <h2 class="modal-title bangers-regular text-purple">🔬 Mars Sample Return – Stato attuale (2026)</h2>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body p-0">
+          <ul class="nav nav-tabs modal-tabs" role="tablist">
+            <li class="nav-item"><button class="nav-link active" data-bs-toggle="tab" data-bs-target="#msr-st">📖
+                Situazione</button></li>
+            <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#msr-cu">💡
+                Curiosità</button></li>
+          </ul>
+          <div class="tab-content modal-tab-content">
+            <div class="tab-pane fade show active p-4" id="msr-st">
+              <div class="modal-info-box">
+                <h5>Stato aggiornato – gennaio 2026</h5>
+                <p><strong>MSR</strong> era pianificata in tre fasi: raccolta campioni (<span class="termine"
+                    data-bs-toggle="tooltip" data-bs-placement="top"
+                    title="Perseverance: rover NASA attivo su Marte dal febbraio 2021. A luglio 2025 aveva riempito 33 dei 43 tubi di titanio con campioni di rocce e atmosfera marziana. Stazionato nel delta del fiume Neretva, nell'antico lago del cratere Jezero.">Perseverance</span>,
+                  in corso — 33 tubi su 43 riempiti); poi il <span class="termine" data-bs-toggle="tooltip"
+                    data-bs-placement="top"
+                    title="Sample Retrieval Lander con MAV (Mars Ascent Vehicle): lander che avrebbe dovuto raccogliere i tubi di Perseverance e lanciarli in orbita marziana con un piccolo razzo — la manovra di lancio da Marte più complessa mai tentata.">Sample
+                    Retrieval Lander con MAV</span>; infine l'<span class="termine" data-bs-toggle="tooltip"
+                    data-bs-placement="top"
+                    title="ERO (Earth Return Orbiter): modulo ESA che avrebbe raccolto i campioni dall'orbita marziana e li avrebbe riportati sulla Terra. ESA mantiene il progetto in sviluppo nonostante la cancellazione NASA.">ERO</span>
+                  (ESA). A gennaio 2026 il Congresso USA ha confermato il taglio dei fondi: MSR è di fatto cancellata
+                  sul lato americano. La Cina lavora a <strong>Tianwen-3</strong> (2028) come alternativa.</p>
+                <p class="fonte-credito">Fonte: <a href="https://en.wikipedia.org/wiki/NASA-ESA_Mars_Sample_Return"
+                    target="_blank" rel="noopener">Wikipedia – MSR</a> · <a
+                    href="https://www.esa.int/Science_Exploration/Human_and_Robotic_Exploration/Exploration/Mars_sample_return"
+                    target="_blank" rel="noopener">ESA – MSR</a></p>
+              </div>
+            </div>
+            <div class="tab-pane fade p-4" id="msr-cu">
+              <div class="modal-info-box">
+                <h5>Curiosità</h5>
+                <ul>
+                  <li>Perseverance ha già depositato 10 tubi al <span class="termine" data-bs-toggle="tooltip"
+                      data-bs-placement="top"
+                      title="Three Forks Sample Depot: deposito di riserva sulla superficie marziana, completato nel gennaio 2023. Contiene copie dei campioni principali tenuti sul rover — nel caso in cui Perseverance si guastasse prima dell'arrivo della missione di recupero.">Three
+                      Forks Sample Depot</span> come deposito di riserva.</li>
+                  <li>I campioni marziani, una volta sulla Terra, sarebbero analizzati con <span class="termine"
+                      data-bs-toggle="tooltip" data-bs-placement="top"
+                      title="Strumenti impossibili da portare su Marte: spettrometri di massa ultrasensibili (SIMS, NanoSIMS), microscopia elettronica a trasmissione (TEM), datazione isotopica U-Pb — strumenti che occupano interi laboratori sulla Terra. Questi permetterebbero di determinare con certezza se i campioni contengono tracce biologiche.">spettrometri
+                      di massa ultrasensibili</span> e datazione isotopica impossibili da portare su Marte.</li>
+                  <li>Il costo stimato di MSR era salito a oltre <strong>9 miliardi di dollari</strong> — la missione
+                    planetaria più costosa della storia.</li>
+                  <li>I 33 campioni restano su Marte in attesa che una futura missione — americana, europea, cinese o
+                    privata — li recuperi.</li>
+                </ul>
+                <p class="fonte-credito">Fonte: <a href="https://en.wikipedia.org/wiki/NASA-ESA_Mars_Sample_Return"
+                    target="_blank" rel="noopener">Wikipedia</a></p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TIANWEN-3 -->
+  <div class="modal fade" id="modal-tianwen3" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-fullscreen modal-dialog-scrollable">
+      <div class="modal-content modal-missione-content">
+        <div class="modal-header modal-missione-header">
+          <h2 class="modal-title bangers-regular text-purple">🚀 Tianwen-3 – Ritorno campioni da Marte (CNSA)</h2>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body p-0">
+          <ul class="nav nav-tabs modal-tabs" role="tablist">
+            <li class="nav-item"><button class="nav-link active" data-bs-toggle="tab" data-bs-target="#tw3-st">📖
+                Missione</button></li>
+            <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#tw3-cu">💡
+                Curiosità</button></li>
+          </ul>
+          <div class="tab-content modal-tab-content">
+            <div class="tab-pane fade show active p-4" id="tw3-st">
+              <div class="modal-info-box">
+                <h5>Missione</h5>
+                <p><strong>Tianwen-3</strong> è la missione cinese di ritorno campioni da Marte, prevista per il 2028.
+                  Composta da un <span class="termine" data-bs-toggle="tooltip" data-bs-placement="top"
+                    title="Ascent vehicle marziano: piccolo razzo che deve decollare dalla superficie di Marte (gravità 38% terrestre, atmosfera molto tenue a ~0,6 kPa) con i campioni. È la manovra più difficile della missione: nessuno lo ha mai fatto su Marte.">lander
+                    con ascent vehicle</span> e un <span class="termine" data-bs-toggle="tooltip"
+                    data-bs-placement="top"
+                    title="Orbiter di rientro: il veicolo che raccoglie la capsula con i campioni dall'orbita marziana e la riporta sulla Terra. Deve eseguire un rendezvous e docking autonomo in orbita attorno a Marte — mai fatto prima da una missione robotica.">orbiter
+                    di rientro</span>. La finestra di lancio 2028 corrisponde a un <span class="termine"
+                    data-bs-toggle="tooltip" data-bs-placement="top"
+                    title="Allineamento favorevole Terra-Marte: le finestre di lancio ottimali si aprono ogni ~26 mesi quando Terra e Marte sono nella posizione relativa migliore. Mancarlo significherebbe attendere 26 mesi per la finestra successiva.">allineamento
+                    favorevole Terra-Marte</span> che riduce il consumo di carburante. Potrebbe riportare campioni
+                  marziani prima di qualsiasi alternativa occidentale.</p>
+                <p class="fonte-credito">Fonte: <a href="https://www.cnsa.gov.cn/" target="_blank"
+                    rel="noopener">CNSA</a></p>
+              </div>
+            </div>
+            <div class="tab-pane fade p-4" id="tw3-cu">
+              <div class="modal-info-box">
+                <h5>Curiosità</h5>
+                <ul>
+                  <li>Se riuscirà, la Cina sarà la <strong>prima nazione a riportare campioni da Marte</strong>.</li>
+                  <li><span class="termine" data-bs-toggle="tooltip" data-bs-placement="top"
+                      title="Tianwen-1 (2021): prima missione marziana cinese. Orbitò, atterrò e dispiegò il rover Zhurong al primo tentativo — un risultato mai raggiunto da nessun'altra nazione al primo tentativo (NASA ci provò con Viking nel 1976 dopo Mariner 9).">Tianwen-1</span>
+                    nel 2021 ha già dimostrato la capacità di atterrare su Marte al primo tentativo.</li>
+                  <li>L'<span class="termine" data-bs-toggle="tooltip" data-bs-placement="top"
+                      title="Ascent vehicle: il problema principale è il carburante. Deve essere portato dalla Terra (pesante) oppure prodotto in situ da CO₂ atmosferica marziana (ISRU). Tianwen-3 userà probabilmente carburante portato dalla Terra per il suo primo tentativo.">ascent
+                      vehicle</span> deve decollare da Marte con carburante portato dalla Terra — complessità enorme.
+                  </li>
+                  <li>La Cina ha annunciato anche <span class="termine" data-bs-toggle="tooltip" data-bs-placement="top"
+                      title="Tianwen-4: missione cinese verso Giove e Urano prevista per il 2030. Dimostra ambizioni spaziali oltre Marte — la Cina punta a diventare la seconda potenza spaziale planetaria dopo gli USA.">Tianwen-4</span>,
+                    verso Giove e Urano, prevista per il 2030.</li>
+                </ul>
+                <p class="fonte-credito">Fonte: <a href="https://www.cnsa.gov.cn/" target="_blank"
+                    rel="noopener">CNSA</a></p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- EUROPA CLIPPER -->
+  <div class="modal fade" id="modal-clipper" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-fullscreen modal-dialog-scrollable">
+      <div class="modal-content modal-missione-content">
+        <div class="modal-header modal-missione-header">
+          <h2 class="modal-title bangers-regular text-purple">🌊 Europa Clipper – Cercando vita su Europa</h2>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body p-0">
+          <ul class="nav nav-tabs modal-tabs" role="tablist">
+            <li class="nav-item"><button class="nav-link active" data-bs-toggle="tab" data-bs-target="#cl-st">📖
+                Missione</button></li>
+            <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#cl-co">🔧
+                Costruzione</button></li>
+            <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#cl-cu">💡
+                Curiosità</button></li>
+          </ul>
+          <div class="tab-content modal-tab-content">
+            <div class="tab-pane fade show active p-4" id="cl-st">
+              <div class="modal-info-box">
+                <h5>Missione</h5>
+                <p><strong>Europa Clipper</strong> è una delle sonde interplanetarie più grandi mai costruite dalla
+                  NASA. Lanciata il <strong>14 ottobre 2024</strong> su <span class="termine" data-bs-toggle="tooltip"
+                    data-bs-placement="top"
+                    title="Falcon Heavy: il razzo attualmente in servizio più potente al mondo. Tre booster riutilizzabili. Payload in LEO: 63.800 kg. Ha lanciato anche Psyche (2023) e lancerà il Gateway (2027) e Dragonfly (2028).">Falcon
+                    Heavy</span>, ha già completato l'<span class="termine" data-bs-toggle="tooltip"
+                    data-bs-placement="top"
+                    title="Assistenza gravitazionale di Marte (1 marzo 2025): Clipper ha usato la gravità di Marte per accelerare e cambiare traiettoria senza consumare propellente. Seguirà una seconda assistenza dalla Terra nel dicembre 2026.">assistenza
+                    gravitazionale di Marte</span> (marzo 2025). Arriverà a Giove nell'aprile 2030 e condurrà
+                  ~<strong>49 sorvoli</strong> di <span class="termine" data-bs-toggle="tooltip" data-bs-placement="top"
+                    title="Europa: luna di ghiaccio di Giove, 3.122 km di diametro. Sotto il suo guscio ghiacciato (~10–30 km di spessore) si nasconde un oceano salato liquido profondo ~100 km — contenente più acqua di tutti gli oceani terrestri. Scaldato dalle forze mareali di Giove.">Europa</span>
+                  ad altitudini minime di 25 km.</p>
+                <p class="fonte-credito">Fonte: <a href="https://science.nasa.gov/mission/europa-clipper/"
+                    target="_blank" rel="noopener">NASA – Europa Clipper</a></p>
+              </div>
+            </div>
+            <div class="tab-pane fade p-4" id="cl-co">
+              <div class="modal-info-box">
+                <h5>Costruzione</h5>
+                <p>Con i pannelli solari dispiegati, Clipper misura <strong>30,5 m</strong> di apertura — come un campo
+                  da basket. L'elettronica è protetta in un <span class="termine" data-bs-toggle="tooltip"
+                    data-bs-placement="top"
+                    title="Vault di radiazioni: scatola di titanio e alluminio da 8,5 mm. Giove ha le radiazioni più intense del Sistema Solare: senza protezione, l'elettronica sarebbe danneggiata irreparabilmente in pochi ore di volo vicino a Europa.">vault
+                    di titanio</span> da 8,5 mm contro le radiazioni di Giove. I 9 strumenti principali includono <span
+                    class="termine" data-bs-toggle="tooltip" data-bs-placement="top"
+                    title="REASON (Radar for Europa Assessment and Sounding: Ocean to Near-surface): radar a penetrazione di ghiaccio che può vedere fino a 30 km sotto la superficie, cercando sacche d'acqua e mappando lo spessore del ghiaccio.">REASON</span>
+                  (radar penetra ghiaccio fino a 30 km), <span class="termine" data-bs-toggle="tooltip"
+                    data-bs-placement="top"
+                    title="MASPEX (MAss SPEctrometer for Planetary Exploration): analizza le molecole nell'atmosfera tenuissima di Europa e nei pennacchi d'acqua — cerca molecole organiche o biosignature chimiche.">MASPEX</span>
+                  (spettrometro di massa) e <span class="termine" data-bs-toggle="tooltip" data-bs-placement="top"
+                    title="ECM (Europa Clipper Magnetometer): misura il campo magnetico indotto di Europa causato dall'oceano salato sottostante. La salinità dell'oceano influenza il campo magnetico — ECM può stimarne la composizione chimica dall'orbita.">ECM</span>
+                  (magnetometro). Clipper usa solo <span class="termine" data-bs-toggle="tooltip"
+                    data-bs-placement="top"
+                    title="Pannelli solari ad alta efficienza: Clipper usa celle fotovoltaiche di terza generazione (efficienza ~30%) senza RTG al plutonio — un primato per una sonda così lontana dal Sole. A Giove (5,2 UA) la luce solare è 27 volte più debole che sulla Terra.">pannelli
+                    solari</span>, senza RTG al plutonio.</p>
+                <p class="fonte-credito">Fonte: <a
+                    href="https://science.nasa.gov/mission/europa-clipper/mission-overview/" target="_blank"
+                    rel="noopener">NASA/JPL</a></p>
+              </div>
+            </div>
+            <div class="tab-pane fade p-4" id="cl-cu">
+              <div class="modal-info-box">
+                <h5>Curiosità</h5>
+                <ul>
+                  <li>Sulla sonda è inciso il nome "Europa" in <strong>103 lingue</strong>, incluse lingue antiche come
+                    il sanscrito.</li>
+                  <li>Il radar <span class="termine" data-bs-toggle="tooltip" data-bs-placement="top"
+                      title="REASON: penetra fino a 30 km sotto il ghiaccio per studiare direttamente l'oceano e trovare sacche d'acqua superficiali — zone dove l'oceano potrebbe comunicare con la superficie scambiando materiali chimici.">REASON</span>
+                    può penetrare fino a <strong>30 km</strong> sotto il ghiaccio di Europa.</li>
+                  <li>Europa Clipper e <span class="termine" data-bs-toggle="tooltip" data-bs-placement="top"
+                      title="JUICE (JUpiter ICy moons Explorer): sonda ESA lanciata nel 2023, arriverà a Giove nel 2031. Studierà Ganimede (orbita dal 2034), Callisto ed Europa. La contemporaneità con Clipper permetterà osservazioni coordinate mai realizzate prima.">JUICE</span>
+                    arriveranno entrambe al sistema gioviano tra 2030 e 2031: osservazioni coordinate senza precedenti.
+                  </li>
+                  <li>Clipper non entrerà in orbita attorno a Europa per limitare l'esposizione alle radiazioni di Giove
+                    — i 49 sorvoli rapidi (min. 25 km, max. 2.700 km) sono il compromesso ottimale tra scienza e
+                    longevità.</li>
+                </ul>
+                <p class="fonte-credito">Fonte: <a href="https://science.nasa.gov/mission/europa-clipper/"
+                    target="_blank" rel="noopener">NASA</a></p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- JUICE -->
+  <div class="modal fade" id="modal-juice" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-fullscreen modal-dialog-scrollable">
+      <div class="modal-content modal-missione-content">
+        <div class="modal-header modal-missione-header">
+          <h2 class="modal-title bangers-regular text-purple">🪐 JUICE – JUpiter ICy moons Explorer (ESA)</h2>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body p-0">
+          <ul class="nav nav-tabs modal-tabs" role="tablist">
+            <li class="nav-item"><button class="nav-link active" data-bs-toggle="tab" data-bs-target="#jc-st">📖
+                Missione</button></li>
+            <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#jc-co">🔧
+                Struttura</button></li>
+            <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#jc-cu">💡
+                Curiosità</button></li>
+          </ul>
+          <div class="tab-content modal-tab-content">
+            <div class="tab-pane fade show active p-4" id="jc-st">
+              <div class="modal-info-box">
+                <h5>Missione</h5>
+                <p><strong>JUICE</strong> (JUpiter ICy moons Explorer) è la missione Large più ambiziosa dell'<span
+                    class="termine" data-bs-toggle="tooltip" data-bs-placement="top"
+                    title="ESA classe L (Large): la categoria di missione scientifica più ambiziosa e costosa di ESA. Budget ~1,6 miliardi di euro. Altre missioni L: Laser Interferometer Space Antenna (LISA, lancio 2035), ATHENA (telescopio X).">ESA
+                    classe Large</span>. Lanciata il <strong>14 aprile 2023</strong> su <span class="termine"
+                    data-bs-toggle="tooltip" data-bs-placement="top"
+                    title="Ariane 5: razzo europeo pesante, 50 m di altezza. Il lancio di JUICE fu l'ultimo scientifico su Ariane 5 prima del suo ritiro. Ha lanciato anche JWST (2021), Herschel (2009) e Rosetta (2004).">Ariane
+                    5</span>, arriverà a Giove nel luglio 2031 dopo 4 assistenze gravitazionali. Nel dicembre 2034
+                  entrerà in orbita attorno a <span class="termine" data-bs-toggle="tooltip" data-bs-placement="top"
+                    title="Ganimede: la luna più grande del Sistema Solare (più grande di Mercurio), con diametro di 5.268 km. Ha un proprio campo magnetico — l'unica luna conosciuta ad averlo. Sotto il ghiaccio potrebbe nascondersi un oceano stratificato.">Ganimede</span>
+                  — prima volta nella storia che una sonda orbita attorno a una luna extraterrestre. Terminerà con un
+                  impatto su Ganimede nel 2035.</p>
+                <p class="fonte-credito">Fonte: <a href="https://www.esa.int/Science_Exploration/Space_Science/Juice"
+                    target="_blank" rel="noopener">ESA – JUICE</a></p>
+              </div>
+            </div>
+            <div class="tab-pane fade p-4" id="jc-co">
+              <div class="modal-info-box">
+                <h5>Struttura e strumenti</h5>
+                <p>JUICE pesa ~<strong>6.000 kg al lancio</strong> (di cui ~3.000 kg di propellente). A Giove la luce
+                  solare è 27 volte più debole che sulla Terra, richiedendo <span class="termine"
+                    data-bs-toggle="tooltip" data-bs-placement="top"
+                    title="Pannelli da 85 m²: il più grande array solare mai dispiegato su una sonda interplanetaria. Genera ~880 W a Giove, contro i ~14 kW che genererebbero sulla Terra. Ogni pannello è ripiegato durante il lancio come un ventaglio.">pannelli
+                    da 85 m²</span> per ~880 W. I 10 strumenti scientifici includono <span class="termine"
+                    data-bs-toggle="tooltip" data-bs-placement="top"
+                    title="RIME (Radar for Icy Moon Exploration): radar a penetrazione sviluppato da ESA/ASI. Penetra fino a 9 km sotto il ghiaccio di Ganimede, Callisto ed Europa per cercare oceani o sacche d'acqua. La componente italiana (ASI) ha contribuito all'antenna.">RIME</span>
+                  (radar, penetra fino a 9 km, costruito con ASI Italia), <span class="termine" data-bs-toggle="tooltip"
+                    data-bs-placement="top"
+                    title="GALA (Ganymede Laser Altimeter): altimetro laser che misura con precisione millimetrica la topografia della superficie di Ganimede — può rilevare deformazioni mareali del ghiaccio, indice di un oceano liquido sottostante.">GALA</span>
+                  (altimetro laser) e <span class="termine" data-bs-toggle="tooltip" data-bs-placement="top"
+                    title="J-MAG: magnetometro di JUICE. Studierà in dettaglio il campo magnetico di Ganimede e le sue interazioni con quello di Giove — da questi dati si può inferire la struttura dell'oceano sotto il ghiaccio.">J-MAG</span>
+                  (magnetometro).</p>
+                <p class="fonte-credito">Fonte: <a href="https://www.esa.int/Science_Exploration/Space_Science/Juice"
+                    target="_blank" rel="noopener">ESA</a></p>
+              </div>
+            </div>
+            <div class="tab-pane fade p-4" id="jc-cu">
+              <div class="modal-info-box">
+                <h5>Curiosità</h5>
+                <ul>
+                  <li>Il <span class="termine" data-bs-toggle="tooltip" data-bs-placement="top"
+                      title="Flyby Terra-Luna (agosto 2024): JUICE ha sfruttato contemporaneamente la gravità della Terra e della Luna in un'unica manovra — la prima volta nella storia della navigazione spaziale. Tecnica che ha risparmiato centinaia di kg di propellente.">flyby
+                      Terra-Luna</span> di agosto 2024 è stato unico nella storia: ha sfruttato contemporaneamente
+                    gravità Terra e Luna.</li>
+                  <li><span class="termine" data-bs-toggle="tooltip" data-bs-placement="top"
+                      title="Ganimede: più grande di Mercurio ma meno massiccio (non ha un nucleo ferroso pesante come Mercurio). L'unica luna con un campo magnetico proprio, generato dal suo nucleo ferroso liquido.">Ganimede</span>
+                    è l'unica luna conosciuta con un proprio campo magnetico: JUICE lo studierà in dettaglio.</li>
+                  <li>JUICE e Europa Clipper hanno obiettivi diversi: Clipper si concentra su Europa, JUICE su Ganimede
+                    e Callisto — le missioni sono complementari.</li>
+                  <li>Il viaggio durerà ~<strong>8 anni</strong> per percorrere ~<strong>2,5 miliardi di km</strong> —
+                    il più lungo mai effettuato da una missione europea.</li>
+                </ul>
+                <p class="fonte-credito">Fonte: <a href="https://www.esa.int/Science_Exploration/Space_Science/Juice"
+                    target="_blank" rel="noopener">ESA</a></p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DRAGONFLY -->
+  <div class="modal fade" id="modal-dragonfly" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-fullscreen modal-dialog-scrollable">
+      <div class="modal-content modal-missione-content">
+        <div class="modal-header modal-missione-header">
+          <h2 class="modal-title bangers-regular text-purple">🚁 Dragonfly – Volare su Titano</h2>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body p-0">
+          <ul class="nav nav-tabs modal-tabs" role="tablist">
+            <li class="nav-item"><button class="nav-link active" data-bs-toggle="tab" data-bs-target="#df-st">📖
+                Missione</button></li>
+            <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#df-co">🔧
+                Rotorcraft</button></li>
+            <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#df-fu">⚙️
+                Funzionamento</button></li>
+            <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#df-cu">💡
+                Curiosità</button></li>
+          </ul>
+          <div class="tab-content modal-tab-content">
+            <div class="tab-pane fade show active p-4" id="df-st">
+              <div class="modal-info-box">
+                <h5>Missione</h5>
+                <p><strong>Dragonfly</strong> è un <span class="termine" data-bs-toggle="tooltip"
+                    data-bs-placement="top"
+                    title="Rotorcraft nucleare: velivolo a rotori alimentato da un generatore nucleare (MMRTG). Volerà nell'atmosfera di Titano, che è 4 volte più densa di quella terrestre ma la gravità è solo 1/7 — condizioni ideali per il volo a bassa potenza.">rotorcraft
+                    nucleare</span> che volerà nell'atmosfera di <span class="termine" data-bs-toggle="tooltip"
+                    data-bs-placement="top"
+                    title="Titano: luna più grande di Saturno, più grande di Mercurio. È l'unico corpo del Sistema Solare oltre la Terra con laghi e fiumi stabili — di metano liquido. Atmosfera densa di azoto (1,5 atm), nubi di metano, temperatura -179°C.">Titano</span>.
+                  Lancio confermato: <strong>luglio 2028</strong> su Falcon Heavy da KSC. Arrivo previsto nel 2034. Ha
+                  superato la <span class="termine" data-bs-toggle="tooltip" data-bs-placement="top"
+                    title="CDR (Critical Design Review): revisione tecnica NASA in cui ogni componente viene validato prima della costruzione fisica. Superare la CDR significa che il design è definitivo e la costruzione può iniziare. Dragonfly ha superato la CDR nell'aprile 2025.">CDR</span>
+                  nell'aprile 2025: costruzione fisica in corso. La missione studierà le <span class="termine"
+                    data-bs-toggle="tooltip" data-bs-placement="top"
+                    title="Reazioni chimiche prebiotiche: le reazioni chimiche che potrebbero aver portato alla vita sulla Terra primordiale — sintesi di aminoacidi, basi azotate, membrane lipidiche. Titano ha chimica organica complessa simile alla Terra di 4 miliardi di anni fa, ma congelata a -179°C.">reazioni
+                    chimiche prebiotiche</span>.</p>
+                <p class="fonte-credito">Fonte: <a href="https://science.nasa.gov/mission/dragonfly/" target="_blank"
+                    rel="noopener">NASA – Dragonfly</a></p>
+              </div>
+            </div>
+            <div class="tab-pane fade p-4" id="df-co">
+              <div class="modal-info-box">
+                <h5>Il rotorcraft</h5>
+                <p>Dragonfly ha dimensioni di un'auto e pesa ~<strong>450 kg</strong>. Ha <strong>8 rotori</strong> in 4
+                  coppie colassiali a ~900 giri/min. Il corpo è riscaldato da un <span class="termine"
+                    data-bs-toggle="tooltip" data-bs-placement="top"
+                    title="MMRTG (Multi-Mission Radioisotope Thermoelectric Generator): generatore nucleare al plutonio-238 che fornisce sia calore (per sopravvivere ai -179°C di Titano) sia ~100 W di elettricità. Stesso tipo usato da Curiosity e Perseverance su Marte.">MMRTG</span>
+                  al plutonio-238 (~100 W). La batteria ricaricabile permette brevi voli durante il giorno titaniano
+                  (<span class="termine" data-bs-toggle="tooltip" data-bs-placement="top"
+                    title="Giorno titaniano: Titano ruota sincrona attorno a Saturno. Un giorno su Titano dura 16 giorni terrestri — durante questa fase Dragonfly vola ed esplora. Di notte (altri 16 giorni) si ferma e il MMRTG ricarica la batteria.">16
+                    giorni terrestri</span>). Il laboratorio <span class="termine" data-bs-toggle="tooltip"
+                    data-bs-placement="top"
+                    title="DraMS (Dragonfly Mass Spectrometer): gas cromatografo/spettrometro di massa per analizzare molecole organiche complesse nel suolo e nell'aria di Titano — cerca molecole biologicamente rilevanti come aminoacidi e basi azotate.">DraMS</span>
+                  analizza molecole organiche.</p>
+                <p class="fonte-credito">Fonte: <a href="https://www.jhuapl.edu/destinations/missions/dragonfly"
+                    target="_blank" rel="noopener">Johns Hopkins APL</a></p>
+              </div>
+            </div>
+            <div class="tab-pane fade p-4" id="df-fu">
+              <div class="modal-info-box">
+                <h5>Funzionamento su Titano</h5>
+                <p>Ogni giorno titaniano Dragonfly compirà un volo di ~<strong>8 km</strong> verso un nuovo sito,
+                  atterrando per esperimenti durante la notte di ricarica. In <strong>2,5 anni</strong> percorrerà oltre
+                  <strong>175 km</strong> — più di tutti i rover marziani messi insieme. I siti includono dune di <span
+                    class="termine" data-bs-toggle="tooltip" data-bs-placement="top"
+                    title="Tholins: molecole organiche complesse formate dai raggi ultravioletti che agiscono sull'azoto e metano nell'atmosfera di Titano. Danno il colore arancione alle dune. Molecole simili potrebbero essere state presenti sulla Terra primordiale.">tholins</span>,
+                  crateri dove acqua e organici si mescolano, e la superficie ghiacciata. Le comunicazioni avvengono con
+                  un ritardo di ~<strong>70 minuti</strong>.</p>
+                <p class="fonte-credito">Fonte: <a href="https://science.nasa.gov/mission/dragonfly/" target="_blank"
+                    rel="noopener">NASA</a></p>
+              </div>
+            </div>
+            <div class="tab-pane fade p-4" id="df-cu">
+              <div class="modal-info-box">
+                <h5>Curiosità</h5>
+                <ul>
+                  <li>Titano è l'unico corpo del Sistema Solare oltre la Terra con <strong>laghi e fiumi
+                      stabili</strong> — di metano liquido, non d'acqua.</li>
+                  <li>L'atmosfera di Titano è così densa e la gravità così bassa (1/7 terrestre) che, teoricamente, un
+                    essere umano potrebbe volare con piccole membrane sulle braccia.</li>
+                  <li>Dragonfly è la prima missione verso il Sistema Solare esterno a non fare <span class="termine"
+                      data-bs-toggle="tooltip" data-bs-placement="top"
+                      title="Gravity assist (fionda gravitazionale) di Giove: manovra usata da Pioneer, Voyager, Cassini, New Horizons, Ulysses per accelerare verso i pianeti esterni. Dragonfly raggiunge Saturno direttamente grazie alla potenza del Falcon Heavy.">fionda
+                      gravitazionale di Giove</span>, grazie alla potenza del Falcon Heavy.</li>
+                  <li>Il nome "Dragonfly" è stato scelto perché le libellule <span class="termine"
+                      data-bs-toggle="tooltip" data-bs-placement="top"
+                      title="Le libellule sono gli unici insetti capaci di muoversi in modo totalmente indipendente con i 4 poli: possono volare in avanti, indietro, di lato e fare hovering. Il rotorcraft Dragonfly ha la stessa libertà di movimento totale grazie ai suoi 8 rotori in 4 coppie.">cambiano
+                      direzione rapidamente</span> e possono volare in qualsiasi direzione.</li>
+                </ul>
+                <p class="fonte-credito">Fonte: <a href="https://science.nasa.gov/mission/dragonfly/" target="_blank"
+                    rel="noopener">NASA / Johns Hopkins APL</a></p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PSYCHE -->
+  <div class="modal fade" id="modal-psyche" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-fullscreen modal-dialog-scrollable">
+      <div class="modal-content modal-missione-content">
+        <div class="modal-header modal-missione-header">
+          <h2 class="modal-title bangers-regular text-purple">🪨 Psyche – L'asteroide di metallo</h2>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body p-0">
+          <ul class="nav nav-tabs modal-tabs" role="tablist">
+            <li class="nav-item"><button class="nav-link active" data-bs-toggle="tab" data-bs-target="#ps-st">📖
+                Missione</button></li>
+            <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#ps-cu">💡
+                Curiosità</button></li>
+          </ul>
+          <div class="tab-content modal-tab-content">
+            <div class="tab-pane fade show active p-4" id="ps-st">
+              <div class="modal-info-box">
+                <h5>Missione</h5>
+                <p>La sonda <strong>Psyche</strong> (NASA) è stata lanciata nell'ottobre 2023 su Falcon Heavy.
+                  Effettuerà un <span class="termine" data-bs-toggle="tooltip" data-bs-placement="top"
+                    title="Flyby di Marte (maggio 2026): Psyche sfrutterà la gravità di Marte per accelerare verso la Fascia degli Asteroidi. Dopo il flyby arriverà a (16) Psyche nell'agosto 2026, inserendosi in orbita attorno all'asteroide.">flyby
+                    di Marte</span> nel maggio 2026 e arriverà all'asteroide <span class="termine"
+                    data-bs-toggle="tooltip" data-bs-placement="top"
+                    title="(16) Psyche: asteroide di classe M nella Fascia degli Asteroidi principale, 280×232×189 km. Densità insolitamente alta (~3,7 g/cm³) rispetto agli asteroidi rocciosi (~1,5–2 g/cm³) — suggerisce composizione prevalentemente metallica.">16
+                    Psyche</span> nell'agosto 2026. Sembra composto di <span class="termine" data-bs-toggle="tooltip"
+                    data-bs-placement="top"
+                    title="Ferro e nichel: i componenti dei nuclei metallici dei pianeti terrestri (Terra, Marte, Venere). Il nucleo terrestre è composto per ~85% di ferro e ~5% di nichel. Se Psyche è un nucleo esposto, è l'unica finestra diretta su questo tipo di materiale che normalmente è sepolto a migliaia di km di profondità.">ferro
+                    e nichel</span> — potenzialmente il nucleo esposto di un <span class="termine"
+                    data-bs-toggle="tooltip" data-bs-placement="top"
+                    title="Protoplaneta: corpo planetario in formazione nelle prime fasi del Sistema Solare. Si pensa che Psyche fosse un protoplaneta delle dimensioni di Marte, distrutto da collisioni prima di diventare un pianeta completo, con il nucleo metallico rimasto esposto.">protoplaneta
+                    primordiale</span> distrutto da collisioni.</p>
+                <p class="fonte-credito">Fonte: <a href="https://science.nasa.gov/mission/psyche/" target="_blank"
+                    rel="noopener">NASA – Psyche</a></p>
+              </div>
+            </div>
+            <div class="tab-pane fade p-4" id="ps-cu">
+              <div class="modal-info-box">
+                <h5>Curiosità</h5>
+                <ul>
+                  <li>Il valore teorico del metallo di Psyche sarebbe di circa <strong>10.000 quadrilioni di
+                      dollari</strong> — estrarne il materiale nello spazio è però tecnicamente impossibile oggi.</li>
+                  <li>La missione testa il <span class="termine" data-bs-toggle="tooltip" data-bs-placement="top"
+                      title="DSOC (Deep Space Optical Communications): laser infrarosso che trasmette dati a velocità 10–100 volte superiori alle radio convenzionali. Ha già dimostrato trasmissioni a 267 Mbps dalla distanza di Marte nel 2023 — un record assoluto per lo spazio profondo.">DSOC</span>
+                    (laser communications), primo esperimento di comunicazione ottica nello spazio profondo.</li>
+                  <li>A differenza degli asteroidi rocciosi, Psyche non mostra evidenze di <span class="termine"
+                      data-bs-toggle="tooltip" data-bs-placement="top"
+                      title="Acqua e materiale organico: la maggior parte degli asteroidi contiene minerali idratati e molecole organiche semplici. Psyche ne è quasi completamente privo, confermando la sua natura di materiale nucleare primitivo, formatosi in condizioni diverse.">acqua
+                      o materiale organico</span> in abbondanza.</li>
+                  <li>L'asteroide misura ~<strong>280 × 232 × 189 km</strong>: la sonda impiegherà oltre un anno a
+                    studiarlo da orbite a diverse altitudini.</li>
+                </ul>
+                <p class="fonte-credito">Fonte: <a href="https://science.nasa.gov/mission/psyche/" target="_blank"
+                    rel="noopener">NASA / JPL-Caltech / ASU</a></p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- OSIRIS-APEX / APOPHIS -->
+  <div class="modal fade" id="modal-apophis" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-fullscreen modal-dialog-scrollable">
+      <div class="modal-content modal-missione-content">
+        <div class="modal-header modal-missione-header">
+          <h2 class="modal-title bangers-regular text-purple">🪨 OSIRIS-APEX – Incontro con Apophis (2029)</h2>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body p-0">
+          <ul class="nav nav-tabs modal-tabs" role="tablist">
+            <li class="nav-item"><button class="nav-link active" data-bs-toggle="tab" data-bs-target="#ap-st">📖
+                Missione</button></li>
+            <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#ap-cu">💡
+                Curiosità</button></li>
+          </ul>
+          <div class="tab-content modal-tab-content">
+            <div class="tab-pane fade show active p-4" id="ap-st">
+              <div class="modal-info-box">
+                <h5>Missione</h5>
+                <p>Dopo aver consegnato i campioni di <span class="termine" data-bs-toggle="tooltip"
+                    data-bs-placement="top"
+                    title="Bennu: asteroide carbonaceo (classe B) di ~490 m. OSIRIS-REx lo ha studiato dal 2018 al 2021, raccogliendo 121 g di campioni consegnati sulla Terra il 24 settembre 2023 — la più grande quantità di materiale asteroidale mai riportata dalla distanza.">Bennu</span>
+                  sulla Terra (settembre 2023), la sonda è ora <strong>OSIRIS-APEX</strong> diretta verso <span
+                    class="termine" data-bs-toggle="tooltip" data-bs-placement="top"
+                    title="Apophis (99942 Apophis): asteroide di ~340 m (classe Sq). Nome dall'antico dio serpente egizio del caos. Scoperto nel 2004, inizialmente con 2,7% di probabilità di impatto nel 2029 — poi escluso. Il flyby del 13 aprile 2029 a 32.000 km è uno degli eventi astronomici più spettacolari del XXI secolo.">Apophis</span>.
+                  Il <strong>13 aprile 2029</strong>, Apophis passerà a soli <strong>32.000 km</strong> dalla Terra —
+                  più vicino dei <span class="termine" data-bs-toggle="tooltip" data-bs-placement="top"
+                    title="Satelliti geostazionari (GEO): orbitano a ~35.786 km di quota, sopra l'equatore. TV, comunicazioni globali e GPS operano da questa fascia. Apophis nel 2029 passerà SOTTO questa quota — visibile a occhio nudo come una stella in rapido movimento.">satelliti
+                    geostazionari</span>. OSIRIS-APEX sarà in orbita attorno ad Apophis durante questo passaggio.</p>
+                <p class="fonte-credito">Fonte: <a href="https://science.nasa.gov/mission/osiris-rex/" target="_blank"
+                    rel="noopener">NASA – OSIRIS-APEX</a></p>
+              </div>
+            </div>
+            <div class="tab-pane fade p-4" id="ap-cu">
+              <div class="modal-info-box">
+                <h5>Curiosità</h5>
+                <ul>
+                  <li>Nel 2004, i calcoli iniziali stimarono una probabilità di impatto del <strong>2,7%</strong> — la
+                    più alta mai registrata per un asteroide di queste dimensioni. Gli aggiornamenti del 2021 hanno
+                    escluso qualsiasi rischio per almeno 100 anni.</li>
+                  <li>Durante il flyby del 2029, Apophis sarà visibile a occhio nudo dalla Terra come un punto luminoso
+                    in rapido movimento nel cielo notturno.</li>
+                  <li>OSIRIS-APEX non atterrerà, ma si avvicinerà a <strong>pochi metri</strong> e soffiando gas
+                    analizzerà la polvere superficiale — stesse tecniche usate su Bennu.</li>
+                  <li>La gravità terrestre durante il flyby <span class="termine" data-bs-toggle="tooltip"
+                      data-bs-placement="top"
+                      title="Deformazione mareale: quando Apophis passerà a 32.000 km, la gravità terrestre eserciterà forze mareali sull'asteroide — deformandone temporaneamente la forma e potenzialmente scatenando piccole frane sulla superficie. OSIRIS-APEX osserverà questi cambiamenti in tempo reale.">deformerà
+                      temporaneamente Apophis</span> — OSIRIS-APEX osserverà i cambiamenti in tempo reale.</li>
+                </ul>
+                <p class="fonte-credito">Fonte: <a href="https://science.nasa.gov/mission/osiris-rex/" target="_blank"
+                    rel="noopener">NASA</a></p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- STARSHIP -->
+  <div class="modal fade" id="modal-starship" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-fullscreen modal-dialog-scrollable">
+      <div class="modal-content modal-missione-content">
+        <div class="modal-header modal-missione-header">
+          <h2 class="modal-title bangers-regular text-purple">🚀 SpaceX Starship – Il razzo per Luna e Marte</h2>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body p-0">
+          <ul class="nav nav-tabs modal-tabs" role="tablist">
+            <li class="nav-item"><button class="nav-link active" data-bs-toggle="tab" data-bs-target="#ss-st">📖
+                Stato</button></li>
+            <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#ss-co">🔧
+                Tecnica</button></li>
+            <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#ss-cu">💡
+                Curiosità</button></li>
+          </ul>
+          <div class="tab-content modal-tab-content">
+            <div class="tab-pane fade show active p-4" id="ss-st">
+              <div class="modal-info-box">
+                <h5>Stato di sviluppo</h5>
+                <p><strong>Starship</strong> è il sistema di lancio super-pesante di SpaceX, composto da <span
+                    class="termine" data-bs-toggle="tooltip" data-bs-placement="top"
+                    title="Super Heavy: primo stadio di Starship, alto 71 m. 33 motori Raptor V3 a metano/ossigeno. Spinta al decollo: ~72.000 kN — il doppio del Saturn V. Riutilizzabile: rientra e viene recuperato dalla torre di lancio (Mechazilla).">Super
+                    Heavy</span> (booster, 71 m) e <strong>Starship</strong> (upper stage, 50 m). Il successo più
+                  recente è il <span class="termine" data-bs-toggle="tooltip" data-bs-placement="top"
+                    title="Chopstick catch: sistema di recupero del booster Super Heavy con le 'braccia' meccaniche della torre di lancio Mechazilla, anziché piedi di atterraggio. Prima realizzazione storica il 13 ottobre 2024. Risparmia peso (no landing legs) e riduce i tempi di riuso.">«chopstick
+                    catch»</span> del booster (2024). La versione <span class="termine" data-bs-toggle="tooltip"
+                    data-bs-placement="top"
+                    title="Starship HLS (Human Landing System): versione modificata di Starship con portello per astronauti, serbatoi ridisegnati e scala lunare alta come un palazzo di 10 piani. Selezionata da NASA per Artemis IV con contratto da 3+ miliardi. Deve essere rifornita in orbita da versioni tanker prima di partire per la Luna.">HLS</span>
+                  è il lander NASA per <strong>Artemis IV</strong>.</p>
+                <p class="fonte-credito">Fonte: <a href="https://www.spacex.com/vehicles/starship/" target="_blank"
+                    rel="noopener">SpaceX – Starship</a></p>
+              </div>
+            </div>
+            <div class="tab-pane fade p-4" id="ss-co">
+              <div class="modal-info-box">
+                <h5>Caratteristiche tecniche</h5>
+                <p>Lo Starship completo è alto <strong>121 m</strong> e pesa ~<strong>5.000 t al decollo</strong>. Il
+                  booster monta <strong>33 motori <span class="termine" data-bs-toggle="tooltip" data-bs-placement="top"
+                      title="Raptor V3: motore a ciclo a gas ricco (full-flow staged combustion) che brucia metano liquido e ossigeno liquido. La pressione in camera (~300 bar) è la più alta mai raggiunta da un motore a razzo in produzione. Efficienza specifica (Isp): ~380 s in vuoto.">Raptor
+                      V3</span></strong> a metano/ossigeno per <strong>72.000 kN</strong> di spinta — ~il doppio del
+                  Saturn V. La grande innovazione è la <span class="termine" data-bs-toggle="tooltip"
+                    data-bs-placement="top"
+                    title="Riusabilità completa: sia il booster (Super Heavy) che lo stadio superiore (Starship) sono progettati per essere recuperati e rilanciati senza ricostruzione significativa. Obiettivo: rilanciare in 24 ore. Riduce il costo per kg in orbita da ~10.000 $/kg (Falcon 9) a potenzialmente <100 $/kg.">riusabilità
+                    completa</span>. Per la Luna, Starship deve essere <span class="termine" data-bs-toggle="tooltip"
+                    data-bs-placement="top"
+                    title="Rifornimento in orbita (orbital refueling): Starship deve essere rifornita da versioni tanker in orbita terrestre prima di partire per la Luna — necessita di 10+ voli tanker. La NASA richiede una dimostrazione di questa capacità prima di Artemis IV.">rifornita
+                    in orbita</span> da versioni tanker.</p>
+                <p class="fonte-credito">Fonte: <a href="https://www.spacex.com/vehicles/starship/" target="_blank"
+                    rel="noopener">SpaceX</a></p>
+              </div>
+            </div>
+            <div class="tab-pane fade p-4" id="ss-cu">
+              <div class="modal-info-box">
+                <h5>Curiosità</h5>
+                <ul>
+                  <li>Il «chopstick catch» — recupero del booster con le braccia meccaniche della torre — è considerato
+                    tra gli ingegni più audaci della storia aerospaziale recente.</li>
+                  <li>Starship HLS è così alto (50 m) che la scala per scendere sulla Luna equivale a quella di un
+                    <strong>edificio di 10 piani</strong>.</li>
+                  <li>È progettato per ospitare fino a <strong>100 passeggeri</strong> nelle versioni commerciali.</li>
+                  <li>I motori Raptor bruciano <span class="termine" data-bs-toggle="tooltip" data-bs-placement="top"
+                      title="Metano e ossigeno da Marte (ISRU marziana): l'atmosfera di Marte è ~95% CO₂. Con acqua dal ghiaccio marziano e CO₂, la reazione di Sabatier produce metano (CH₄) e ossigeno (O₂) — i propellenti di Starship. Questo permetterebbe a Starship di rifornirsi su Marte per il viaggio di ritorno.">metano
+                      e ossigeno producibili su Marte</span> dall'atmosfera e dal ghiaccio — rifornimenti in situ per il
+                    ritorno.</li>
+                </ul>
+                <p class="fonte-credito">Fonte: <a href="https://www.spacex.com/vehicles/starship/" target="_blank"
+                    rel="noopener">SpaceX</a></p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BLUE MOON -->
+  <div class="modal fade" id="modal-bluemoon" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-fullscreen modal-dialog-scrollable">
+      <div class="modal-content modal-missione-content">
+        <div class="modal-header modal-missione-header">
+          <h2 class="modal-title bangers-regular text-purple">🚀 Blue Origin – New Glenn & Blue Moon</h2>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body p-0">
+          <ul class="nav nav-tabs modal-tabs" role="tablist">
+            <li class="nav-item"><button class="nav-link active" data-bs-toggle="tab" data-bs-target="#bl-st">📖
+                Missioni</button></li>
+            <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#bl-cu">💡
+                Curiosità</button></li>
+          </ul>
+          <div class="tab-content modal-tab-content">
+            <div class="tab-pane fade show active p-4" id="bl-st">
+              <div class="modal-info-box">
+                <h5>New Glenn e Blue Moon</h5>
+                <p><strong>Blue Origin</strong> ha effettuato il primo volo orbitale di <span class="termine"
+                    data-bs-toggle="tooltip" data-bs-placement="top"
+                    title="New Glenn: razzo orbitale pesante a due stadi, alto 98 m. 7 motori BE-4 a metano/ossigeno. Payload in LEO: ~45.000 kg. Primo volo: gennaio 2025. Lo stadio superiore è riutilizzabile, atterra verticalmente come Falcon 9.">New
+                    Glenn</span> nel gennaio 2025. <span class="termine" data-bs-toggle="tooltip"
+                    data-bs-placement="top"
+                    title="Blue Moon: lander lunare di Blue Origin. Versione MK1 non abitata selezionata per CLPS (carichi scientifici). Versione MK2 abitata selezionata per Artemis V. Propulsione LOX/LH2 (idrogeno/ossigeno criogenico) — più efficiente ma più complessa da gestire rispetto al metano di Starship.">Blue
+                    Moon</span> è il lander selezionato per <strong>Artemis V</strong>. Blue Origin ha proposto anche
+                  <span class="termine" data-bs-toggle="tooltip" data-bs-placement="top"
+                    title="Orbital Reef: stazione spaziale commerciale in orbita bassa, progettata da Blue Origin con Sierra Space. Candidata a succedere alla ISS dopo il 2030, con supporto NASA nell'ambito del programma CLD (Commercial LEO Destinations).">Orbital
+                    Reef</span>, stazione spaziale commerciale per dopo il 2030.</p>
+                <p class="fonte-credito">Fonte: <a href="https://www.blueorigin.com/" target="_blank"
+                    rel="noopener">Blue Origin</a></p>
+              </div>
+            </div>
+            <div class="tab-pane fade p-4" id="bl-cu">
+              <div class="modal-info-box">
+                <h5>Curiosità</h5>
+                <ul>
+                  <li>Jeff Bezos ha investito oltre <strong>1 miliardo di dollari/anno</strong> in Blue Origin negli
+                    ultimi anni — una delle scommesse private più grandi nella storia dello spazio.</li>
+                  <li>I motori <span class="termine" data-bs-toggle="tooltip" data-bs-placement="top"
+                      title="BE-4 (Blue Engine 4): motore a ciclo a gas ricco a metano/ossigeno, spinta 2.400 kN. Usato sia su New Glenn che su ULA Vulcan Centaur — Blue Origin rifornisce la concorrenza. Alternativa agli RD-180 russi che ULA usava prima della guerra in Ucraina.">BE-4</span>
+                    di New Glenn sono usati anche nel razzo <strong>ULA Vulcan Centaur</strong>.</li>
+                  <li>Blue Moon è l'unico lander lunare con propulsione a <span class="termine" data-bs-toggle="tooltip"
+                      data-bs-placement="top"
+                      title="LOX/LH2 (idrogeno liquido/ossigeno liquido): il propellente più efficiente (Isp ~450 s) ma il più difficile da gestire: idrogeno boiloff, temperatura -253°C, serbatoi enormi per la bassa densità. Usato dai motori J-2 del Saturn V e RL-10.">idrogeno/ossigeno
+                      criogenico</span> — più efficiente ma tecnicamente complesso.</li>
+                  <li>La visione a lungo termine di Bezos è avere <span class="termine" data-bs-toggle="tooltip"
+                      data-bs-placement="top"
+                      title="Milioni di persone nello spazio: la visione di Bezos include colonie spaziali nelle Lagrange points e spostare l'industria pesante nello spazio per proteggere la Terra. Ispirata dalle O'Neill colonies degli anni '70.">milioni
+                      di persone che lavorano e vivono nello spazio</span> — obiettivo generazionale.</li>
+                </ul>
+                <p class="fonte-credito">Fonte: <a href="https://www.blueorigin.com/" target="_blank"
+                    rel="noopener">Blue Origin</a></p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <footer class="footer">
+    <div class="speigazione-sito">
+      <h3 class="logo bangers-regular text-purple">Universum</h3>
+      <p class="siegazione-desc">
+        Universum è un piccolo progetto dedicato alla scoperta dello spazio e dell'universo. Qui si esplorano missioni
+        storiche, stelle, pianeti e tecnologie spaziali, con spiegazioni accessibili a tutti. Un viaggio tra scienza,
+        misteri cosmici e innovazione per chi ama guardare oltre la Terra.
+      </p>
+    </div>
+    <div class="link-utili">
+      <h3 class="bangers-regular">Esplora ancora!</h3>
+      <ul>
+        <li><a href="index.html" class="link">Home<span class="exclamation"></span></a></li>
+        <li><a href="esplorazioni-spaziali.html" class="link">Esplorazione spaziale<span class="exclamation"></span></a>
+        </li>
+        <li><a href="astromia-universo.html" class="link">Astronomia & universo<span class="exclamation"></span></a>
+        </li>
+        <li><a href="pianeti-corpi-celesti.html" class="link">Pianeti & corpi celesti<span
+              class="exclamation"></span></a></li>
+        <li><a href="tecnologie-spaziali.html" class="link">Tecnologie spaziali<span class="exclamation"></span></a>
+        </li>
+        <li><a href="vita-universo.html" class="link">Vita nell'universo<span class="exclamation"></span></a></li>
+      </ul>
+    </div>
+    <div class="fonti">
+      <h3 class="bangers-regular">Fonti e crediti</h3>
+      <ul>
+        <li><a href="https://www.nasa.gov/" target="_blank" rel="noopener">NASA (pubblico dominio)</a></li>
+        <li><a href="https://images.nasa.gov/" target="_blank" rel="noopener">NASA Image Library</a></li>
+        <li><a href="https://www.esa.int/" target="_blank" rel="noopener">ESA</a></li>
+        <li><a href="https://www.nationalgeographic.com/" target="_blank" rel="noopener">National Geographic</a></li>
+        <li><a href="https://www.wikipedia.org/" target="_blank" rel="noopener">Wikipedia</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <script src="tooltip.js" defer></script>
+  <script src="sfondo.js" defer></script>
+</body>
+
+</html>

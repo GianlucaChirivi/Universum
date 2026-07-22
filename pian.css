@@ -1,0 +1,905 @@
+:root {
+  --void: #040010;
+  --deep: #0a0020;
+  --nebula: #12003a;
+  --violet: #7b2fff;
+  --violet-glow: #a855ff;
+  --violet-dim: #4a1899;
+  --ice: #00f5d4;
+  --ice-dim: #00bfa0;
+  --gold: #f5c842;
+  --coral: #ff6b6b;
+  --text-main: #f0e6ff;
+  --text-muted: #8b72aa;
+  --card-bg: rgba(123, 47, 255, 0.4);
+  --card-border: rgba(123, 47, 255, 0.22);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--void);
+  color: var(--text-main);
+  font-family: "Exo 2", sans-serif;
+  overflow-x: hidden;
+}
+
+/* ── NEBULA CANVAS ── */
+#nebula-canvas {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.65;
+}
+
+/* ── HERO ── */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  padding: 120px 20px 60px;
+  overflow: hidden;
+}
+.hero-eyebrow {
+  font-family: "Space Mono", monospace;
+  font-size: 0.72rem;
+  letter-spacing: 6px;
+  color: var(--ice);
+  text-transform: uppercase;
+  margin-bottom: 24px;
+  animation: fadeSlideUp 0.8s 0.2s both;
+  opacity: 0.75;
+}
+.hero-title {
+  font-size: clamp(2.8rem, 9vw, 7.5rem);
+  font-weight: 900;
+  line-height: 0.95;
+  letter-spacing: -1px;
+  background: linear-gradient(
+    135deg,
+    #fff 0%,
+    var(--violet-glow) 40%,
+    var(--ice) 80%
+  );
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: fadeSlideUp 0.9s 0.4s both;
+}
+.hero-sub {
+  font-size: 1.1rem;
+  color: var(--text-muted);
+  max-width: 580px;
+  margin: 28px auto 0;
+  line-height: 1.8;
+  font-weight: 300;
+  animation: fadeSlideUp 0.9s 0.6s both;
+}
+.hero-cta {
+  margin-top: 44px;
+  animation: fadeSlideUp 0.9s 0.8s both;
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.btn-cosmos {
+  font-family: "Space Mono", monospace;
+  font-size: 0.75rem;
+  letter-spacing: 2px;
+  padding: 14px 32px;
+  border-radius: 0;
+  text-transform: uppercase;
+  text-decoration: none;
+  border: 1px solid var(--violet);
+  color: var(--violet-glow);
+  background: transparent;
+  position: relative;
+  overflow: hidden;
+  transition: color 0.3s;
+}
+.btn-cosmos::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--violet);
+  transform: translateX(-101%);
+  transition: transform 0.35s cubic-bezier(0.76, 0, 0.24, 1);
+}
+.btn-cosmos:hover::before {
+  transform: translateX(0);
+}
+.btn-cosmos:hover {
+  color: #fff;
+}
+.btn-cosmos span {
+  position: relative;
+  z-index: 1;
+}
+
+.btn-cosmos-ice {
+  border-color: var(--ice);
+  color: var(--ice);
+}
+.btn-cosmos-ice::before {
+  background: var(--ice);
+}
+.btn-cosmos-ice:hover {
+  color: var(--void);
+}
+
+/* scroll indicator */
+.scroll-hint {
+  position: absolute;
+  bottom: 40px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: "Space Mono", monospace;
+  font-size: 0.6rem;
+  color: var(--text-muted);
+  letter-spacing: 3px;
+  animation: bounceDown 2s infinite;
+}
+@keyframes bounceDown {
+  0%,
+  100% {
+    transform: translateX(-50%) translateY(0);
+  }
+  50% {
+    transform: translateX(-50%) translateY(8px);
+  }
+}
+
+/* ── FLOATING PLANETS HERO ── */
+.hero-planets {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+.fp {
+  position: absolute;
+  border-radius: 50%;
+  animation: floatPlanet var(--fp-dur, 20s) ease-in-out infinite alternate;
+}
+@keyframes floatPlanet {
+  from {
+    transform: translate(0, 0) rotate(0deg);
+  }
+  to {
+    transform: translate(var(--fx, 20px), var(--fy, -20px))
+      rotate(var(--fr, 15deg));
+  }
+}
+
+/* ── SECTION BASE ── */
+.cosmos-section {
+  position: relative;
+  z-index: 2;
+  padding: 100px 0 80px;
+}
+.section-label {
+  font-family: "Space Mono", monospace;
+  font-size: 0.65rem;
+  letter-spacing: 6px;
+  color: var(--ice);
+  text-transform: uppercase;
+  margin-bottom: 12px;
+  opacity: 0.7;
+}
+.section-title {
+  font-family: "Orbitron", monospace;
+  font-size: clamp(1.8rem, 5vw, 3.2rem);
+  font-weight: 900;
+  background: linear-gradient(90deg, #fff, var(--violet-glow));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 16px;
+}
+.section-desc {
+  color: var(--text-muted);
+  font-weight: 300;
+  font-size: 1rem;
+  max-width: 520px;
+  line-height: 1.8;
+}
+
+/* ── HORIZONTAL SCROLL GALLERY ── */
+.hscroll-track {
+  display: flex;
+  gap: 24px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding: 30px 40px 30px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--violet) transparent;
+}
+.hscroll-track::-webkit-scrollbar {
+  height: 3px;
+}
+.hscroll-track::-webkit-scrollbar-thumb {
+  background: var(--violet);
+  border-radius: 2px;
+}
+
+/* ── PLANET CARD ── */
+.planet-card {
+  flex: 0 0 240px;
+  height: 320px;
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 4px;
+  scroll-snap-align: start;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  position: relative;
+  overflow: hidden;
+  transition:
+    border-color 0.3s,
+    transform 0.4s;
+}
+.planet-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    circle at 50% 30%,
+    rgba(123, 47, 255, 0.15),
+    transparent 70%
+  );
+  opacity: 0;
+  transition: opacity 0.4s;
+}
+.planet-card:hover {
+  border-color: var(--violet-glow);
+  transform: translateY(-8px) scale(1.02);
+}
+.planet-card:hover::before {
+  opacity: 1;
+}
+.planet-card:hover .p-sphere {
+  transform: rotate(15deg) scale(1.08);
+}
+.planet-card-inner {
+  text-align: center;
+  padding: 0 16px;
+}
+.planet-card-inner h3 {
+  font-family: "Orbitron", monospace;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #fff;
+  margin-bottom: 4px;
+  letter-spacing: 1px;
+}
+.planet-card-inner small {
+  font-family: "Space Mono", monospace;
+  font-size: 0.62rem;
+  color: var(--text-muted);
+  letter-spacing: 1px;
+}
+.p-sphere {
+  border-radius: 50%;
+  transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+  position: relative;
+}
+.p-label {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  font-family: "Space Mono", monospace;
+  font-size: 0.55rem;
+  letter-spacing: 2px;
+  color: var(--ice);
+  border: 1px solid rgba(0, 245, 212, 0.25);
+  padding: 2px 8px;
+  background: rgba(0, 245, 212, 0.06);
+}
+.explore-hint {
+  position: absolute;
+  bottom: 14px;
+  font-family: "Space Mono", monospace;
+  font-size: 0.6rem;
+  letter-spacing: 2px;
+  color: var(--violet-glow);
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.planet-card:hover .explore-hint {
+  opacity: 1;
+}
+
+/* ── SOLAR SYSTEM ORRERY ── */
+.orrery-wrap {
+  position: relative;
+  width: min(640px, 90vw);
+  height: min(640px, 90vw);
+  margin: 0 auto;
+}
+.orrery {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  transform-style: preserve-3d;
+}
+.orrery-sun {
+  position: absolute;
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(
+    circle at 36% 32%,
+    #fff9e0,
+    #ffcc00 35%,
+    #ff8800 68%,
+    #cc3300
+  );
+  box-shadow:
+    0 0 0 8px rgba(255, 180, 0, 0.08),
+    0 0 40px rgba(255, 140, 0, 0.5),
+    0 0 80px rgba(255, 100, 0, 0.25);
+  animation: sunPulse 3s ease-in-out infinite;
+  z-index: 10;
+}
+@keyframes sunPulse {
+  0%,
+  100% {
+    box-shadow:
+      0 0 0 8px rgba(255, 180, 0, 0.08),
+      0 0 40px rgba(255, 140, 0, 0.5),
+      0 0 80px rgba(255, 100, 0, 0.25);
+  }
+  50% {
+    box-shadow:
+      0 0 0 14px rgba(255, 180, 0, 0.05),
+      0 0 60px rgba(255, 160, 0, 0.7),
+      0 0 100px rgba(255, 120, 0, 0.3);
+  }
+}
+.orbit {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  transform: translate(-50%, -50%);
+  animation: orb var(--spd, 10s) linear infinite;
+}
+@keyframes orb {
+  from {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+  to {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
+}
+.orb-planet {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  border-radius: 50%;
+  transform: translateX(-50%) translateY(-50%);
+  box-shadow:
+    inset -3px -2px 6px rgba(0, 0, 0, 0.7),
+    inset 2px 2px 5px rgba(255, 255, 255, 0.18);
+  transition: box-shadow 0.3s;
+}
+.orb-planet:hover {
+  box-shadow:
+    inset -3px -2px 6px rgba(0, 0, 0, 0.7),
+    inset 2px 2px 5px rgba(255, 255, 255, 0.18),
+    0 0 12px var(--glow, rgba(168, 85, 255, 0.5));
+}
+.orrery-ring-label {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  font-family: "Space Mono", monospace;
+  font-size: 0.55rem;
+  color: rgba(255, 255, 255, 0.18);
+  letter-spacing: 1px;
+  white-space: nowrap;
+  pointer-events: none;
+}
+.orrery-speed {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 20px;
+  justify-content: center;
+}
+.orrery-speed label {
+  font-family: "Space Mono", monospace;
+  font-size: 0.65rem;
+  letter-spacing: 2px;
+  color: var(--text-muted);
+}
+
+/* ── MINOR BODIES ── */
+.body-card {
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 4px;
+  padding: 30px 24px;
+  transition: all 0.35s;
+  position: relative;
+  overflow: hidden;
+}
+.body-card::after {
+  content: "";
+  position: absolute;
+  top: -40px;
+  right: -40px;
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  background: var(--accent, var(--violet));
+  opacity: 0.05;
+  transition:
+    transform 0.4s,
+    opacity 0.4s;
+}
+.body-card:hover::after {
+  transform: scale(2.5);
+  opacity: 0.1;
+}
+.body-card:hover {
+  border-color: var(--accent, var(--violet-glow));
+  transform: translateY(-4px);
+}
+.body-icon-wrap {
+  width: 64px;
+  height: 64px;
+  border-radius: 2px;
+  background: rgba(123, 47, 255, 0.1);
+  border: 1px solid rgba(123, 47, 255, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2rem;
+  margin-bottom: 20px;
+  position: relative;
+  z-index: 1;
+}
+.body-card h4 {
+  font-family: "Orbitron", monospace;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: #fff;
+  margin-bottom: 8px;
+  letter-spacing: 1px;
+}
+.body-card p {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  line-height: 1.7;
+  position: relative;
+  z-index: 1;
+}
+.body-tag {
+  display: inline-block;
+  margin-top: 12px;
+  font-family: "Space Mono", monospace;
+  font-size: 0.58rem;
+  letter-spacing: 2px;
+  color: var(--accent, var(--violet-glow));
+  border-bottom: 1px solid;
+  padding-bottom: 2px;
+  position: relative;
+  z-index: 1;
+}
+
+/* ── MOONS ── */
+.moon-item {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 4px;
+  padding: 20px;
+  transition: all 0.3s;
+}
+.moon-item:hover {
+  border-color: rgba(0, 245, 212, 0.3);
+  background: rgba(0, 245, 212, 0.05);
+  transform: translateX(6px);
+}
+.moon-sphere {
+  flex: 0 0 52px;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  box-shadow:
+    inset -4px -2px 10px rgba(0, 0, 0, 0.7),
+    inset 3px 2px 7px rgba(255, 255, 255, 0.12);
+}
+.moon-info h5 {
+  font-family: "Orbitron", monospace;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #fff;
+  margin-bottom: 3px;
+  letter-spacing: 0.5px;
+}
+.moon-parent {
+  font-family: "Space Mono", monospace;
+  font-size: 0.58rem;
+  color: var(--ice);
+  letter-spacing: 2px;
+  opacity: 0.65;
+  margin-bottom: 4px;
+}
+.moon-info p {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+
+/* ── EXOPLANET CATEGORY ── */
+.exo-cat-head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 20px;
+}
+.exo-cat-head h3 {
+  font-family: "Orbitron", monospace;
+  font-size: 1rem;
+  font-weight: 700;
+  color: #fff;
+  letter-spacing: 1px;
+}
+.exo-line {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, rgba(123, 47, 255, 0.4), transparent);
+}
+.exo-card {
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 4px;
+  padding: 22px;
+  transition: all 0.3s;
+  position: relative;
+  overflow: hidden;
+  height: 100%;
+}
+.exo-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(
+    90deg,
+    var(--exo-color, var(--violet)),
+    transparent
+  );
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.4s;
+}
+.exo-card:hover::before {
+  transform: scaleX(1);
+}
+.exo-card:hover {
+  border-color: var(--exo-color, var(--violet-glow));
+  transform: translateY(-4px);
+}
+.exo-card h4 {
+  font-family: "Orbitron", monospace;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #fff;
+  margin-bottom: 8px;
+  letter-spacing: 0.5px;
+}
+.exo-card p {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  line-height: 1.6;
+}
+.exo-dist {
+  margin-top: 10px;
+  font-family: "Space Mono", monospace;
+  font-size: 0.58rem;
+  letter-spacing: 1px;
+  color: var(--exo-color, var(--ice));
+  opacity: 0.7;
+}
+
+/* ── MODALS ── */
+.modal-content {
+  background: rgba(10, 0, 32, 0.97);
+  border: 1px solid var(--card-border);
+  border-radius: 0;
+  color: var(--text-main);
+  backdrop-filter: blur(30px);
+}
+.modal-header {
+  border-bottom: 1px solid rgba(123, 47, 255, 0.15);
+  padding: 24px 28px;
+}
+.modal-title {
+  font-family: "Orbitron", monospace;
+  font-size: 1.2rem;
+  font-weight: 900;
+  letter-spacing: 2px;
+}
+.modal-body {
+  padding: 28px;
+}
+.modal-footer {
+  border-top: 1px solid rgba(123, 47, 255, 0.15);
+  padding: 16px 28px;
+}
+.btn-close {
+  filter: invert(1) opacity(0.5);
+}
+.btn-close:hover {
+  filter: invert(1) opacity(1);
+}
+
+.modal.fade .modal-dialog {
+  transform: translateY(40px) scale(0.95);
+  transition:
+    transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1),
+    opacity 0.4s;
+}
+.modal.show .modal-dialog {
+  transform: none;
+}
+
+.planet-modal-sphere {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  margin: 0 auto 24px;
+  box-shadow:
+    inset -10px -6px 24px rgba(0, 0, 0, 0.7),
+    inset 6px 4px 16px rgba(255, 255, 255, 0.15),
+    0 0 40px var(--modal-glow, rgba(168, 85, 255, 0.3));
+  animation: modalSpin 20s linear infinite;
+}
+@keyframes modalSpin {
+  from {
+    box-shadow:
+      inset -10px -6px 24px rgba(0, 0, 0, 0.7),
+      inset 6px 4px 16px rgba(255, 255, 255, 0.15),
+      0 0 40px var(--modal-glow, rgba(168, 85, 255, 0.3));
+  }
+  to {
+    box-shadow:
+      inset 10px 6px 24px rgba(0, 0, 0, 0.7),
+      inset -6px -4px 16px rgba(255, 255, 255, 0.1),
+      0 0 60px var(--modal-glow, rgba(168, 85, 255, 0.4));
+  }
+}
+
+.planet-stat {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+.planet-stat:last-child {
+  border-bottom: none;
+}
+.stat-key {
+  font-family: "Space Mono", monospace;
+  font-size: 0.65rem;
+  letter-spacing: 2px;
+  color: var(--text-muted);
+  text-transform: uppercase;
+}
+.stat-val {
+  font-family: "Orbitron", monospace;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #fff;
+}
+.modal-tag {
+  display: inline-block;
+  font-family: "Space Mono", monospace;
+  font-size: 0.6rem;
+  letter-spacing: 2px;
+  padding: 4px 12px;
+  border: 1px solid;
+  border-radius: 0;
+  margin: 4px;
+}
+.modal-desc {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  line-height: 1.8;
+  margin: 16px 0;
+  border-left: 2px solid var(--violet);
+  padding-left: 14px;
+}
+
+/* ── SCANLINE DIVIDER ── */
+.scanline-div {
+  position: relative;
+  text-align: center;
+  padding: 50px 0;
+  overflow: hidden;
+}
+.scanline-div::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    var(--violet) 30%,
+    var(--ice) 50%,
+    var(--violet) 70%,
+    transparent 100%
+  );
+}
+.scanline-label {
+  position: relative;
+  font-family: "Space Mono", monospace;
+  font-size: 0.6rem;
+  letter-spacing: 6px;
+  color: var(--ice);
+  background: var(--void);
+  padding: 4px 20px;
+  border: 1px solid rgba(0, 245, 212, 0.2);
+}
+
+/* ── COUNTER BADGE ── */
+.cosmos-badge {
+  display: inline-block;
+  font-family: "Space Mono", monospace;
+  font-size: 0.55rem;
+  letter-spacing: 3px;
+  color: var(--violet-glow);
+  border: 1px solid rgba(123, 47, 255, 0.3);
+  padding: 3px 10px;
+  margin-right: 8px;
+  vertical-align: middle;
+}
+
+/* ── REVEAL ANIMATIONS ── */
+.reveal {
+  opacity: 0;
+  transform: translateY(32px);
+  transition:
+    opacity 0.7s ease,
+    transform 0.7s ease;
+}
+.reveal.visible {
+  opacity: 1;
+  transform: none;
+}
+.reveal-left {
+  opacity: 0;
+  transform: translateX(-32px);
+  transition:
+    opacity 0.7s ease,
+    transform 0.7s ease;
+}
+.reveal-left.visible {
+  opacity: 1;
+  transform: none;
+}
+.reveal-right {
+  opacity: 0;
+  transform: translateX(32px);
+  transition:
+    opacity 0.7s ease,
+    transform 0.7s ease;
+}
+.reveal-right.visible {
+  opacity: 1;
+  transform: none;
+}
+
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ── PROGRESS BARS ── */
+.planet-bar {
+  height: 3px;
+  background: rgba(255, 255, 255, 0.06);
+  border-radius: 0;
+  overflow: hidden;
+  margin: 8px 0;
+}
+.planet-bar-fill {
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    var(--bar-color, var(--violet)),
+    var(--ice)
+  );
+  width: 0;
+  transition: width 1.2s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+/* ── ORRERY TOOLTIP ── */
+.orrery-tip {
+  position: absolute;
+  font-family: "Space Mono", monospace;
+  font-size: 0.6rem;
+  letter-spacing: 1px;
+  color: var(--text-main);
+  background: rgba(10, 0, 32, 0.92);
+  border: 1px solid var(--violet);
+  padding: 6px 12px;
+  white-space: nowrap;
+  pointer-events: none;
+  z-index: 50;
+  display: none;
+}
+
+/* ── TYPEWRITER ── */
+.typewriter {
+  overflow: hidden;
+  white-space: nowrap;
+  border-right: 2px solid var(--violet-glow);
+  animation:
+    typewriter 3s steps(40) 1s both,
+    blink 0.7s step-end infinite 4s;
+}
+@keyframes typewriter {
+  from {
+    width: 0;
+  }
+  to {
+    width: 100%;
+  }
+}
+@keyframes blink {
+  0%,
+  100% {
+    border-color: transparent;
+  }
+  50% {
+    border-color: var(--violet-glow);
+  }
+}
+
+/* ── RESPONSIVE ── */
+@media (max-width: 768px) {
+  .hero-title {
+    font-size: clamp(2rem, 12vw, 3.5rem);
+  }
+  .orrery-wrap {
+    width: 340px;
+    height: 340px;
+  }
+}

@@ -1,0 +1,45 @@
+.bangers-regular {
+  font-family: "Bangers", "Impact", "Arial Black", "Haettenschweiler", system-ui, sans-serif;
+  font-weight: 400;
+  font-size: 50px;
+  letter-spacing: 0.1em;
+  
+}
+.Fadeup{
+animation: Fadeup both;
+animation-timeline: view();
+
+}
+@keyframes Fadeup{
+from{
+opacity: 0;
+transform: translateY(10px) scale(0.5);
+}
+to{
+opacity: 1;
+transform: translateY(0px) scale(1);
+}
+}
+.Autoshow{
+animation: text-appear both;
+animation-timeline: view();
+animation-range: entr 20% cover 100vh;
+
+}
+@keyframes text-appear{
+from{
+opacity: 0;
+transform: translateY(100px) ;
+}
+to{
+opacity: 1;
+transform: translateY(0px) ;
+}
+}
+
+
+.tit-scroll{
+    margin: 30px;
+    margin-top: 40px;
+color: #d91dd9;
+}

@@ -1,0 +1,1633 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vita nell'Universo — Universum</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Syne:wght@400;500;700;800&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="vita.css">
+      <link rel="preconnect" href="https://fonts.googleapis.com" />
+      <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+      <link href="https://fonts.googleapis.com/css2?family=Bangers&display=swap" rel="stylesheet" />
+      <link rel="stylesheet" href="footer.css">
+      <link rel="stylesheet" href="sfondo.css" />
+      <link rel="stylesheet" href="animation.css">
+      <link rel="stylesheet" href="crediti.css">
+      <link rel="stylesheet" href="pian.css">
+      <link rel="stylesheet" href="nav.css" />
+        <link rel="shortcut icon" href="immagini/universum.png" type="image/x-icon" />
+
+
+</head>
+<body>
+
+<!-- PROGRESS BAR -->
+<div class="progress-bar-top" id="readProgress"></div>
+
+<!-- NAV -->
+    <header>
+    <nav class="navbar navbar-dark fixed-top" style="background-color: #070010">
+      <div class="container-fluid">
+        <p class="logo bangers-regular" style="margin:0">
+          <a href="index.html" class="text-purple">
+            <img src="immagini/universum.png" alt="torna alla home" width="70px" height="70px" />
+            Universum
+          </a>
+        </p>
+        <button class="navbar-toggler" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasDarkNavbar"
+          aria-controls="offcanvasDarkNavbar" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="offcanvas offcanvas-end text-bg-dark" tabindex="-1" id="offcanvasDarkNavbar"
+          aria-labelledby="offcanvasDarkNavbarLabel">
+          <div class="offcanvas-header" style="background-color:#070010">
+            <h5 class="offcanvas-title" id="offcanvasDarkNavbarLabel">
+              <p class="logo bangers-regular" style="background-color:#070010; margin:0">
+                <a href="index.html" class="text-purple">
+                  <img src="immagini/universum.png" alt="torna alla home" width="70px" height="70px" />
+                  Universum
+                </a>
+              </p>
+            </h5>
+            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas"
+              aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body" style="background-color:#070010; overflow-x:hidden">
+            <ul class="navbar-nav justify-content-end flex-grow-1 pe-3">
+              <li class="nav-item"><a class="nav-link active text-purple link" href="index.html"><strong>Home
+                    <span class="exclamation"></span></strong></a></li>
+              <li class="nav-item dropdown">
+                <a class="nav-link dropdown-toggle text-purple link" href="esplorazioni-spaziali.html"
+                  role="button" data-bs-toggle="dropdown"><strong>Esplorazione spaziale<span
+                      class="exclamation"></span></strong></a>
+                <ul class="dropdown-menu dropdown-menu-dark">
+                  <li><a class="dropdown-item text-purple"
+                      href="esplorazioni-spaziali.html#miss-storiche"><strong>Missioni storiche</strong></a></li>
+                  <li><a class="dropdown-item text-purple"
+                      href="esplorazioni-spaziali.html#miss-attuali"><strong>Missioni attuali</strong></a></li>
+                  <li><a class="dropdown-item text-purple"
+                      href="esplorazioni-spaziali.html#prog-futuri"><strong>Progetti futuri</strong></a></li>
+                </ul>
+              </li>
+              <li class="nav-item dropdown">
+                <a class="nav-link dropdown-toggle text-purple link" href="#" role="button"
+                  data-bs-toggle="dropdown"><strong>Astronomia & Universo<span class="exclamation"></span></strong></a>
+                <ul class="dropdown-menu dropdown-menu-dark">
+                  <li><a class="dropdown-item text-purple" href="astromia-universo.html#stelle"><strong>Stelle e
+                        galassie</strong></a></li>
+                  <li><a class="dropdown-item text-purple" href="astromia-universo.html#origine"><strong>Origine
+                        dell'Universo</strong></a></li>
+                  <li><a class="dropdown-item text-purple" href="astromia-universo.html#cosmo"><strong>Fenomeni
+                        cosmici</strong></a></li>
+                </ul>
+              </li>
+              <li class="nav-item dropdown">
+                <a class="nav-link dropdown-toggle text-purple link" href="#" role="button"
+                  data-bs-toggle="dropdown"><strong>Pianeti & corpi celesti<span
+                      class="exclamation"></span></strong></a>
+                <ul class="dropdown-menu dropdown-menu-dark">
+                  <li><a class="dropdown-item text-purple" href="pianeti-corpi-celesti.html#pianeti"><strong>Pianeti del
+                        Sistema Solare</strong></a></li>
+                  <li><a class="dropdown-item text-purple" href="pianeti-corpi-celesti.html#corpi"><strong>Corpi
+                        minori</strong></a></li>
+                  <li><a class="dropdown-item text-purple" href="pianeti-corpi-celesti.html#luna"><strong>Lune e
+                        satelliti (naturali)</strong></a></li>
+                  <li><a class="dropdown-item text-purple" href="pianeti-corpi-celesti.html#extrasolari"><strong>Pianeti
+                        extrasolari</strong></a></li>
+                </ul>
+              </li>
+              <li class="nav-item dropdown">
+                <a class="nav-link dropdown-toggle text-purple link" href="#" role="button"
+                  data-bs-toggle="dropdown"><strong>Tecnologie spaziali<span class="exclamation"></span></strong></a>
+                <ul class="dropdown-menu dropdown-menu-dark">
+                  <li><a class="dropdown-item text-purple" href="tecnologie-spaziali.html#razzi"><strong>Razzi e veicoli
+                        spaziali</strong></a></li>
+                  <li><a class="dropdown-item text-purple" href="tecnologie-spaziali.html#satelliti"><strong>Satelliti
+                        (artificiali)</strong></a></li>
+                  <li><a class="dropdown-item text-purple" href="tecnologie-spaziali.html#spaziali"><strong>Stazioni
+                        spaziali</strong></a></li>
+                  <li><a class="dropdown-item text-purple" href="tecnologie-spaziali.html#strumenti"><strong>Strumenti
+                        scientifici</strong></a></li>
+                </ul>
+              </li>
+              <li class="nav-item"><a class="nav-link text-purple link"
+                  href="vita-universo.html"><strong>Vita nell'universo<span class="exclamation"></span></strong></a>
+              </li>
+             
+            </ul>
+          </div>
+        </div>
+      </div>
+    </nav>
+  </header>
+<!-- HERO -->
+<div class="hero">
+    <div class="hero-bg"><img src="https://images.unsplash.com/photo-1462331940025-496dfbfc7564?w=1800&q=80" alt="Universo"></div>
+    <div class="hero-vignette"></div>
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="hero-inner reveal">
+        <div class="hero-kicker bangers-regular">Astrobiologia — La grande domanda</div>
+        <h1 class="bangers-regular">Siamo<br>Soli<br>nel Cosmo?</h1>
+        <p class="hero-sub">La ricerca della vita oltre la Terra è la questione più profonda che la scienza abbia mai affrontato. Oceani sotterranei, atmosfere di esopianeti, segnali radio dall'ignoto.</p>
+        <div class="hero-cta">
+            <a href="#candidati" class="btn-v solid">Esplora i candidati</a>
+            <a href="#fermi" class="btn-v ghost">Il paradosso Fermi</a>
+        </div>
+    </div>
+</div>
+
+<!-- INTRO NUMBERS -->
+<div class="intro-strip">
+    <div class="intro-grid">
+        <div class="ig-cell reveal">
+            <div class="ig-lbl">Galassie nell'universo osservabile</div>
+            <div class="ig-num">2 <span class="ig-unit">× 10¹²</span></div>
+            <div class="ig-note">due mila miliardi di galassie</div>
+        </div>
+        <div class="ig-cell reveal rd1">
+            <div class="ig-lbl">Stelle nella Via Lattea</div>
+            <div class="ig-num">400 <span class="ig-unit">mld</span></div>
+            <div class="ig-note">stimate dalla NASA, 2020</div>
+        </div>
+        <div class="ig-cell reveal rd2">
+            <div class="ig-lbl">Esopianeti confermati</div>
+            <div class="ig-num">5.700 <span class="ig-unit">+</span></div>
+            <div class="ig-note">aggiornato maggio 2025</div>
+        </div>
+        <div class="ig-cell reveal rd3">
+            <div class="ig-lbl">Nella zona abitabile</div>
+            <div class="ig-num">~11 <span class="ig-unit">%</span></div>
+            <div class="ig-note">stima conservativa di Kepler</div>
+        </div>
+    </div>
+</div>
+
+<!-- EQUAZIONE DI DRAKE -->
+<section class="s" id="drake">
+    <div class="section-header reveal">
+        <div class="s-tag"><span>01</span> Equazione di Drake</div>
+        <h2 class=" bangers-regular">Quante <em style="color: purple;">civiltà</em><br>là fuori?</h2>
+        <p class="s-lead">Nel 1961 Frank Drake formulò un'equazione per stimare il numero di civiltà tecnologiche nella nostra galassia con cui potremmo comunicare. I valori sono ancora dibattuti.</p>
+    </div>
+    <div class="drake-wrap reveal">
+        <div class="drake-glow"></div>
+        <div class="drake-eq">
+            <div class="dterm"><div class="dterm-sym">N</div><div class="dterm-lbl">civiltà comunicanti</div></div>
+            <div class="d-op">=</div>
+            <div class="dterm"><div class="dterm-sym">R<sub style="font-size:1rem">★</sub></div><div class="dterm-lbl">stelle formate/anno</div></div>
+            <div class="d-op">×</div>
+            <div class="dterm"><div class="dterm-sym">f<sub style="font-size:1rem">p</sub></div><div class="dterm-lbl">con pianeti</div></div>
+            <div class="d-op">×</div>
+            <div class="dterm"><div class="dterm-sym">n<sub style="font-size:1rem">e</sub></div><div class="dterm-lbl">abitabili/stella</div></div>
+            <div class="d-op">×</div>
+            <div class="dterm"><div class="dterm-sym">f<sub style="font-size:1rem">l</sub></div><div class="dterm-lbl">con vita</div></div>
+            <div class="d-op">×</div>
+            <div class="dterm"><div class="dterm-sym">f<sub style="font-size:1rem">i</sub></div><div class="dterm-lbl">intelligente</div></div>
+            <div class="d-op">×</div>
+            <div class="dterm"><div class="dterm-sym">f<sub style="font-size:1rem">c</sub></div><div class="dterm-lbl">comunicante</div></div>
+            <div class="d-op">×</div>
+            <div class="dterm"><div class="dterm-sym">L</div><div class="dterm-lbl">durata civiltà</div></div>
+        </div>
+        <div class="drake-legend">
+            <div class="dl-item"><div class="dl-sym">R★</div><div class="dl-desc">Tasso di formazione stellare nella Via Lattea</div><div class="dl-val">≈ 1,5–3 stelle/anno</div></div>
+            <div class="dl-item"><div class="dl-sym">fp</div><div class="dl-desc">Frazione di stelle con sistema planetario</div><div class="dl-val">≈ 0,9–1,0 (Kepler)</div></div>
+            <div class="dl-item"><div class="dl-sym">ne</div><div class="dl-desc">Pianeti per stella nella zona abitabile</div><div class="dl-val">≈ 0,1–0,4</div></div>
+            <div class="dl-item"><div class="dl-sym">fl</div><div class="dl-desc">Frazione dove la vita si origina</div><div class="dl-val">0,0001 – 1,0 (ignoto)</div></div>
+            <div class="dl-item"><div class="dl-sym">fi</div><div class="dl-desc">Frazione che evolve in intelligenza</div><div class="dl-val">0,01 – 1,0 (ignoto)</div></div>
+            <div class="dl-item"><div class="dl-sym">L</div><div class="dl-desc">Anni di vita di una civiltà tecnologica</div><div class="dl-val">100 – 1.000.000 aa</div></div>
+        </div>
+    </div>
+</section>
+
+<!-- CANDIDATI ALLA VITA -->
+<section class="s" id="candidati">
+    <div class="section-header reveal">
+        <div class="s-tag"><span>02</span> Candidati alla Vita</div>
+        <h2 class=" bangers-regular">I luoghi più<br><em style="color: purple;">promettenti</em></h2>
+        <p class="s-lead">Dal sistema solare alle stelle vicine, questi sono i mondi dove la vita potrebbe esistere — o esistere già in questo momento.</p>
+    </div>
+    <div class="candidates">
+        <!-- EUROPA -->
+        <div class="cand wide" data-bs-toggle="modal" data-bs-target="#modal-europa">
+            <img class="cand-img" src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=1200&q=80" alt="Europa">
+            <div class="cand-body">
+                <div class="cand-type high">★ Alta probabilità — Luna di Giove</div>
+                <div class="cand-name bangers-regular">Europa</div>
+                <div class="cand-sub">Sistema Solare · 628 milioni km dalla Terra</div>
+                <p class="cand-desc">Sotto la crosta ghiacciata di Europa si nasconde un oceano di acqua salata liquida profondo fino a 100 km — più acqua di tutti gli oceani terrestri messi insieme. Il calore generato dalle forze mareali di Giove mantiene l'oceano liquido. La sonda Europa Clipper della NASA, lanciata nel 2024, studierà questa luna in dettaglio per la prima volta.</p>
+                <div class="cand-tags"><span class="ctag">Oceano subglaciale</span><span class="ctag">Calore mareale</span><span class="ctag">Europa Clipper 2030</span><span class="ctag">Ossigeno nell'acqua</span></div>
+                <div class="cand-prob"><div class="prob-bar-wrap"><div class="prob-bar high" style="width:82%"></div></div><span class="prob-lbl">82% — probabilità stimata di condizioni abitabili</span></div>
+                <button class="cand-modal-btn">Approfondisci →</button>
+            </div>
+        </div>
+        <!-- ENCELADUS -->
+        <div class="cand" data-bs-toggle="modal" data-bs-target="#modal-enceladus">
+            <img class="cand-img" src="https://images.unsplash.com/photo-1614314107768-6018061b5b72?w=800&q=80" alt="Enceladus">
+            <div class="cand-body">
+                <div class="cand-type high">★ Alta probabilità — Luna di Saturno</div>
+                <div class="cand-name bangers-regular">Encelado</div>
+                <div class="cand-sub">Sistema Solare · 1,2 miliardi km dalla Terra</div>
+                <p class="cand-desc">Cassini ha rilevato geyser che sparano nello spazio acqua, idrogeno molecolare, metano e molecole organiche complesse dall'oceano subglaciale. L'idrogeno è prodotto da reazioni idrotermali — lo stesso processo che alimenta la vita negli abissi terrestri.</p>
+                <div class="cand-tags"><span class="ctag">Geyser attivi</span><span class="ctag">H₂ idrotermale</span><span class="ctag">Organici complessi</span></div>
+                <div class="cand-prob"><div class="prob-bar-wrap"><div class="prob-bar high" style="width:75%"></div></div><span class="prob-lbl">75% — condizioni per vita microbica</span></div>
+                <button class="cand-modal-btn">Approfondisci →</button>
+            </div>
+        </div>
+        <!-- MARTE -->
+        <div class="cand" data-bs-toggle="modal" data-bs-target="#modal-marte">
+            <img class="cand-img" src="https://images.unsplash.com/photo-1614728423169-3f65fd722b7e?w=800&q=80" alt="Marte">
+            <div class="cand-body">
+                <div class="cand-type med">◆ Media probabilità — Pianeta</div>
+                <div class="cand-name bangers-regular">Marte</div>
+                <div class="cand-sub">Sistema Solare · 54–401 milioni km dalla Terra</div>
+                <p class="cand-desc">3,5 miliardi di anni fa Marte aveva oceani, fiumi e un'atmosfera densa. Oggi Perseverance cerca tracce di vita antica nel cratere Jezero, un ex lago. Sotto la calotta polare sud è stato rilevato un lago subglaciale. Il metano atmosferico di origine sconosciuta rimane un mistero.</p>
+                <div class="cand-tags"><span class="ctag">Vita antica?</span><span class="ctag">Lago subglaciale</span><span class="ctag">Metano atmosferico</span></div>
+                <div class="cand-prob"><div class="prob-bar-wrap"><div class="prob-bar med" style="width:45%"></div></div><span class="prob-lbl">45% — vita microbica passata o presente</span></div>
+                <button class="cand-modal-btn">Approfondisci →</button>
+            </div>
+        </div>
+        <!-- TITANO -->
+        <div class="cand" data-bs-toggle="modal" data-bs-target="#modal-titano">
+            <img class="cand-img" src="https://images.unsplash.com/photo-1504192010706-dd7f569ee2be?w=800&q=80" alt="Titano">
+            <div class="cand-body">
+                <div class="cand-type med">◆ Vita esotica — Luna di Saturno</div>
+                <div class="cand-name bangers-regular">Titano</div>
+                <div class="cand-sub">Sistema Solare · 1,2 miliardi km dalla Terra</div>
+                <p class="cand-desc">Unica luna con atmosfera densa e laghi liquidi in superficie — ma di metano ed etano, non acqua. Temperatura di –179°C. Potrebbe ospitare forme di vita basate su chimica del metano invece del carbonio acquoso. Dragonfly (NASA) atterrerà nel 2034.</p>
+                <div class="cand-tags"><span class="ctag">Laghi di metano</span><span class="ctag">Chimica prebiotica</span><span class="ctag">Dragonfly 2034</span></div>
+                <div class="cand-prob"><div class="prob-bar-wrap"><div class="prob-bar med" style="width:30%"></div></div><span class="prob-lbl">30% — vita non convenzionale possibile</span></div>
+                <button class="cand-modal-btn">Approfondisci →</button>
+            </div>
+        </div>
+        <!-- K2-18b -->
+        <div class="cand" data-bs-toggle="modal" data-bs-target="#modal-k218b">
+            <img class="cand-img" src="https://images.unsplash.com/photo-1446776858070-70c3d5ed6758?w=800&q=80" alt="K2-18b">
+            <div class="cand-body">
+                <div class="cand-type high">★ Biosegnale potenziale — Esopianeta</div>
+                <div class="cand-name bangers-regular">K2-18 b</div>
+                <div class="cand-sub">Esopianeta · 120 anni luce dalla Terra</div>
+                <p class="cand-desc">Webb ha rilevato in questa "iper-Terra" metano, CO₂ e possibilmente dimetil solfuro (DMS) nell'atmosfera — molecola prodotta sulla Terra quasi esclusivamente da organismi marini. Classificato come "oceano mondo", potrebbe avere un vasto oceano liquido sotto l'atmosfera ricca di idrogeno.</p>
+                <div class="cand-tags"><span class="ctag">DMS rilevato (Webb)</span><span class="ctag">Oceano mondo</span><span class="ctag">Zona abitabile</span></div>
+                <div class="cand-prob"><div class="prob-bar-wrap"><div class="prob-bar med" style="width:40%"></div></div><span class="prob-lbl">40% — biosegnale non confermato</span></div>
+                <button class="cand-modal-btn">Approfondisci →</button>
+            </div>
+        </div>
+        <!-- PROXIMA b -->
+        <div class="cand" data-bs-toggle="modal" data-bs-target="#modal-proxima">
+            <img class="cand-img" src="https://images.unsplash.com/photo-1505506874110-6a7a69069a08?w=800&q=80" alt="Proxima b">
+            <div class="cand-body">
+                <div class="cand-type low">◇ Incerto — Esopianeta vicino</div>
+                <div class="cand-name bangers-regular">Proxima Centauri b</div>
+                <div class="cand-sub">Esopianeta · 4,24 anni luce dalla Terra</div>
+                <p class="cand-desc">Il pianeta più vicino a noi nella zona abitabile della sua stella. Proxima Centauri è però una nana rossa che emette frequenti flare UV devastanti. La presenza di un'atmosfera è incerta. Obiettivo della missione Breakthrough Starshot: inviare nanosonde a 0,2c.</p>
+                <div class="cand-tags"><span class="ctag">Più vicino a noi</span><span class="ctag">Flare stellari</span><span class="ctag">Breakthrough Starshot</span></div>
+                <div class="cand-prob"><div class="prob-bar-wrap"><div class="prob-bar low" style="width:20%"></div></div><span class="prob-lbl">20% — radiazioni stellari problematiche</span></div>
+                <button class="cand-modal-btn">Approfondisci →</button>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- FERMI PARADOX -->
+<div class="fermi-bg" id="fermi">
+    <div class="fermi-inner">
+        <div class="s-tag reveal bangers-regular"><span>03</span> Il Paradosso di Fermi</div>
+        <div class="fermi-split">
+            <div class="reveal">
+                <div class="fermi-quote">«<i>Se esistono, </i><em>dove sono tutti quanti?</em>»</div>
+                <div class="fermi-attr">— Enrico Fermi, 1950</div>
+                <p style="font-family:'Cormorant Garamond',serif;font-size:1.1rem;font-weight:300;color:var(--text2);line-height:1.8;margin-top:2rem;">
+                    L'universo ha 13,8 miliardi di anni. La Via Lattea ha 400 miliardi di stelle. Se anche solo una piccola percentuale ha pianeti abitabili e la vita evolve frequentemente, l'universo dovrebbe pullulare di civiltà. Eppure silenzio assoluto. Questa contraddizione è il Paradosso di Fermi.
+                </p>
+            </div>
+            <div class="fermi-solutions reveal rd1">
+                <div style="font-family:'DM Mono',monospace;font-size:0.6rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--v2);margin-bottom:1.5rem;">Possibili spiegazioni</div>
+                <div class="fs-item" data-bs-toggle="modal" data-bs-target="#modal-greatfilter">
+                    <div class="fs-num">01</div>
+                    <div class="fs-title">Il Grande Filtro</div>
+                    <div class="fs-desc">Esiste uno step evolutivo quasi impossibile da superare — e potrebbe essere davanti a noi.</div>
+                </div>
+                <div class="fs-item" data-bs-toggle="modal" data-bs-target="#modal-zoo">
+                    <div class="fs-num">02</div>
+                    <div class="fs-title">L'Ipotesi dello Zoo</div>
+                    <div class="fs-desc">Civiltà avanzate ci osservano deliberatamente senza interferire, come uno zoo cosmico.</div>
+                </div>
+                <div class="fs-item" data-bs-toggle="modal" data-bs-target="#modal-darkforest">
+                    <div class="fs-num">03</div>
+                    <div class="fs-title">La Foresta Oscura</div>
+                    <div class="fs-desc">Ogni civiltà si nasconde per paura: rivelare la propria posizione è suicidio cosmico.</div>
+                </div>
+                <div class="fs-item" data-bs-toggle="modal" data-bs-target="#modal-rare">
+                    <div class="fs-num">04</div>
+                    <div class="fs-title">La Terra Rara</div>
+                    <div class="fs-desc">La combinazione di fattori che ha permesso la vita complessa sulla Terra è straordinariamente improbabile.</div>
+                </div>
+                <div class="fs-item" data-bs-toggle="modal" data-bs-target="#modal-simulation">
+                    <div class="fs-num">05</div>
+                    <div class="fs-title">L'Ipotesi della Simulazione</div>
+                    <div class="fs-desc">L'universo è una simulazione e il "creatore" non ha inserito altri giocatori.</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ZONA ABITABILE -->
+<div class="hz-section">
+    <div class="hz-inner">
+        <div class="s-tag reveal"><span>04</span> Zona Abitabile</div>
+        <h2 class=" reveal bangers-regular">La fascia di <em style="color: purple;">Riccioli d'oro</em></h2>
+        <p class="s-lead reveal">Né troppo caldo, né troppo freddo: la zona abitabile è la fascia orbitale dove un pianeta riceve abbastanza calore da mantenere acqua liquida in superficie — condizione necessaria (ma non sufficiente) per la vita come la conosciamo.</p>
+        <div class="hz-visual reveal">
+            <div class="hz-star"></div>
+            <div class="hz-belt" style="left:18%;width:35%"><div class="hz-label" style="left:5px">ZONA ABITABILE</div></div>
+            <div class="hz-planet" style="left:9%;width:18px;height:18px;background:radial-gradient(circle at 35% 35%,#bbb,#666)"><div class="hz-planet-lbl">Mercurio</div></div>
+            <div class="hz-planet" style="left:14%;width:22px;height:22px;background:radial-gradient(circle at 35% 35%,#f5dca0,#c8952a)"><div class="hz-planet-lbl">Venere</div></div>
+            <div class="hz-planet" style="left:22%;width:24px;height:24px;background:radial-gradient(circle at 35% 35%,#7ec8e3,#2a6dd9 50%,#1a3a6e)"><div class="hz-planet-lbl" style="color:var(--teal)">Terra ✓</div></div>
+            <div class="hz-planet" style="left:31%;width:18px;height:18px;background:radial-gradient(circle at 35% 35%,#d4755a,#8b3a2a)"><div class="hz-planet-lbl">Marte ±</div></div>
+            <div class="hz-planet" style="left:55%;width:48px;height:48px;background:radial-gradient(circle at 35% 35%,#e8c9a0,#c49a6c 40%,#a07040);top:calc(50% - 8px)"><div class="hz-planet-lbl">Giove</div></div>
+        </div>
+        <div class="hz-grid reveal">
+            <div class="hz-card">
+                <div class="hz-card-icon">💧</div>
+                <div class="hz-card-title bangers-regular" style="font-size: 20px;">Acqua liquida</div>
+                <div class="hz-card-desc">Condizione principale: temperatura tra 0°C e 100°C in superficie con pressione atmosferica adeguata. Ma l'acqua può esistere anche in forma liquida sotto il ghiaccio, come in Europa ed Encelado.</div>
+            </div>
+            <div class="hz-card">
+                <div class="hz-card-icon">🌍</div>
+                <div class="hz-card-title bangers-regular" style="font-size: 20px;">Zona abitabile estesa</div>
+                <div class="hz-card-desc">La zona abitabile tradizionale riguarda solo la stella. Ma lune di pianeti giganti come Europa vivono fuori da essa grazie al calore mareale — ampliando enormemente i candidati possibili.</div>
+            </div>
+            <div class="hz-card">
+                <div class="hz-card-icon">⚡</div>
+                <div class="hz-card-title bangers-regular" style="font-size: 20px;">Altre fonti energetiche</div>
+                <div class="hz-card-desc">La vita non richiede necessariamente luce solare. Chemioautotrofi terrestri vivono nelle dorsali oceaniche usando H₂S. Mondi senza stelle potrebbero ospitare vita geotermale nel buio assoluto.</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- BIOSEGNALI -->
+<section class="seti-section" id="biosegnali">
+    <div class="s-tag reveal"><span>05</span> Biosegnature</div>
+    <h2 class=" reveal bangers-regular">Come riconoscere<br><em style="color: purple;">la vita</em> lontana</h2>
+    <p class="s-lead reveal">Le biosegnature sono tracce chimiche, fisiche o tecnologiche che indicano la presenza di vita. Webb le cerca già nelle atmosfere degli esopianeti.</p>
+    <div class="biosig-grid reveal">
+        <div class="bs-cell">
+            <div class="bs-icon">🌿</div>
+            <div class="bs-name">Ossigeno O₂</div>
+            <div class="bs-cat">Biosegnatura gassosa</div>
+            <p class="bs-desc">L'O₂ atmosferico scompare rapidamente senza produzione biologica continua (fotosintesi). La sua presenza combinata con metano è quasi impossibile senza vita.</p>
+            <div class="bs-detect">Rilevabile via spettroscopia infrarosso</div>
+        </div>
+        <div class="bs-cell">
+            <div class="bs-icon">🍃</div>
+            <div class="bs-name">Red Edge</div>
+            <div class="bs-cat">Biosegnatura ottica</div>
+            <p class="bs-desc">La clorofilla assorbe la luce visibile ma riflette fortemente l'infrarosso vicino, creando un salto netto nello spettro riflesso. Unica firma della fotosintesi su scala planetaria.</p>
+            <div class="bs-detect">Spettro riflesso del pianeta</div>
+        </div>
+        <div class="bs-cell">
+            <div class="bs-icon">🔬</div>
+            <div class="bs-name">Dimetil Solfuro</div>
+            <div class="bs-cat">Biosegnatura organica</div>
+            <p class="bs-desc">Il DMS sulla Terra è prodotto quasi esclusivamente da alghe marine. Webb ha trovato un possibile segnale in K2-18b nel 2023 — il candidato biosegnale più intrigante mai rilevato su un esopianeta.</p>
+            <div class="bs-detect">Spettroscopia Webb NIRISS/NIRSpec</div>
+        </div>
+        <div class="bs-cell">
+            <div class="bs-icon">📡</div>
+            <div class="bs-name">Technosegnature</div>
+            <div class="bs-cat">Firma tecnologica</div>
+            <p class="bs-desc">Segnali radio artificiali, inquinamento luminoso artificiale, potenza eccessiva in un'unica banda di frequenza, o strutture di Dyson che oscurano una stella come l'anomalia di KIC 8462852.</p>
+            <div class="bs-detect">Radiotelescopi, telescopi spaziali</div>
+        </div>
+    </div>
+</section>
+
+<!-- TIMELINE -->
+<div class="timeline-section" id="storia">
+    <div class="s-tag reveal "><span>06</span> Tappe Storiche</div>
+    <h2 class=" reveal bangers-regular">La storia della<br><em style="color: purple;">ricerca</em></h2>
+    <div class="tl-line reveal">
+        <div class="tl-entry">
+            <div class="tl-year">1953</div>
+            <div class="tl-title bangers-regular">Esperimento Miller-Urey</div>
+            <p class="tl-desc">Stanley Miller e Harold Urey dimostrano in laboratorio che aminoacidi possono formarsi spontaneamente da composti inorganici semplici con energia elettrica — simulando la chimica prebiotica della Terra primitiva.</p>
+            <span class="tl-badge discovery">Scoperta fondamentale</span>
+        </div>
+        <div class="tl-entry">
+            <div class="tl-year">1977</div>
+            <div class="tl-title bangers-regular">Scoperta delle dorsali idrotermali</div>
+            <p class="tl-desc">A 2.500 m di profondità negli oceani terrestri, i ricercatori scoprono ecosistemi completi attorno a sorgenti idrotermali, senza luce solare. Rivoluziona la definizione di "zona abitabile".</p>
+            <span class="tl-badge discovery">Scoperta fondamentale</span>
+        </div>
+        <div class="tl-entry">
+            <div class="tl-year">1995</div>
+            <div class="tl-title bangers-regular">Primo esopianeta attorno a una stella simile al Sole</div>
+            <p class="tl-desc">Mayor e Queloz scoprono 51 Pegasi b, il primo esopianeta confermato attorno a una stella simile al Sole. Premio Nobel 2019. Apre l'era della ricerca di pianeti extrasolari.</p>
+            <span class="tl-badge discovery">Nobel 2019</span>
+        </div>
+        <div class="tl-entry">
+            <div class="tl-year">2008–2017</div>
+            <div class="tl-title bangers-regular">Cassini scopre Encelado — oceano e geyser</div>
+            <p class="tl-desc">La sonda Cassini rileva geyser di vapore acqueo, idrogeno molecolare e molecole organiche complesse che escono dall'oceano subglaciale di Encelado verso lo spazio. Il candidato più concreto per vita microbica nel sistema solare.</p>
+            <span class="tl-badge mission">Missione Cassini/ESA</span>
+        </div>
+        <div class="tl-entry">
+            <div class="tl-year">2023</div>
+            <div class="tl-title bangers-regular">Webb rileva possibile DMS su K2-18b</div>
+            <p class="tl-desc">Il James Webb Space Telescope rileva metano, CO₂ e un possibile segnale di dimetil solfuro nell'atmosfera di K2-18b, un "oceano mondo" a 120 anni luce. Non confermato, ma il biosegnale più intrigante mai osservato su un esopianeta.</p>
+            <span class="tl-badge theory">Biosegnale non confermato</span>
+        </div>
+        <div class="tl-entry">
+            <div class="tl-year">2024–2030</div>
+            <div class="tl-title bangers-regular">Europa Clipper, Dragonfly, Mars Sample Return</div>
+            <p class="tl-desc">Europa Clipper (lanciata 2024) studia la luna di Giove in dettaglio. Dragonfly volerà su Titano nel 2034. Mars Sample Return porterà sulla Terra i campioni di Perseverance entro il 2030. Il decennio più importante nella storia dell'astrobiologia.</p>
+            <span class="tl-badge future">In corso / Prossimamente</span>
+        </div>
+        <div class="tl-entry">
+            <div class="tl-year">2035+</div>
+            <div class="tl-title bangers-regular">LIFE, HWO e telescopi di nuova generazione</div>
+            <p class="tl-desc">Il Habitable Worlds Observatory (HWO) della NASA e la missione LIFE dell'ESA punteranno direttamente sulle atmosfere di Terra-analoghi vicini cercando O₂, ozono e vapore acqueo. Potrebbe essere la risposta definitiva alla domanda.</p>
+            <span class="tl-badge future">In sviluppo</span>
+        </div>
+    </div>
+</div>
+
+<!-- SETI -->
+<section class="seti-section" id="seti">
+    <div class="s-tag reveal"><span>07</span> SETI &amp; Contatti</div>
+    <h2 class=" reveal bangers-regular">Ascoltare<br><em style="color: purple;">l'universo</em></h2>
+    <p class="s-lead reveal">Da 60 anni indirizziamo radiotelescopi verso le stelle cercando segnali artificiali. Ecco i momenti più significativi — e i misteri irrisolti.</p>
+    <div class="seti-cards reveal">
+        <div class="seti-card" data-bs-toggle="modal" data-bs-target="#modal-wow">
+            <div class="seti-icon">📻</div>
+            <div class="seti-name bangers-regular" style="font-size: 20px;">Il Segnale WOW!</div>
+            <div class="seti-date">15 agosto 1977 — Big Ear Observatory, Ohio</div>
+            <p class="seti-desc">72 secondi di segnale radio intensissimo alla frequenza di 1.420 MHz (idrogeno), mai ripetuto. Jerry Ehman scrisse "Wow!" sul printout. A quasi 50 anni di distanza, non ha ancora una spiegazione definitiva.</p>
+        </div>
+        <div class="seti-card" data-bs-toggle="modal" data-bs-target="#modal-breakthrough">
+            <div class="seti-icon">🔭</div>
+            <div class="seti-name bangers-regular"  style="font-size: 20px;">Breakthrough Listen</div>
+            <div class="seti-date">Dal 2015 — Yuri Milner, $100 milioni</div>
+            <p class="seti-desc">Il più grande programma SETI della storia, finanziato con 100 milioni di dollari. Analizza milioni di stelle con i radiotelescopi più potenti del mondo. Nel 2020 ha rilevato il segnale BLC1 da Proxima Centauri — poi classificato come interferenza terrestre.</p>
+        </div>
+        <div class="seti-card" data-bs-toggle="modal" data-bs-target="#modal-oumuamua">
+            <div class="seti-icon">🪐</div>
+            <div class="seti-name bangers-regular"  style="font-size: 20px;">'Oumuamua</div>
+            <div class="seti-date">Ottobre 2017 — primo oggetto interstellare</div>
+            <p class="seti-desc">Primo oggetto interstellare osservato nel sistema solare. Forma allungata insolita, accelerazione non spiegabile solo dalla pressione solare, nessuna emissione di gas. Avi Loeb (Harvard) ha suggerito — controversialmente — un'origine artificiale.</p>
+        </div>
+    </div>
+</section>
+
+<!-- CLOSING QUOTE -->
+<div class="closing">
+    <div class="closing-bg"><img src="https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?w=1800&q=80" alt="Universo"></div>
+    <div class="closing-vignette"></div>
+    <div class="closing-inner reveal">
+        <div class="closing-pre">Riflessione finale</div>
+        <div class="closing-q">«L'assenza di prove non è prova di assenza. La nostra ricerca è appena iniziata.»</div>
+        <div class="closing-attr">— Carl Sagan, Pale Blue Dot, 1994</div>
+    </div>
+</div>
+
+<!-- FOOTER -->
+  <footer class="footer">
+    <div class="speigazione-sito">
+      <h3 class="logo bangers-regular text-purple">Universum</h3>
+      <p class="siegazione-desc">
+        Universum è un piccolo progetto dedicato alla scoperta dello spazio e dell'universo. Qui si esplorano missioni
+        storiche, stelle, pianeti e tecnologie spaziali, con spiegazioni accessibili a tutti. Un viaggio tra scienza,
+        misteri cosmici e innovazione per chi ama guardare oltre la Terra.
+      </p>
+    </div>
+    <div class="link-utili">
+      <h3 class="bangers-regular">Esplora ancora!</h3>
+      <ul>
+        <li><a href="index.html" class="link">Home<span class="exclamation"></span></a></li>
+        <li><a href="esplorazioni-spaziali.html" class="link">Esplorazione spaziale<span class="exclamation"></span></a>
+        </li>
+        <li><a href="astromia-universo.html" class="link">Astronomia & universo<span class="exclamation"></span></a>
+        </li>
+        <li><a href="pianeti-corpi-celesti.html" class="link">Pianeti & corpi celesti<span
+              class="exclamation"></span></a></li>
+        <li><a href="tecnologie-spaziali.html" class="link">Tecnologie spaziali<span class="exclamation"></span></a>
+        </li>
+        <li><a href="vita-universo.html" class="link">Vita nell'universo<span class="exclamation"></span></a></li>
+      </ul>
+    </div>
+    <div class="fonti">
+      <h3 class="bangers-regular">Fonti e crediti</h3>
+      <ul>
+        <li><a href="https://www.nasa.gov/" target="_blank" rel="noopener">NASA (pubblico dominio)</a></li>
+        <li><a href="https://images.nasa.gov/" target="_blank" rel="noopener">NASA Image Library</a></li>
+        <li><a href="https://www.esa.int/" target="_blank" rel="noopener">ESA</a></li>
+        <li><a href="https://www.nationalgeographic.com/" target="_blank" rel="noopener">National Geographic</a></li>
+        <li><a href="https://www.wikipedia.org/" target="_blank" rel="noopener">Wikipedia</a></li>
+      </ul>
+    </div>
+  </footer>
+
+<!-- ══════════════════ MODALS ══════════════════ -->
+
+<!-- EUROPA -->
+<div class="modal fade" id="modal-europa" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+    <div class="modal-content">
+
+      <div class="modal-header">
+        <div>
+          <span style="font-family:'Space Mono',monospace;font-size:.6rem;letter-spacing:4px;color:var(--ice);opacity:.7">
+            ★ ALTA PROBABILITÀ · LUNA DI GIOVE · SISTEMA SOLARE
+          </span>
+
+          <h5 class="modal-title mt-1">
+            EUROPA — OCEANO SUBGLACIALE
+          </h5>
+        </div>
+
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+
+      <div class="modal-body">
+
+        <div class="row align-items-center gy-4">
+
+          <div class="col-md-4 text-center">
+            <img
+              src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=1200&q=85"
+              alt="Europa"
+              style="
+                width:100%;
+                max-width:260px;
+                border-radius:16px;
+                box-shadow:0 0 40px rgba(120,180,255,.25);
+                object-fit:cover;
+              "
+            >
+          </div>
+
+          <div class="col-md-8">
+
+            <p class="modal-desc">
+              Europa è considerata il luogo più promettente per trovare vita nel Sistema Solare.
+              Sotto la sua crosta ghiacciata spessa 10–30 km si trova un enorme oceano di acqua
+              salata liquida con più acqua di tutti gli oceani terrestri combinati. Le forze
+              mareali generate da Giove producono il calore necessario a mantenere l’oceano liquido
+              e potrebbero alimentare vulcani sottomarini simili alle dorsali idrotermali terrestri,
+              ambienti dove sulla Terra prospera la vita.
+            </p>
+
+            <div class="mb-3">
+              <span class="modal-tag">Subsurface Ocean</span>
+              <span class="modal-tag">Astrobiology</span>
+              <span class="modal-tag">Europa Clipper</span>
+            </div>
+
+          </div>
+
+        </div>
+
+        <hr style="border-color:rgba(123,47,255,.15);margin:24px 0">
+
+        <div class="row g-3">
+
+          <div class="col-md-6">
+
+            <div class="planet-stat">
+              <span class="stat-key">Profondità oceano</span>
+              <span class="stat-val">100 km</span>
+            </div>
+
+            <div class="planet-stat">
+              <span class="stat-key">Temperatura</span>
+              <span class="stat-val">–160°C</span>
+            </div>
+
+            <div class="planet-stat">
+              <span class="stat-key">Crosta ghiacciata</span>
+              <span class="stat-val">10–30 km</span>
+            </div>
+
+            <div class="planet-stat">
+              <span class="stat-key">Calore mareale</span>
+              <span class="stat-val">Sì</span>
+            </div>
+
+            <div class="planet-stat">
+              <span class="stat-key">Arrivo Clipper</span>
+              <span class="stat-val">2030</span>
+            </div>
+
+          </div>
+
+          <div class="col-md-6">
+
+            <p style="font-family:'Space Mono',monospace;font-size:.6rem;letter-spacing:3px;color:var(--ice);margin-bottom:12px;opacity:.7">
+              // CURIOSITÀ
+            </p>
+
+            <p style="font-size:.78rem;color:var(--text-muted);padding:8px 0;border-bottom:1px solid rgba(255,255,255,.05)">
+              → Potrebbe contenere più acqua di tutti gli oceani terrestri
+            </p>
+
+            <p style="font-size:.78rem;color:var(--text-muted);padding:8px 0;border-bottom:1px solid rgba(255,255,255,.05)">
+              → Le forze mareali di Giove riscaldano l’oceano interno
+            </p>
+
+            <p style="font-size:.78rem;color:var(--text-muted);padding:8px 0;border-bottom:1px solid rgba(255,255,255,.05)">
+              → Europa Clipper analizzerà crosta, oceano e campo magnetico
+            </p>
+
+          </div>
+
+        </div>
+
+      </div>
+
+      <div class="modal-footer">
+        <span style="font-family:'Space Mono',monospace;font-size:.58rem;color:var(--text-muted);letter-spacing:1px">
+          Fonte: NASA / ESA
+        </span>
+
+        <button type="button" class="btn-cosmos" data-bs-dismiss="modal">
+          <span>CHIUDI</span>
+        </button>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ENCELADUS -->
+<div class="modal fade" id="modal-enceladus" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+    <div class="modal-content">
+
+      <div class="modal-header">
+        <div>
+          <span style="font-family:'Space Mono',monospace;font-size:.6rem;letter-spacing:4px;color:var(--ice);opacity:.7">
+            ★ ALTA PROBABILITÀ · LUNA DI SATURNO · GEYSER ATTIVI
+          </span>
+
+          <h5 class="modal-title mt-1">
+            ENCELADO — OCEANO IDROTERMALE
+          </h5>
+        </div>
+
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+
+      <div class="modal-body">
+
+        <div class="row align-items-center gy-4">
+
+          <div class="col-md-4 text-center">
+            <img
+              src="https://images.unsplash.com/photo-1614314107768-6018061b5b72?w=1200&q=85"
+              alt="Encelado"
+              style="
+                width:100%;
+                max-width:260px;
+                border-radius:16px;
+                box-shadow:0 0 40px rgba(120,180,255,.25);
+                object-fit:cover;
+              "
+            >
+          </div>
+
+          <div class="col-md-8">
+
+            <p class="modal-desc">
+              Encelado ha rivoluzionato la ricerca della vita extraterrestre quando la sonda
+              Cassini osservò enormi geyser di vapore acqueo e ghiaccio eruttare dalla regione
+              polare sud, le celebri “Tiger Stripes”. Analizzando il materiale espulso nello
+              spazio, furono individuati acqua salata, idrogeno molecolare, metano, CO₂ e
+              molecole organiche complesse. La presenza di idrogeno suggerisce attività
+              idrotermale sul fondale oceanico — processi molto simili a quelli che sulla Terra
+              alimentano ecosistemi microbici negli abissi oceanici senza luce solare.
+            </p>
+
+            <div class="mb-3">
+              <span class="modal-tag">Hydrothermal Activity</span>
+              <span class="modal-tag">Subsurface Ocean</span>
+              <span class="modal-tag">Cassini Mission</span>
+            </div>
+
+          </div>
+
+        </div>
+
+        <hr style="border-color:rgba(123,47,255,.15);margin:24px 0">
+
+        <div class="row g-3">
+
+          <div class="col-md-6">
+
+            <div class="planet-stat">
+              <span class="stat-key">Idrogeno</span>
+              <span class="stat-val">H₂</span>
+            </div>
+
+            <div class="planet-stat">
+              <span class="stat-key">Organici complessi</span>
+              <span class="stat-val">Sì</span>
+            </div>
+
+            <div class="planet-stat">
+              <span class="stat-key">Sale nell'acqua</span>
+              <span class="stat-val">NaCl</span>
+            </div>
+
+            <div class="planet-stat">
+              <span class="stat-key">Profondità oceano</span>
+              <span class="stat-val">~10 km</span>
+            </div>
+
+            <div class="planet-stat">
+              <span class="stat-key">Geyser attivi</span>
+              <span class="stat-val">Sì</span>
+            </div>
+
+          </div>
+
+          <div class="col-md-6">
+
+            <p style="font-family:'Space Mono',monospace;font-size:.6rem;letter-spacing:3px;color:var(--ice);margin-bottom:12px;opacity:.7">
+              // CURIOSITÀ
+            </p>
+
+            <p style="font-size:.78rem;color:var(--text-muted);padding:8px 0;border-bottom:1px solid rgba(255,255,255,.05)">
+              → I geyser espellono materiale direttamente nello spazio
+            </p>
+
+            <p style="font-size:.78rem;color:var(--text-muted);padding:8px 0;border-bottom:1px solid rgba(255,255,255,.05)">
+              → Cassini ha rilevato molecole organiche complesse e metano
+            </p>
+
+            <p style="font-size:.78rem;color:var(--text-muted);padding:8px 0;border-bottom:1px solid rgba(255,255,255,.05)">
+              → Possibili ecosistemi microbici attorno a sorgenti idrotermali
+            </p>
+
+          </div>
+
+        </div>
+
+      </div>
+
+      <div class="modal-footer">
+        <span style="font-family:'Space Mono',monospace;font-size:.58rem;color:var(--text-muted);letter-spacing:1px">
+          Fonte: NASA / ESA / Cassini
+        </span>
+
+        <button type="button" class="btn-cosmos" data-bs-dismiss="modal">
+          <span>CHIUDI</span>
+        </button>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- MARTE -->
+<div class="modal fade" id="modal-marte" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+    <div class="modal-content">
+
+      <div class="modal-header">
+        <div>
+          <span style="font-family:'Space Mono',monospace;font-size:.6rem;letter-spacing:4px;color:var(--ice);opacity:.7">
+            ◆ MEDIA PROBABILITÀ · PIANETA · SISTEMA SOLARE
+          </span>
+
+          <h5 class="modal-title mt-1">
+            MARTE — VITA PASSATA PROBABILE
+          </h5>
+        </div>
+
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+
+      <div class="modal-body">
+
+        <div class="row align-items-center gy-4">
+
+          <div class="col-md-4 text-center">
+            <img
+              src="https://images.unsplash.com/photo-1614728423169-3f65fd722b7e?w=1200&q=85"
+              alt="Marte"
+              style="
+                width:100%;
+                max-width:260px;
+                border-radius:16px;
+                box-shadow:0 0 40px rgba(255,120,90,.22);
+                object-fit:cover;
+              "
+            >
+          </div>
+
+          <div class="col-md-8">
+
+            <p class="modal-desc">
+              Miliardi di anni fa Marte possedeva oceani, fiumi e laghi stabili,
+              oltre a un’atmosfera molto più densa rispetto a quella attuale.
+              In quell’epoca la vita microbica avrebbe potuto svilupparsi sulla
+              superficie del pianeta. Oggi gli scienziati cercano tracce fossili
+              e possibili nicchie abitabili nel sottosuolo marziano, vicino a
+              sorgenti geotermali o all’interno del lago subglaciale scoperto
+              sotto il polo sud. Il rover Perseverance sta raccogliendo campioni
+              nel cratere Jezero, un antico delta fluviale che potrebbe conservare
+              biofirme dell’antica Marte.
+            </p>
+
+            <div class="mb-3">
+              <span class="modal-tag">Ancient Oceans</span>
+              <span class="modal-tag">Perseverance</span>
+              <span class="modal-tag">Mars Sample Return</span>
+            </div>
+
+          </div>
+
+        </div>
+
+        <hr style="border-color:rgba(123,47,255,.15);margin:24px 0">
+
+        <div class="row g-3">
+
+          <div class="col-md-6">
+
+            <div class="planet-stat">
+              <span class="stat-key">Acqua liquida</span>
+              <span class="stat-val">3,5 Ga</span>
+            </div>
+
+            <div class="planet-stat">
+              <span class="stat-key">Metano</span>
+              <span class="stat-val">CH₄</span>
+            </div>
+
+            <div class="planet-stat">
+              <span class="stat-key">Lago subglaciale</span>
+              <span class="stat-val">Sì</span>
+            </div>
+
+            <div class="planet-stat">
+              <span class="stat-key">Sample Return</span>
+              <span class="stat-val">2030+</span>
+            </div>
+
+            <div class="planet-stat">
+              <span class="stat-key">Cratere target</span>
+              <span class="stat-val">Jezero</span>
+            </div>
+
+          </div>
+
+          <div class="col-md-6">
+
+            <p style="font-family:'Space Mono',monospace;font-size:.6rem;letter-spacing:3px;color:var(--ice);margin-bottom:12px;opacity:.7">
+              // CURIOSITÀ
+            </p>
+
+            <p style="font-size:.78rem;color:var(--text-muted);padding:8px 0;border-bottom:1px solid rgba(255,255,255,.05)">
+              → In passato possedeva oceani e fiumi simili alla Terra primitiva
+            </p>
+
+            <p style="font-size:.78rem;color:var(--text-muted);padding:8px 0;border-bottom:1px solid rgba(255,255,255,.05)">
+              → Il metano atmosferico varia stagionalmente ed è ancora un mistero
+            </p>
+
+            <p style="font-size:.78rem;color:var(--text-muted);padding:8px 0;border-bottom:1px solid rgba(255,255,255,.05)">
+              → Perseverance raccoglie campioni da riportare sulla Terra
+            </p>
+
+          </div>
+
+        </div>
+
+      </div>
+
+      <div class="modal-footer">
+        <span style="font-family:'Space Mono',monospace;font-size:.58rem;color:var(--text-muted);letter-spacing:1px">
+          Fonte: NASA / ESA / JPL
+        </span>
+
+        <button type="button" class="btn-cosmos" data-bs-dismiss="modal">
+          <span>CHIUDI</span>
+        </button>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- TITANO -->
+<div class="modal fade" id="modal-titano" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+    <div class="modal-content">
+
+      <div class="modal-header">
+        <div>
+          <span style="font-family:'Space Mono',monospace;font-size:.6rem;letter-spacing:4px;color:var(--ice);opacity:.7">
+            ◆ VITA ESOTICA · LUNA DI SATURNO · CHIMICA DEL METANO
+          </span>
+
+          <h5 class="modal-title mt-1">
+            TITANO — MONDO DI METANO
+          </h5>
+        </div>
+
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+
+      <div class="modal-body">
+
+        <div class="row align-items-center gy-4">
+
+          <div class="col-md-4 text-center">
+            <img
+              src="https://images.unsplash.com/photo-1504192010706-dd7f569ee2be?w=1200&q=85"
+              alt="Titano"
+              style="
+                width:100%;
+                max-width:260px;
+                border-radius:16px;
+                box-shadow:0 0 40px rgba(255,170,90,.22);
+                object-fit:cover;
+              "
+            >
+          </div>
+
+          <div class="col-md-8">
+
+            <p class="modal-desc">
+              Titano è uno dei mondi più enigmatici del Sistema Solare ed è l’unica
+              luna conosciuta con un’atmosfera densa e stabile. Sulla sua superficie
+              esistono laghi, fiumi e mari di metano ed etano liquidi, insieme a dune
+              organiche e piogge di idrocarburi. Le condizioni estreme impediscono
+              l’esistenza di acqua liquida in superficie, ma alcuni scienziati ipotizzano
+              forme di vita basate sulla chimica del metano. Nel sottosuolo potrebbe
+              inoltre nascondersi un oceano d’acqua salata. La missione Dragonfly della
+              NASA esplorerà Titano a partire dal 2034 alla ricerca di molecole prebiotiche
+              e ambienti potenzialmente abitabili.
+            </p>
+
+            <div class="mb-3">
+              <span class="modal-tag">Methane Seas</span>
+              <span class="modal-tag">Dragonfly Mission</span>
+              <span class="modal-tag">Exotic Chemistry</span>
+            </div>
+
+          </div>
+
+        </div>
+
+        <hr style="border-color:rgba(123,47,255,.15);margin:24px 0">
+
+        <div class="row g-3">
+
+          <div class="col-md-6">
+
+            <div class="planet-stat">
+              <span class="stat-key">Temperatura</span>
+              <span class="stat-val">–179°C</span>
+            </div>
+
+            <div class="planet-stat">
+              <span class="stat-key">Laghi</span>
+              <span class="stat-val">CH₄</span>
+            </div>
+
+            <div class="planet-stat">
+              <span class="stat-key">Pressione</span>
+              <span class="stat-val">1,5 atm</span>
+            </div>
+
+            <div class="planet-stat">
+              <span class="stat-key">Atmosfera</span>
+              <span class="stat-val">N₂</span>
+            </div>
+
+            <div class="planet-stat">
+              <span class="stat-key">Dragonfly</span>
+              <span class="stat-val">2034</span>
+            </div>
+
+          </div>
+
+          <div class="col-md-6">
+
+            <p style="font-family:'Space Mono',monospace;font-size:.6rem;letter-spacing:3px;color:var(--ice);margin-bottom:12px;opacity:.7">
+              // CURIOSITÀ
+            </p>
+
+            <p style="font-size:.78rem;color:var(--text-muted);padding:8px 0;border-bottom:1px solid rgba(255,255,255,.05)">
+              → Possiede mari e fiumi di metano liquido
+            </p>
+
+            <p style="font-size:.78rem;color:var(--text-muted);padding:8px 0;border-bottom:1px solid rgba(255,255,255,.05)">
+              → È l’unica luna con un’atmosfera più densa di quella terrestre
+            </p>
+
+            <p style="font-size:.78rem;color:var(--text-muted);padding:8px 0;border-bottom:1px solid rgba(255,255,255,.05)">
+              → Dragonfly esplorerà la superficie come un drone volante
+            </p>
+
+          </div>
+
+        </div>
+
+      </div>
+
+      <div class="modal-footer">
+        <span style="font-family:'Space Mono',monospace;font-size:.58rem;color:var(--text-muted);letter-spacing:1px">
+          Fonte: NASA / ESA / Cassini-Huygens
+        </span>
+
+        <button type="button" class="btn-cosmos" data-bs-dismiss="modal">
+          <span>CHIUDI</span>
+        </button>
+      </div>
+
+    </div>
+  </div>
+</div>
+<!-- K2-18b -->
+<div class="modal fade" id="modal-k218b" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+    <div class="modal-content">
+
+      <div class="modal-header">
+        <div>
+          <span style="font-family:'Space Mono',monospace;font-size:.6rem;letter-spacing:4px;color:var(--ice);opacity:.7">
+            ★ BIOSEGNALE POTENZIALE · ESOPIANETA · 120 ANNI LUCE
+          </span>
+
+          <h5 class="modal-title mt-1">
+            K2-18 b — OCEAN WORLD
+          </h5>
+        </div>
+
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+
+      <div class="modal-body">
+
+        <div class="row align-items-center gy-4">
+
+          <div class="col-md-4 text-center">
+            <img
+              src="https://images.unsplash.com/photo-1446776858070-70c3d5ed6758?w=1200&q=85"
+              alt="K2-18 b"
+              style="
+                width:100%;
+                max-width:260px;
+                border-radius:16px;
+                box-shadow:0 0 40px rgba(90,180,255,.25);
+                object-fit:cover;
+              "
+            >
+          </div>
+
+          <div class="col-md-8">
+
+            <p class="modal-desc">
+              K2-18 b è un esopianeta situato nella zona abitabile della stella K2-18,
+              a circa 120 anni luce dalla Terra. Il telescopio James Webb ha rilevato
+              nella sua atmosfera metano, anidride carbonica e vapore acqueo, insieme
+              a un possibile segnale di dimetil solfuro (DMS), una molecola che sulla
+              Terra viene prodotta quasi esclusivamente da organismi marini. Gli studiosi
+              ipotizzano che K2-18 b possa essere un “Hycean World”: un pianeta con un
+              vasto oceano liquido sotto un’atmosfera ricca di idrogeno, potenzialmente
+              favorevole alla vita microbica.
+            </p>
+
+            <div class="mb-3">
+              <span class="modal-tag">James Webb</span>
+              <span class="modal-tag">Hycean Planet</span>
+              <span class="modal-tag">Potential Biosignature</span>
+            </div>
+
+          </div>
+
+        </div>
+
+        <hr style="border-color:rgba(123,47,255,.15);margin:24px 0">
+
+        <div class="row g-3">
+
+          <div class="col-md-6">
+
+            <div class="planet-stat">
+              <span class="stat-key">Massa</span>
+              <span class="stat-val">8 M⊕</span>
+            </div>
+
+            <div class="planet-stat">
+              <span class="stat-key">Gas atmosferici</span>
+              <span class="stat-val">CH₄ + CO₂</span>
+            </div>
+
+            <div class="planet-stat">
+              <span class="stat-key">Biosegnatura</span>
+              <span class="stat-val">DMS?</span>
+            </div>
+
+            <div class="planet-stat">
+              <span class="stat-key">Distanza</span>
+              <span class="stat-val">120 al</span>
+            </div>
+
+            <div class="planet-stat">
+              <span class="stat-key">Atmosfera</span>
+              <span class="stat-val">H₂</span>
+            </div>
+
+          </div>
+
+          <div class="col-md-6">
+
+            <p style="font-family:'Space Mono',monospace;font-size:.6rem;letter-spacing:3px;color:var(--ice);margin-bottom:12px;opacity:.7">
+              // CURIOSITÀ
+            </p>
+
+            <p style="font-size:.78rem;color:var(--text-muted);padding:8px 0;border-bottom:1px solid rgba(255,255,255,.05)">
+              → Potrebbe ospitare un oceano globale di acqua liquida
+            </p>
+
+            <p style="font-size:.78rem;color:var(--text-muted);padding:8px 0;border-bottom:1px solid rgba(255,255,255,.05)">
+              → Il DMS è associato alla vita marina sulla Terra
+            </p>
+
+            <p style="font-size:.78rem;color:var(--text-muted);padding:8px 0;border-bottom:1px solid rgba(255,255,255,.05)">
+              → James Webb continuerà le osservazioni nei prossimi anni
+            </p>
+
+          </div>
+
+        </div>
+
+      </div>
+
+      <div class="modal-footer">
+        <span style="font-family:'Space Mono',monospace;font-size:.58rem;color:var(--text-muted);letter-spacing:1px">
+          Fonte: NASA / ESA / JWST
+        </span>
+
+        <button type="button" class="btn-cosmos" data-bs-dismiss="modal">
+          <span>CHIUDI</span>
+        </button>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- PROXIMA b -->
+<div class="modal fade" id="modal-proxima" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+    <div class="modal-content">
+
+      <div class="modal-header">
+        <div>
+          <span style="font-family:'Space Mono',monospace;font-size:.6rem;letter-spacing:4px;color:var(--ice);opacity:.7">
+            ◇ INCERTO · ESOPIANETA PIÙ VICINO · 4,24 ANNI LUCE
+          </span>
+
+          <h5 class="modal-title mt-1">
+            PROXIMA CENTAURI b — MONDO ESTREMO
+          </h5>
+        </div>
+
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+
+      <div class="modal-body">
+
+        <div class="row align-items-center gy-4">
+
+          <div class="col-md-4 text-center">
+            <img
+              src="https://images.unsplash.com/photo-1505506874110-6a7a69069a08?w=1200&q=85"
+              alt="Proxima Centauri b"
+              style="
+                width:100%;
+                max-width:260px;
+                border-radius:16px;
+                box-shadow:0 0 40px rgba(255,120,120,.22);
+                object-fit:cover;
+              "
+            >
+          </div>
+
+          <div class="col-md-8">
+
+            <p class="modal-desc">
+              Proxima Centauri b è l’esopianeta più vicino alla Terra conosciuto
+              finora e orbita nella zona abitabile della nana rossa Proxima Centauri.
+              Tuttavia il suo ambiente potrebbe essere estremamente ostile: la stella
+              emette potenti flare ultravioletti e radiazioni capaci di erodere
+              l’atmosfera del pianeta. Proxima b potrebbe inoltre avere rotazione
+              sincrona, con un lato eternamente illuminato e l’altro immerso nel buio.
+              Nonostante queste difficoltà, resta uno dei candidati più importanti
+              per future missioni interstellari come Breakthrough Starshot.
+            </p>
+
+            <div class="mb-3">
+              <span class="modal-tag">Red Dwarf</span>
+              <span class="modal-tag">Breakthrough Starshot</span>
+              <span class="modal-tag">Habitable Zone</span>
+            </div>
+
+          </div>
+
+        </div>
+
+        <hr style="border-color:rgba(123,47,255,.15);margin:24px 0">
+
+        <div class="row g-3">
+
+          <div class="col-md-6">
+
+            <div class="planet-stat">
+              <span class="stat-key">Distanza</span>
+              <span class="stat-val">4,24 al</span>
+            </div>
+
+            <div class="planet-stat">
+              <span class="stat-key">Orbita</span>
+              <span class="stat-val">11,2 gg</span>
+            </div>
+
+            <div class="planet-stat">
+              <span class="stat-key">Massa</span>
+              <span class="stat-val">~1,1 M⊕</span>
+            </div>
+
+            <div class="planet-stat">
+              <span class="stat-key">Stella</span>
+              <span class="stat-val">M5.5</span>
+            </div>
+
+            <div class="planet-stat">
+              <span class="stat-key">Zona abitabile</span>
+              <span class="stat-val">Sì</span>
+            </div>
+
+          </div>
+
+          <div class="col-md-6">
+
+            <p style="font-family:'Space Mono',monospace;font-size:.6rem;letter-spacing:3px;color:var(--ice);margin-bottom:12px;opacity:.7">
+              // CURIOSITÀ
+            </p>
+
+            <p style="font-size:.78rem;color:var(--text-muted);padding:8px 0;border-bottom:1px solid rgba(255,255,255,.05)">
+              → È il pianeta extrasolare più vicino alla Terra
+            </p>
+
+            <p style="font-size:.78rem;color:var(--text-muted);padding:8px 0;border-bottom:1px solid rgba(255,255,255,.05)">
+              → La sua stella produce superflare molto energetici
+            </p>
+
+            <p style="font-size:.78rem;color:var(--text-muted);padding:8px 0;border-bottom:1px solid rgba(255,255,255,.05)">
+              → Starshot punta a raggiungerlo in circa 20 anni
+            </p>
+
+          </div>
+
+        </div>
+
+      </div>
+
+      <div class="modal-footer">
+        <span style="font-family:'Space Mono',monospace;font-size:.58rem;color:var(--text-muted);letter-spacing:1px">
+          Fonte: ESO / NASA / Breakthrough Initiatives
+        </span>
+
+        <button type="button" class="btn-cosmos" data-bs-dismiss="modal">
+          <span>CHIUDI</span>
+        </button>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- GRANDE FILTRO -->
+<div class="modal fade" id="modal-greatfilter" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+        <div class="modal-content">
+            <div class="m-header" style="padding-top:2.5rem">
+                <div class="m-header-left">
+                    <div class="m-eyebrow">Paradosso Fermi · Soluzione 01</div>
+                    <div class="m-title">Il Grande Filtro</div>
+                    <div class="m-agency">Teoria di Robin Hanson, 1998</div>
+                </div>
+                <button class="m-close" data-bs-dismiss="modal">✕</button>
+            </div>
+            <div class="m-body">
+                <p class="m-desc">Il Grande Filtro è uno step evolutivo quasi impossibile da superare che spiega perché l'universo sembra vuoto. Può essere dietro di noi (l'origine della vita, la cellula eucariotica, la riproduzione sessuata) — nel qual caso siamo miracolosamente fortunati — oppure davanti a noi (la gestione dell'energia nucleare, la guerra biologica avanzata, l'IA desallineata). Se il filtro è davanti a noi, la scoperta di vita anche semplice su Marte sarebbe la peggior notizia possibile per l'umanità: significherebbe che la vita si origina facilmente, quindi il filtro è ancora da superare. La teoria è un monito a prendere sul serio i rischi esistenziali.</p>
+                <div class="m-specs-label">Implicazioni</div>
+                <div class="m-specs">
+                    <div class="m-spec"><div class="m-spec-val">Dietro</div><div class="m-spec-key">Siamo stati fortunati</div></div>
+                    <div class="m-spec"><div class="m-spec-val">Davanti</div><div class="m-spec-key">Siamo in pericolo</div></div>
+                    <div class="m-spec"><div class="m-spec-val">Robin Hanson</div><div class="m-spec-key">Autore teoria, 1998</div></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ZOO -->
+<div class="modal fade" id="modal-zoo" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+        <div class="modal-content">
+            <div class="m-header" style="padding-top:2.5rem">
+                <div class="m-header-left">
+                    <div class="m-eyebrow">Paradosso Fermi · Soluzione 02</div>
+                    <div class="m-title">L'Ipotesi dello Zoo</div>
+                    <div class="m-agency">John A. Ball, MIT, 1973</div>
+                </div>
+                <button class="m-close" data-bs-dismiss="modal">✕</button>
+            </div>
+            <div class="m-body">
+                <p class="m-desc">Forse civiltà avanzatissime ci osservano deliberatamente senza interferire, proprio come noi osserviamo gli animali in uno zoo o le tribù isolate senza contatto. Una sorta di "protocollo di non interferenza" cosmico garantirebbe la nostra evoluzione naturale. La variante della "Riserva Naturale" suggerisce che la Terra sia protetta come area intoccabile, e che il silenzio cosmico sia artificialmente mantenuto. Questa ipotesi implica che non siamo soli, ma deliberatamente ignorati — finché non raggiungiamo una certa soglia di maturità tecnologica o etica.</p>
+                <div class="m-specs-label">Varianti principali</div>
+                <div class="m-specs">
+                    <div class="m-spec"><div class="m-spec-val">Zoo</div><div class="m-spec-key">Siamo osservati passivamente</div></div>
+                    <div class="m-spec"><div class="m-spec-val">Riserva</div><div class="m-spec-key">Area protetta deliberata</div></div>
+                    <div class="m-spec"><div class="m-spec-val">J. Ball</div><div class="m-spec-key">Autore, MIT 1973</div></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- FORESTA OSCURA -->
+<div class="modal fade" id="modal-darkforest" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+        <div class="modal-content">
+            <div class="m-header" style="padding-top:2.5rem">
+                <div class="m-header-left">
+                    <div class="m-eyebrow">Paradosso Fermi · Soluzione 03</div>
+                    <div class="m-title">La Foresta Oscura</div>
+                    <div class="m-agency">Liu Cixin — Il problema dei tre corpi, 2008</div>
+                </div>
+                <button class="m-close" data-bs-dismiss="modal">✕</button>
+            </div>
+            <div class="m-body">
+                <p class="m-desc">Proposta dallo scrittore cinese Liu Cixin nel romanzo "Il problema dei tre corpi", la teoria della Foresta Oscura descrive un universo dove ogni civiltà è un cacciatore silenzioso che avanza nel buio. Poiché le risorse sono finite e non è possibile verificare le intenzioni altrui, la strategia razionale è eliminare ogni civiltà appena scoperta, prima di essere eliminati. Il risultato è un universo in cui ogni forma di vita intelligente si nasconde disperatamente — e rivelare la propria presenza equivale al suicidio cosmico. Una metafora inquietante per le conseguenze del pensiero evolutivo applicato su scala galattica.</p>
+                <div class="m-specs-label">Assiomi della teoria</div>
+                <div class="m-specs">
+                    <div class="m-spec"><div class="m-spec-val">Sopravvivenza</div><div class="m-spec-key">Obiettivo primario</div></div>
+                    <div class="m-spec"><div class="m-spec-val">Sfiducia</div><div class="m-spec-key">Impossibile la fiducia</div></div>
+                    <div class="m-spec"><div class="m-spec-val">Liu Cixin</div><div class="m-spec-key">Autore, 2008</div></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- TERRA RARA -->
+<div class="modal fade" id="modal-rare" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+        <div class="modal-content">
+            <div class="m-header" style="padding-top:2.5rem">
+                <div class="m-header-left">
+                    <div class="m-eyebrow">Paradosso Fermi · Soluzione 04</div>
+                    <div class="m-title">La Terra Rara</div>
+                    <div class="m-agency">Ward & Brownlee — Rare Earth, 2000</div>
+                </div>
+                <button class="m-close" data-bs-dismiss="modal">✕</button>
+            </div>
+            <div class="m-body">
+                <p class="m-desc">Proposta da Peter Ward e Joe Brownlee nel 2000, l'ipotesi della Terra Rara sostiene che la vita complessa multicellulare richiede una combinazione di fattori così improbabile da essere quasi unica nell'universo. Tra i requisiti: una stella di tipo G stabile, una luna di grandi dimensioni che stabilizza l'asse di rotazione, un pianeta gigante (Giove) che devia le comete, la giusta distanza dal centro galattico per evitare le radiazioni, la presenza di tettonica a placche. La vita microbica potrebbe essere comune, ma la vita complessa e intelligente sarebbe un evento cosmicamente rarissimo.</p>
+                <div class="m-specs-label">Fattori critici</div>
+                <div class="m-specs">
+                    <div class="m-spec"><div class="m-spec-val">Luna</div><div class="m-spec-key">Stabilizza l'asse</div></div>
+                    <div class="m-spec"><div class="m-spec-val">Giove</div><div class="m-spec-key">Scudo cometario</div></div>
+                    <div class="m-spec"><div class="m-spec-val">Placche</div><div class="m-spec-key">Tettonica attiva</div></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- SIMULAZIONE -->
+<div class="modal fade" id="modal-simulation" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+        <div class="modal-content">
+            <div class="m-header" style="padding-top:2.5rem">
+                <div class="m-header-left">
+                    <div class="m-eyebrow">Paradosso Fermi · Soluzione 05</div>
+                    <div class="m-title">L'Ipotesi della Simulazione</div>
+                    <div class="m-agency">Nick Bostrom — Are You Living in a Computer Simulation?, 2003</div>
+                </div>
+                <button class="m-close" data-bs-dismiss="modal">✕</button>
+            </div>
+            <div class="m-body">
+                <p class="m-desc">Nick Bostrom propose nel 2003 un trilemma: o le civiltà avanzate si estinguono prima di raggiungere la capacità computazionale di simulare realtà, o non sono interessate a farlo, oppure noi stessi viviamo in una simulazione. Se la terza opzione è vera, il paradosso di Fermi si dissolve: il "creatore" della simulazione potrebbe semplicemente non aver popolato l'universo con altre civiltà. Fisici come Elon Musk e teorici come Max Tegmark hanno discusso seriamente questa ipotesi. Alcune previsioni fisiche — come la costante di struttura fine — sembrano curiosamente ottimizzate per permettere la vita complessa.</p>
+                <div class="m-specs-label">Argomenti principali</div>
+                <div class="m-specs">
+                    <div class="m-spec"><div class="m-spec-val">Trilemma</div><div class="m-spec-key">Bostrom 2003</div></div>
+                    <div class="m-spec"><div class="m-spec-val">Costanti</div><div class="m-spec-key">Fisica fine-tuned</div></div>
+                    <div class="m-spec"><div class="m-spec-val">Irrisolvibile</div><div class="m-spec-key">Non falsificabile</div></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- WOW! -->
+<div class="modal fade" id="modal-wow" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+        <div class="modal-content">
+            <div class="m-header" style="padding-top:2.5rem">
+                <div class="m-header-left">
+                    <div class="m-eyebrow">SETI · Segnali storici</div>
+                    <div class="m-title">Il Segnale WOW!</div>
+                    <div class="m-agency">Big Ear Observatory, Ohio — 15 agosto 1977</div>
+                </div>
+                <button class="m-close" data-bs-dismiss="modal">✕</button>
+            </div>
+            <div class="m-body">
+                <p class="m-desc">Il 15 agosto 1977, il radiotelescopo Big Ear dell'Università dell'Ohio captò un segnale radio della durata di 72 secondi alla frequenza di 1.420 MHz — la frequenza dell'idrogeno, considerata universalmente il canale naturale per comunicazioni interstellari. Il segnale era così insolito e intenso che il ricercatore Jerry Ehman scrisse a mano "Wow!" accanto al printout. Il segnale mostrava tutte le caratteristiche attese da una trasmissione artificiale di origine extraterrestre: banda stretta, frequenza giusta, intensità enorme. Non fu mai ripetuto nonostante decenni di ricerche. Nel 2017 una cometa fu proposta come spiegazione, ma molti ricercatori la ritengono insufficiente. Il WOW! rimane il candidato più intrigante di un segnale extraterrestre mai registrato.</p>
+                <div class="m-specs-label">Dati tecnici</div>
+                <div class="m-specs">
+                    <div class="m-spec"><div class="m-spec-val">1.420 MHz</div><div class="m-spec-key">Frequenza (H)</div></div>
+                    <div class="m-spec"><div class="m-spec-val">72 sec</div><div class="m-spec-key">Durata segnale</div></div>
+                    <div class="m-spec"><div class="m-spec-val">Mai</div><div class="m-spec-key">Ripetuto</div></div>
+                    <div class="m-spec"><div class="m-spec-val">30× SNR</div><div class="m-spec-key">Rapporto segnale/rumore</div></div>
+                    <div class="m-spec"><div class="m-spec-val">Jerry Ehman</div><div class="m-spec-key">Scopritore</div></div>
+                    <div class="m-spec"><div class="m-spec-val">Ignota</div><div class="m-spec-key">Origine</div></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- BREAKTHROUGH LISTEN -->
+<div class="modal fade" id="modal-breakthrough" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+        <div class="modal-content">
+            <div class="m-header" style="padding-top:2.5rem">
+                <div class="m-header-left">
+                    <div class="m-eyebrow">SETI · Programmi attivi</div>
+                    <div class="m-title">Breakthrough Listen</div>
+                    <div class="m-agency">Dal 2015 · Finanziamento $100M · Yuri Milner</div>
+                </div>
+                <button class="m-close" data-bs-dismiss="modal">✕</button>
+            </div>
+            <div class="m-body">
+                <p class="m-desc">Breakthrough Listen è il più ambizioso e dotato programma di ricerca SETI della storia. Fondato nel 2015 con 100 milioni di dollari da Yuri Milner e supportato da Stephen Hawking, utilizza i radiotelescopi Green Bank (USA) e Parkes (Australia) oltre al Lick Observatory per la luce visibile. Il programma analizza un milione di stelle vicine, le 100 galassie più prossime e il piano galattico. Nel 2020, Breakthrough Listen captò il segnale BLC1 proveniente dalla direzione di Proxima Centauri — segnale nella banda giusta, monocromatico, che si spostava in frequenza come ci si aspetterebbe da un pianeta in orbita. Dopo mesi di analisi entusiastica, fu classificato come interferenza di radiofrequenza terrestre. La ricerca continua.</p>
+                <div class="m-specs-label">Portata del programma</div>
+                <div class="m-specs">
+                    <div class="m-spec"><div class="m-spec-val">$100M</div><div class="m-spec-key">Finanziamento totale</div></div>
+                    <div class="m-spec"><div class="m-spec-val">1M</div><div class="m-spec-key">Stelle analizzate</div></div>
+                    <div class="m-spec"><div class="m-spec-val">100</div><div class="m-spec-key">Galassie vicine</div></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- OUMUAMUA -->
+<div class="modal fade" id="modal-oumuamua" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+        <div class="modal-content">
+            <div class="m-header" style="padding-top:2.5rem">
+                <div class="m-header-left">
+                    <div class="m-eyebrow">SETI · Oggetti misteriosi</div>
+                    <div class="m-title">'Oumuamua</div>
+                    <div class="m-agency">Ottobre 2017 · Primo oggetto interstellare · Pan-STARRS</div>
+                </div>
+                <button class="m-close" data-bs-dismiss="modal">✕</button>
+            </div>
+            <div class="m-body">
+                <p class="m-desc">'Oumuamua (hawaiano: "messaggero da lontano") fu il primo oggetto di origine interstellare confermato nel sistema solare, scoperto dal telescopio Pan-STARRS nel 2017. La sua traiettoria iperbolica ne confermava l'origine extrasolari. Ma le anomalie erano desconcertanti: forma allungata con rapporto 10:1 mai visto in asteroidi o comete, accelerazione non gravitazionale non spiegabile da degassamento (non aveva chioma o coda), nessuna emissione radio o artificiale. Avi Loeb di Harvard suggerì che potesse essere una vela solare artificiale, dismessa o alla deriva. La comunità scientifica mainstream propende per spiegazioni naturali — un iceberg di azoto, un frammento di pianeta — ma la discussione è ancora aperta.</p>
+                <div class="m-specs-label">Anomalie principali</div>
+                <div class="m-specs">
+                    <div class="m-spec"><div class="m-spec-val">10:1</div><div class="m-spec-key">Rapporto forma</div></div>
+                    <div class="m-spec"><div class="m-spec-val">Sì</div><div class="m-spec-key">Accelerazione anomala</div></div>
+                    <div class="m-spec"><div class="m-spec-val">No</div><div class="m-spec-key">Emissione gas</div></div>
+                    <div class="m-spec"><div class="m-spec-val">26 km/s</div><div class="m-spec-key">Velocità all'infinito</div></div>
+                    <div class="m-spec"><div class="m-spec-val">Avi Loeb</div><div class="m-spec-key">Ipotesi artificiale</div></div>
+                    <div class="m-spec"><div class="m-spec-val">Ignota</div><div class="m-spec-key">Stella d'origine</div></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+// ── SCROLL PROGRESS BAR ──
+window.addEventListener('scroll', () => {
+    const scrollTop = window.scrollY;
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    const pct = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+    document.getElementById('readProgress').style.width = pct + '%';
+});
+
+// ── NAV SCROLL EFFECT ──
+window.addEventListener('scroll', () => {
+    const nav = document.getElementById('mainNav');
+    nav.classList.toggle('scrolled', window.scrollY > 80);
+});
+
+// ── REVEAL ON SCROLL ──
+const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            revealObserver.unobserve(entry.target);
+        }
+    });
+}, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+// ── ANIMATED COUNTERS ──
+function animateCounter(el, target, suffix, duration) {
+    const isFloat = target % 1 !== 0;
+    let start = null;
+    const step = (timestamp) => {
+        if (!start) start = timestamp;
+        const progress = Math.min((timestamp - start) / duration, 1);
+        const eased = 1 - Math.pow(1 - progress, 3);
+        const current = eased * target;
+        el.textContent = isFloat ? current.toFixed(1) + suffix : Math.floor(current).toLocaleString('it-IT') + suffix;
+        if (progress < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+}
+
+const counterObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            const el = entry.target;
+            const val = parseFloat(el.dataset.count);
+            const suffix = el.dataset.suffix || '';
+            animateCounter(el, val, suffix, 1800);
+            counterObserver.unobserve(el);
+        }
+    });
+}, { threshold: 0.5 });
+
+document.querySelectorAll('[data-count]').forEach(el => counterObserver.observe(el));
+
+// ── SMOOTH ANCHOR SCROLL ──
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+        const target = document.querySelector(a.getAttribute('href'));
+        if (target) {
+            e.preventDefault();
+            const offset = 80;
+            window.scrollTo({ top: target.getBoundingClientRect().top + window.scrollY - offset, behavior: 'smooth' });
+        }
+    });
+});
+
+// ── STAR FIELD CANVAS in HERO ──
+(function () {
+    const canvas = document.createElement('canvas');
+    canvas.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1;opacity:0.5';
+    document.querySelector('.hero').appendChild(canvas);
+    const ctx = canvas.getContext('2d');
+    let stars = [];
+
+    function resize() {
+        canvas.width = canvas.offsetWidth;
+        canvas.height = canvas.offsetHeight;
+        stars = Array.from({ length: 200 }, () => ({
+            x: Math.random() * canvas.width,
+            y: Math.random() * canvas.height,
+            r: Math.random() * 1.4,
+            a: Math.random(),
+            speed: 0.003 + Math.random() * 0.006
+        }));
+    }
+
+    function draw(t) {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        stars.forEach(s => {
+            s.a = 0.3 + 0.7 * (0.5 + 0.5 * Math.sin(t * s.speed + s.x));
+            ctx.beginPath();
+            ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+            ctx.fillStyle = `rgba(233,213,255,${s.a})`;
+            ctx.fill();
+        });
+        requestAnimationFrame(draw);
+    }
+
+    window.addEventListener('resize', resize);
+    resize();
+    requestAnimationFrame(draw);
+})();
+</script>
+</body>
+</html>

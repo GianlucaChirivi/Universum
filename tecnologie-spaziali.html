@@ -1,0 +1,3660 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Universum — Tecnologie Spaziali</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Space+Grotesk:wght@300;400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="tec.css">
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Bangers&display=swap" rel="stylesheet" />
+
+<link rel="stylesheet" href="footer.css">
+<link rel="stylesheet" href="sfondo.css" />
+<link rel="stylesheet" href="animation.css">
+<link rel="stylesheet" href="crediti.css">
+<link rel="stylesheet" href="nav.css" />
+  <link rel="shortcut icon" href="immagini/universum.png" type="image/x-icon" />
+
+<link rel="stylesheet" href="pian.css">
+</head>
+<body>
+<style>body.modal-open {
+  overflow: hidden;
+}</style>
+<div class="scanlines"></div>
+
+<!-- NAV -->
+  <header>
+    <nav class="navbar navbar-dark fixed-top" style="background-color: #070010">
+      <div class="container-fluid">
+        <p class="logo bangers-regular" style="margin:0">
+          <a href="index.html" class="text-purple">
+            <img src="immagini/universum.png" alt="torna alla home" width="70px" height="70px" />
+            Universum
+          </a>
+        </p>
+        <button class="navbar-toggler" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasDarkNavbar"
+          aria-controls="offcanvasDarkNavbar" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="offcanvas offcanvas-end text-bg-dark" tabindex="-1" id="offcanvasDarkNavbar"
+          aria-labelledby="offcanvasDarkNavbarLabel">
+          <div class="offcanvas-header" style="background-color:#070010">
+            <h5 class="offcanvas-title" id="offcanvasDarkNavbarLabel">
+              <p class="logo bangers-regular" style="background-color:#070010; margin:0">
+                <a href="index.html" class="text-purple">
+                  <img src="immagini/universum.png" alt="torna alla home" width="70px" height="70px" />
+                  Universum
+                </a>
+              </p>
+            </h5>
+            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas"
+              aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body" style="background-color:#070010; overflow-x:hidden">
+            <ul class="navbar-nav justify-content-end flex-grow-1 pe-3">
+              <li class="nav-item"><a class="nav-link active text-purple link" href="index.html"><strong>Home
+                    <span class="exclamation"></span></strong></a></li>
+              <li class="nav-item dropdown">
+                <a class="nav-link dropdown-toggle text-purple link" href="esplorazioni-spaziali.html"
+                  role="button" data-bs-toggle="dropdown"><strong>Esplorazione spaziale<span
+                      class="exclamation"></span></strong></a>
+                <ul class="dropdown-menu dropdown-menu-dark">
+                  <li><a class="dropdown-item text-purple"
+                      href="esplorazioni-spaziali.html#miss-storiche"><strong>Missioni storiche</strong></a></li>
+                  <li><a class="dropdown-item text-purple"
+                      href="esplorazioni-spaziali.html#miss-attuali"><strong>Missioni attuali</strong></a></li>
+                  <li><a class="dropdown-item text-purple"
+                      href="esplorazioni-spaziali.html#prog-futuri"><strong>Progetti futuri</strong></a></li>
+                </ul>
+              </li>
+              <li class="nav-item dropdown">
+                <a class="nav-link dropdown-toggle text-purple link" href="#" role="button"
+                  data-bs-toggle="dropdown"><strong>Astronomia & Universo<span class="exclamation"></span></strong></a>
+                <ul class="dropdown-menu dropdown-menu-dark">
+                  <li><a class="dropdown-item text-purple" href="astromia-universo.html#stelle"><strong>Stelle e
+                        galassie</strong></a></li>
+                  <li><a class="dropdown-item text-purple" href="astromia-universo.html#origine"><strong>Origine
+                        dell'Universo</strong></a></li>
+                  <li><a class="dropdown-item text-purple" href="astromia-universo.html#cosmo"><strong>Fenomeni
+                        cosmici</strong></a></li>
+                </ul>
+              </li>
+              <li class="nav-item dropdown">
+                <a class="nav-link dropdown-toggle text-purple link" href="#" role="button"
+                  data-bs-toggle="dropdown"><strong>Pianeti & corpi celesti<span
+                      class="exclamation"></span></strong></a>
+                <ul class="dropdown-menu dropdown-menu-dark">
+                  <li><a class="dropdown-item text-purple" href="pianeti-corpi-celesti.html#pianeti"><strong>Pianeti del
+                        Sistema Solare</strong></a></li>
+                  <li><a class="dropdown-item text-purple" href="pianeti-corpi-celesti.html#corpi"><strong>Corpi
+                        minori</strong></a></li>
+                  <li><a class="dropdown-item text-purple" href="pianeti-corpi-celesti.html#luna"><strong>Lune e
+                        satelliti (naturali)</strong></a></li>
+                  <li><a class="dropdown-item text-purple" href="pianeti-corpi-celesti.html#extrasolari"><strong>Pianeti
+                        extrasolari</strong></a></li>
+                </ul>
+              </li>
+              <li class="nav-item dropdown">
+                <a class="nav-link dropdown-toggle text-purple link" href="#" role="button"
+                  data-bs-toggle="dropdown"><strong>Tecnologie spaziali<span class="exclamation"></span></strong></a>
+                <ul class="dropdown-menu dropdown-menu-dark">
+                  <li><a class="dropdown-item text-purple" href="tecnologie-spaziali.html#razzi"><strong>Razzi e veicoli
+                        spaziali</strong></a></li>
+                  <li><a class="dropdown-item text-purple" href="tecnologie-spaziali.html#satelliti"><strong>Satelliti
+                        (artificiali)</strong></a></li>
+                  <li><a class="dropdown-item text-purple" href="tecnologie-spaziali.html#spaziali"><strong>Stazioni
+                        spaziali</strong></a></li>
+                  <li><a class="dropdown-item text-purple" href="tecnologie-spaziali.html#strumenti"><strong>Strumenti
+                        scientifici</strong></a></li>
+                </ul>
+              </li>
+              <li class="nav-item"><a class="nav-link text-purple link"
+                  href="vita-universo.html"><strong>Vita nell'universo<span class="exclamation"></span></strong></a>
+              </li>
+             
+            </ul>
+          </div>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-bg">
+    <img src="https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?w=1800&q=80" alt="Universo">
+  </div>
+  <div class="hero-gradient"></div>
+  <div class="star-field" id="starField"></div>
+  <div class="hero-inner reveal">
+    <div class="hero-tag">Tecnologie Spaziali — 2025/2026</div>
+    <h1 class="hero-title">
+      <span class="line1">OLTRE</span>
+      <span class="line2">L'ORIZZONTE</span>
+    </h1>
+    <p class="hero-desc">Razzi, satelliti, stazioni orbitali e strumenti scientifici: un viaggio attraverso le tecnologie che ridefiniscono la nostra comprensione dell'universo.</p>
+    <div class="hero-actions">
+      <a href="#razzi" class="btn-space">Esplora ↓</a>
+      <a href="#strumenti" class="btn-outline">Strumenti scientifici</a>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <div class="scroll-line"></div>
+    SCROLL
+  </div>
+</div>
+
+<!-- TICKER -->
+<div class="ticker">
+  <div class="ticker-track">
+    <div class="ticker-item"><div class="ticker-dot"></div><strong>Starship IFT-9</strong> — Atterra con successo entrambi gli stadi</div>
+    <div class="ticker-item"><div class="ticker-dot"></div><strong>ISS</strong> — 25 anni di presenza umana continua</div>
+    <div class="ticker-item"><div class="ticker-dot"></div><strong>Webb Telescope</strong> — Osservata galassia a 13,4 miliardi anni luce</div>
+    <div class="ticker-item"><div class="ticker-dot"></div><strong>Artemis III</strong> — Ritorno lunare previsto 2026</div>
+    <div class="ticker-item"><div class="ticker-dot"></div><strong>Starlink</strong> — Oltre 6.500 satelliti attivi in orbita</div>
+    <div class="ticker-item"><div class="ticker-dot"></div><strong>Blue Origin New Glenn</strong> — Entrato in servizio commerciale</div>
+    <div class="ticker-item"><div class="ticker-dot"></div><strong>JUICE ESA</strong> — In rotta verso Giove 2031</div>
+    <div class="ticker-item"><div class="ticker-dot"></div><strong>Tiangong</strong> — Completato modulo Mengtian</div>
+    <div class="ticker-item"><div class="ticker-dot"></div><!--dupe-->
+    <div class="ticker-item"><div class="ticker-dot"></div><strong>Starship IFT-9</strong> — Atterra con successo entrambi gli stadi</div>
+    <div class="ticker-item"><div class="ticker-dot"></div><strong>ISS</strong> — 25 anni di presenza umana continua</div>
+    <div class="ticker-item"><div class="ticker-dot"></div><strong>Webb Telescope</strong> — Osservata galassia a 13,4 miliardi anni luce</div>
+    <div class="ticker-item"><div class="ticker-dot"></div><strong>Artemis III</strong> — Ritorno lunare previsto 2026</div>
+    <div class="ticker-item"><div class="ticker-dot"></div><strong>Starlink</strong> — Oltre 6.500 satelliti attivi in orbita</div>
+    <div class="ticker-item"><div class="ticker-dot"></div><strong>Blue Origin New Glenn</strong> — Entrato in servizio commerciale</div>
+    <div class="ticker-item"><div class="ticker-dot"></div><strong>JUICE ESA</strong> — In rotta verso Giove 2031</div>
+    <div class="ticker-item"><div class="ticker-dot"></div><strong>Tiangong</strong> — Completato modulo Mengtian</div>
+  </div>
+</div>
+
+<!-- STATS -->
+<div class="stats-bar">
+  <div class="stat-cell reveal">
+    <div class="stat-num">6.500<span class="stat-unit">+</span></div>
+    <div class="stat-lbl">Satelliti attivi</div>
+    <div class="stat-sub">In orbita terrestre bassa</div>
+  </div>
+  <div class="stat-cell reveal reveal-delay-1">
+    <div class="stat-num">84<span class="stat-unit">%</span></div>
+    <div class="stat-lbl">Quota lanci SpaceX</div>
+    <div class="stat-sub">Del mercato USA 2024</div>
+  </div>
+  <div class="stat-cell reveal reveal-delay-2">
+    <div class="stat-num">25<span class="stat-unit">aa</span></div>
+    <div class="stat-lbl">ISS nello spazio</div>
+    <div class="stat-sub">Presenza umana continua</div>
+  </div>
+  <div class="stat-cell reveal reveal-delay-3">
+    <div class="stat-num">13.4B</div>
+    <div class="stat-lbl">Anni luce — Webb</div>
+    <div class="stat-sub">Galassia più distante osservata</div>
+  </div>
+  <div class="stat-cell reveal">
+    <div class="stat-num">$16B</div>
+    <div class="stat-lbl">Revenue SpaceX 2025</div>
+    <div class="stat-sub">Stimati, include Starlink</div>
+  </div>
+</div>
+
+<!-- RAZZI -->
+<section class="section" id="razzi">
+  <div class="section-header reveal">
+    <div class="section-eyebrow"><span class="num">01 /</span> Razzi & Veicoli Spaziali</div>
+    <h2 class="stitle">VETTORI<br>DI DOMANI</h2>
+    <p class="section-lead">I sistemi di lancio moderni rivoluzionano l'accesso allo spazio. Razzi riutilizzabili, propellenti criogenici e architetture inedite abbattono costi e aprono nuove frontiere.</p>
+  </div>
+  <div class="rockets-layout">
+
+
+    <!-- STARSHIP FEATURED -->
+    <div class="rc featured" data-bs-toggle="modal" data-bs-target="#modal-starship" style="cursor:pointer">
+      <div>
+        <div class="rc-bar"></div>
+        <img class="rc-image" src="https://images.unsplash.com/photo-1517976547714-720226b864c1?w=900&q=80" alt="Starship">
+      </div>
+      <div class="rc-body">
+        <div class="rc-eyebrow"><div class="rc-status active"></div>Operativo · SpaceX</div>
+        <div class="rc-name">Starship</div>
+        <div class="rc-maker">SpaceX · Boca Chica, Texas · USA</div>
+        <p class="rc-desc">Il sistema di lancio più potente mai costruito dall'umanità. Completamente riutilizzabile — sia il booster Super Heavy che la navicella Starship tornano sulla Terra. Con una capacità di carico superiore a 150 tonnellate in orbita bassa, è progettato per inviare equipaggi su Luna e Marte. Il volo integrato 9 ha visto per la prima volta l'atterraggio di entrambi gli stadi.</p>
+        <div class="rc-specs">
+          <span class="rc-spec">120 m altezza</span>
+          <span class="rc-spec">150 t LEO</span>
+          <span class="rc-spec">33 motori Raptor</span>
+          <span class="rc-spec">Metano / LOX</span>
+          <span class="rc-spec">Completamente riusabile</span>
+        </div>
+        <button class="rc-more">Scheda completa</button>
+      </div>
+    </div>
+
+    <div class="rc" data-bs-toggle="modal" data-bs-target="#modal-ariane6" style="cursor:pointer">
+      <div class="rc-bar blue"></div>
+      <img class="rc-image" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSXBQDu4X5SAP9Yug9hk3wXzg4C5JNklgKa4i98tI3fuP_Ak_aAWMi-mawduaXslj00aK5kl3uwt4AX071MiqUj0sfJu0qPHa934JfbfYEB&s=10" alt="Ariane 6">
+      <div class="rc-body">
+        <div class="rc-eyebrow"><div class="rc-status active"></div>Operativo · ESA</div>
+        <div class="rc-name">Ariane 6</div>
+        <div class="rc-maker">ArianeGroup · Kourou, Guiana Francese</div>
+        <p class="rc-desc">Nuovo vettore pesante europeo, successore di Ariane 5. Garantisce l'autonomia di accesso spaziale dell'Europa con configurazioni modulari a 2 o 4 booster solidi.</p>
+        <div class="rc-specs"><span class="rc-spec">62 m</span><span class="rc-spec">21 t LEO</span><span class="rc-spec">Vulcain 2.1</span></div>
+        <button class="rc-more">Scheda completa</button>
+      </div>
+    </div>
+
+    <div class="rc" data-bs-toggle="modal" data-bs-target="#modal-newglenn" style="cursor:pointer">
+      <div class="rc-bar green"></div>
+      <img class="rc-image" src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wCEAAkGBwgHBgkIBwgKCgkLDRYPDQwMDRsUFRAWIB0iIiAdHx8kKDQsJCYxJx8fLT0tMTU3Ojo6Iys/RD84QzQ5OjcBCgoKDQwNGg8PGjclHyU3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3N//AABEIAFwAXAMBIgACEQEDEQH/xAAbAAACAgMBAAAAAAAAAAAAAAAAAQIEAwYHBf/EADIQAAEEAQQAAwYFBAMAAAAAAAEAAgMRBAUSITETQVEGFCJhkbEHMoHB8CNCctFSYnH/xAAYAQEBAQEBAAAAAAAAAAAAAAAAAQIDBP/EACARAQEAAgEDBQAAAAAAAAAAAAABAhESITFCAwQiQXH/2gAMAwEAAhEDEQA/AOH0ik0IFSKTQgVJ0mhUKgigmhAqCKCaEEaRQUkIEhCFAJoQgE0kwqCk6+FNTr+mP8j+y1xTbFSCFNRKmlRQhCgSaSagEKbo3ta1zmkNcLBPmoqgHakohSCsEmiyt1GlQH8KDqAx4/eRrex0+wb9ng/l3d7b5r1Wls7XS49jvwMlJO1zdZBbYredoHHrxf0XbHKYybc7LezmjhSgVN55UCueXduIlKkz2hYUgpsYd43NPaTwGuoKzgG5PDdW157PkfIpB7+Di+JLixOG9oNh3m0eix+1elStyvHgie5paA4Adfy1Xwsudro4GPMZB+J7fstpypxh6b4kklv2FxBNrruWMfbnbmuY4tc0tI7BFEJLNkzS5eQ6aU7pJCLoVfkrefomdg44yJommAgf1GOsC+K9Vzjag08rqJkEH4CMZJACMjOLmPJ6Ik7Hr0R5ef68tC23Pklf+HGmRTE+FFkvdAQBy5zn7mnnyDbuv7vkvP7nl8JL5R09Kb3+NUceVEqUjNmz/swO+qgvRtzIpJlCgStYPwyhzjtYO76VUBZY31wQCOeCoPfbH4kjZQ74K7P93z/notmlxIMvAjGY1j29sB6tc/hnla5lFxrgAfZerl6hlvxTHkytBIAbGB+UD9/9LW00tuxcTFyW5GG+NjAwhx38joL2/aDGztS0RrsCQeC4tbO17eXdbaIHqB/LWo6RhRZk5Y95Y3tz7oAfMrdM1jhowx8WaE4haBJJG/4uK6PlXazc5Esu9RzZeo/LlGie6e9ObEdrhB2HEG7+XdrIPZzOyI8iXTIn5kGMLlkYANvF8C7PAvgLJomgZutSwmCEjFYQZsl9CNjRW42eyBfAsrOWstN8uG3jzfnodAAfRYyt+9rdN0HC0xuLp0PiZPiHw8o7t0g4sk0Bx/xrixR7vRZInx8uaa9fJal2xjlMmJJSKSNAJgpKVIMsM3hU4NtwPHyRLKZCS4/NYvNNBnijlczgOLR36UrgI0/Ihkk3PaaeYug8eYPy4IXtaFkOxdDmLGRv94AieHtvaN1230PFWPJeBrMjnahktJ+EP4bd0s76jq3sx7V6NHjPPgMxsDHhLjsbvIcexyL3Wf1Wv5ftNDp8UuJguLYiwDHYWkM2DgEc98ELStPzJYYJI20WSObvabo119yoak9zXwsDnbPAje1hJIbuaHED0FkrHHqzPSx3uvVi1WPKzwzUi6RlE77Fl1cfale1DS3ZmjQ5uFEfd5y4N46LXUQtZmk8ORrQxpHhMdz6loP7q1ga1l4ePLBFsMT+drgab/5ymUy8VywneKL8WZrw3w3klrnAAWdrbs/pR+irntXJc2V3bWWRRNfoqhPK6Qf/2Q==" alt="New Glenn">
+      <div class="rc-body">
+        <div class="rc-eyebrow"><div class="rc-status active"></div>Operativo · Blue Origin</div>
+        <div class="rc-name">New Glenn</div>
+        <div class="rc-maker">Blue Origin · Cape Canaveral, USA</div>
+        <p class="rc-desc">Razzo pesante di Blue Origin con primo stadio riutilizzabile. Motori BE-4 a metano. Primo lancio commerciale nel 2025, competitore diretto del Falcon 9.</p>
+        <div class="rc-specs"><span class="rc-spec">98 m</span><span class="rc-spec">45 t LEO</span><span class="rc-spec">BE-4 LNG</span></div>
+        <button class="rc-more">Scheda completa</button>
+      </div>
+    </div>
+
+    <div class="rc" data-bs-toggle="modal" data-bs-target="#modal-sls" style="cursor:pointer">
+      <div class="rc-bar purple"></div>
+      <img class="rc-image" src="https://images.pexels.com/photos/2159/flight-sky-earth-space.jpg?w=600&q=70" alt="SLS">
+      <div class="rc-body">
+        <div class="rc-eyebrow"><div class="rc-status active"></div>Operativo · NASA</div>
+        <div class="rc-name">SLS Block 1B</div>
+        <div class="rc-maker">NASA · Kennedy Space Center, USA</div>
+        <p class="rc-desc">Space Launch System, il super-vettore NASA per Artemis. Riporterà astronauti sulla Luna per la prima volta dal 1972. Il più potente razzo NASA mai operativo.</p>
+        <div class="rc-specs"><span class="rc-spec">111 m</span><span class="rc-spec">38 t TLI</span><span class="rc-spec">Artemis</span></div>
+        <button class="rc-more">Scheda completa</button>
+      </div>
+    </div>
+
+    <div class="rc" data-bs-toggle="modal" data-bs-target="#modal-longmarch9" style="cursor:pointer">
+      <div class="rc-bar red"></div>
+      <img class="rc-image" src="https://images.unsplash.com/photo-1545156521-77bd85671d30?w=600&q=70" alt="Long March 9">
+      <div class="rc-body">
+        <div class="rc-eyebrow"><div class="rc-status dev"></div>In sviluppo · CNSA</div>
+        <div class="rc-name">Long March 9</div>
+        <div class="rc-maker">CNSA · Wenchang, Cina</div>
+        <p class="rc-desc">Super-vettore cinese per missioni lunari e marziane con equipaggio. Renderà la Cina la seconda nazione capace di inviare umani oltre l'orbita terrestre.</p>
+        <div class="rc-specs"><span class="rc-spec">114 m</span><span class="rc-spec">140 t LEO</span><span class="rc-spec">2030+</span></div>
+        <button class="rc-more">Scheda completa</button>
+      </div>
+    </div>
+
+    <div class="rc" data-bs-toggle="modal" data-bs-target="#modal-neutron" style="cursor:pointer">
+      <div class="rc-bar gold"></div>
+      <img class="rc-image" src="https://images.unsplash.com/photo-1516849677043-ef67c9557e16?w=600&q=70" alt="Neutron">
+      <div class="rc-body">
+        <div class="rc-eyebrow"><div class="rc-status dev"></div>In sviluppo · Rocket Lab</div>
+        <div class="rc-name">Neutron</div>
+        <div class="rc-maker">Rocket Lab · Wallops Island, USA</div>
+        <p class="rc-desc">Il nuovo razzo medio-pesante riutilizzabile di Rocket Lab, competitore del Falcon 9. Primo volo previsto fine 2026 dopo il ritardo dal tank failure di gennaio.</p>
+        <div class="rc-specs"><span class="rc-spec">40 m</span><span class="rc-spec">13 t LEO</span><span class="rc-spec">Q4 2026</span></div>
+        <button class="rc-more">Scheda completa</button>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- SATELLITI -->
+<div class="sat-section-bg" id="satelliti">
+  <div class="sat-section-inner">
+    <div class="section-header reveal">
+      <div class="section-eyebrow"><span class="num">02 /</span> Satelliti Artificiali</div>
+      <h2 class="stitle">OCCHI<br>SULL'ORBITA</h2>
+      <p class="section-lead">Oltre 6.500 satelliti artificiali presidiano la Terra svolgendo funzioni cruciali. Telecomunicazioni, osservazione, navigazione, meteorologia e ricerca scientifica.</p>
+    </div>
+    <div class="sat-grid">
+      <div class="sat-card reveal" data-bs-toggle="modal" data-bs-target="#modal-starlink" style="cursor:pointer">
+        <img class="sat-img" src="https://images.unsplash.com/photo-1562408590-e32931084e23?w=600&q=70" alt="Starlink">
+        <div class="sat-body">
+          <div class="sat-type">Telecomunicazioni · LEO</div>
+          <div class="sat-name">Starlink</div>
+          <p class="sat-desc">La mega-costellazione di SpaceX con oltre 6.500 satelliti in orbita bassa. Fornisce internet a banda larga globale con latenza &lt;40ms, raggiungendo aree remote in tutto il mondo. Amazon Project Kuiper è il principale concorrente emergente.</p>
+          <div class="sat-meta"><div class="sat-alt">540–570 km · LEO</div><button class="sat-more-btn">Dettagli →</button></div>
+        </div>
+      </div>
+      <div class="sat-card reveal reveal-delay-1" data-bs-toggle="modal" data-bs-target="#modal-webb" style="cursor:pointer">
+        <img class="sat-img" src="https://images.unsplash.com/photo-1444703686981-a3abbc4d4fe3?w=600&q=70" alt="Webb">
+        <div class="sat-body">
+          <div class="sat-type">Astronomia · L2</div>
+          <div class="sat-name">James Webb</div>
+          <p class="sat-desc">Il più potente osservatorio spaziale mai costruito. Osserva nell'infrarosso con specchio da 6,5 m al punto di Lagrange L2, a 1,5 milioni di km dalla Terra. Ha già fotografato galassie a 13,4 miliardi di anni luce.</p>
+          <div class="sat-meta"><div class="sat-alt">1,5M km · L2</div><button class="sat-more-btn">Dettagli →</button></div>
+        </div>
+      </div>
+      <div class="sat-card reveal reveal-delay-2" data-bs-toggle="modal" data-bs-target="#modal-galileo" style="cursor:pointer">
+        <img class="sat-img" src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=600&q=70" alt="Galileo">
+        <div class="sat-body">
+          <div class="sat-type">Navigazione · MEO</div>
+          <div class="sat-name">Galileo</div>
+          <p class="sat-desc">Il sistema europeo di navigazione satellitare con 30 satelliti in orbita media. Precisione submillimetrica per uso professionale. Alternativa europea al GPS americano, al GLONASS russo e al BeiDou cinese.</p>
+          <div class="sat-meta"><div class="sat-alt">23.222 km · MEO</div><button class="sat-more-btn">Dettagli →</button></div>
+        </div>
+      </div>
+      <div class="sat-card reveal" data-bs-toggle="modal" data-bs-target="#modal-sentinel" style="cursor:pointer">
+        <img class="sat-img" src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wCEAAkGBwgHBgkIBwgKCgkLDRYPDQwMDRsUFRAWIB0iIiAdHx8kKDQsJCYxJx8fLT0tMTU3Ojo6Iys/RD84QzQ5OjcBCgoKDQwNGg8PGjclHyU3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3N//AABEIAFwAXAMBIgACEQEDEQH/xAAbAAACAwEBAQAAAAAAAAAAAAABAgAFBgQHA//EADIQAAEEAQEFBgUDBQAAAAAAAAEAAgMRBCEFEjFBUQYTInGBoTJCYZHRFGLxFiQ0UsH/xAAYAQADAQEAAAAAAAAAAAAAAAAAAQQDAv/EACERAAICAwABBQEAAAAAAAAAAAABAhEDBDESIUFRcZEi/9oADAMBAAIRAxEAPwDxdRBFbiCilRTAYFFKiCgQVFLUTAiiiiAIooogD4opUVmMYK82P2YzdpbxcW4zGsL7kGp9OXquLYOG7O2rjx0DG17XyWflBF/hemTwujga64poo9WxA7tD911fEfXhVcVFt7TxNRj0r19dZLbMBL2aymRF8c0Mr7oMbYsdbKqsnHlxpO7naGvq6Dg73BK2nax7ocDHhZUM+RI400AHda0WLHCy8aft14rEysLWsdRAdfLp/K11ss8iuRxnxwg6ihEwSqBVkwyilqJgRRRRAHOiltELIZ3bKlZDkOdIfCWUefzBXbNrOaWuxs1zHNcD8ZZ7mlmYpHxSNkie5j2m2uaaIK1rRh5mxzNkNYczum92AXkvPAlxJrh/PELOafxZrj+6ObOjnyNowZGYJJhIxgDi75g1u97m+SrcvHyHYZyXWYQ6ySQBrp4b+L0tXu5Fn4zYXRvilkcwODSaFabwsaXqSAeQWgmyHzyF8tA01nhFBtABvpQAS1cbm65R1sNRV9s8xBRW82jgbOfBNPk4kVsaXOLRumwOoo6qq/paJ+OxzMmRkm6C7eaHDUeiteKSJvJMzKIKtM3s/nYjHyERSRsFucx9UOutKumgnx6/UQyRXw7xhbf3XDTXR2KogCigDlRS2isToYFbbY8zsfZcMe0XOlxHwh0UMZbvX5/KPP7LEKxwNoNgb3UjPD/sCk4xlXkOMnHhr8EZW0HR5P6LGhixg8vdAzd3tNL1rS+PP6ldjdDprpXmPys1BtRsbWOZJUYLy4CrdQBoc/TyXzb2olbKf7dro7sC6I/57LXWlHG5J/oZv6UaNDtK347IAQTO9rBfAt4n2BXW0jSga5eXSln4u0GFkZMLpS+ENDj423TjXAj1+6ucfJhyW3DLG8c+7cDR6qyMlJ2idpoXaRL4YsdhG9kStjF9Lsj7BWNhw+GwQSAefUKtcO+2nCHDwQxue6xwcfCPa1Yczejrs/Q8imusCh7TYWz8fZr5mYsTZi5ojcwbuh56evFY9aftrkf42N9XSEdDw/KzCnyV5ehpHhyohKipDsZRBFMAhFKiCmIZM1xabaSD1BpIiugLDE2vnYshkjyHOcQAe88VgcOKt8XtY9tDKxWu0omJ1WPI/lZhFdxnJe4qRY7bzm7RzzOze3AxrW73Gh191wpUUm79RnKigosBhRQRCYBRSpgmAUUqITEMogimAUUAomB//9k=" alt="Sentinel">
+        <div class="sat-body">
+          <div class="sat-type">Osservazione · SSO</div>
+          <div class="sat-name">Sentinel-2</div>
+          <p class="sat-desc">Coppia di satelliti ESA del programma Copernicus per monitoraggio ambientale, gestione disastri naturali e analisi del territorio. Immagini multispettrali ogni 5 giorni su tutta la Terra.</p>
+          <div class="sat-meta"><div class="sat-alt">786 km · SSO</div><button class="sat-more-btn">Dettagli →</button></div>
+        </div>
+      </div>
+      <div class="sat-card reveal reveal-delay-1" data-bs-toggle="modal" data-bs-target="#modal-hubble" style="cursor:pointer">
+        <img class="sat-img" src="https://images.unsplash.com/photo-1502134249126-9f3755a50d78?w=600&q=70" alt="Hubble">
+        <div class="sat-body">
+          <div class="sat-type">Astronomia · LEO</div>
+          <div class="sat-name">Hubble</div>
+          <p class="sat-desc">In orbita dal 1990, ha rivoluzionato l'astronomia moderna. Nonostante l'età, continua a operare in modalità ridotta. Il suo successore Webb osserva dove Hubble non può arrivare: l'infrarosso profondo.</p>
+          <div class="sat-meta"><div class="sat-alt">540 km · LEO</div><button class="sat-more-btn">Dettagli →</button></div>
+        </div>
+      </div>
+      <div class="sat-card reveal reveal-delay-2" data-bs-toggle="modal" data-bs-target="#modal-cosmo" style="cursor:pointer">
+        <img class="sat-img" src="https://images.unsplash.com/photo-1446776877081-d282a0f896e2?w=600&q=70" alt="COSMO-SkyMed">
+        <div class="sat-body">
+          <div class="sat-type">Radar SAR · SSO</div>
+          <div class="sat-name">COSMO-SkyMed</div>
+          <p class="sat-desc">Costellazione italiana di 4 satelliti SAR di seconda generazione. Risoluzione fino a 40 cm anche attraverso nuvole e di notte. Uso civile per emergenze e militare per sicurezza nazionale. Gestito da ASI e Difesa Italiana.</p>
+          <div class="sat-meta"><div class="sat-alt">619 km · SSO</div><button class="sat-more-btn">Dettagli →</button></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- STAZIONI -->
+<div class="iss-feature" id="spaziali">
+  <div class="iss-img-side">
+    <img src="https://images.unsplash.com/photo-1446941611757-91d2c3bd3d45?w=900&q=80" alt="ISS Earth">
+    <div class="iss-img-overlay"></div>
+    <div class="iss-data">
+      <div class="iss-data-item"><strong>408</strong> Km quota orbita</div>
+      <div class="iss-data-item"><strong>27.600</strong> Km/h velocità orbitale</div>
+      <div class="iss-data-item"><strong>16</strong> Orbite al giorno</div>
+      <div class="iss-data-item"><strong>7</strong> Persone a bordo</div>
+    </div>
+  </div>
+  <div class="iss-info">
+    <div class="section-eyebrow"><span class="num">03 /</span> Stazioni Spaziali</div>
+    <h2 class="stitle">AVAMPOSTI<br>NELL'UNIVERSO</h2>
+    <p class="section-lead">Laboratori orbitanti dove la scienza avviene in condizioni impossibili sulla Terra: microgravità, vuoto, radiazioni cosmiche.</p>
+    <div class="stations-list">
+      <div class="station-item reveal" data-bs-toggle="modal" data-bs-target="#modal-iss" style="cursor:pointer">
+        <div class="si-num">01</div>
+        <div>
+          <div class="si-name">ISS — Stazione Spaziale Internazionale</div>
+          <p class="si-desc">In orbita dal 1998, frutto di collaborazione tra NASA, ESA, Roscosmos, JAXA e CSA. Nel 2025 ha celebrato 25 anni di presenza umana continua. Dismissione prevista entro il 2030, sostituita da stazioni commerciali.</p>
+        </div>
+        <span class="si-badge active">Operativa</span>
+      </div>
+      <div class="station-item reveal reveal-delay-1" data-bs-toggle="modal" data-bs-target="#modal-tiangong" style="cursor:pointer">
+        <div class="si-num">02</div>
+        <div>
+          <div class="si-name">Tiangong — Stazione Spaziale Cinese</div>
+          <p class="si-desc">Completata nel 2022 con moduli Tianhe, Wentian e Mengtian. Ospita 3 taikonauti in rotazione. Simbolo dell'autonomia spaziale cinese, indipendente dall'ISS dopo l'esclusione della Cina dal programma.</p>
+        </div>
+        <span class="si-badge active">Operativa</span>
+      </div>
+      <div class="station-item reveal reveal-delay-2" data-bs-toggle="modal" data-bs-target="#modal-axiom" style="cursor:pointer">
+        <div class="si-num">03</div>
+        <div>
+          <div class="si-name">Axiom Station — Prima Commerciale</div>
+          <p class="si-desc">Sviluppata da Axiom Space con supporto NASA. I primi moduli si agganceranno all'ISS entro il 2026, poi si separeranno per formare una stazione autonoma dopo il 2030. Primo hotel spaziale commerciale.</p>
+        </div>
+        <span class="si-badge dev">In costruzione</span>
+      </div>
+      <div class="station-item reveal reveal-delay-3" data-bs-toggle="modal" data-bs-target="#modal-gateway" style="cursor:pointer">
+        <div class="si-num">04</div>
+        <div>
+          <div class="si-name">Lunar Gateway — Stazione Orbitale Lunare</div>
+          <p class="si-desc">Progetto NASA-ESA per una stazione in orbita lunare altamente ellittica. Servirà come base per missioni Artemis sulla superficie lunare e trampolino per le missioni verso Marte.</p>
+        </div>
+        <span class="si-badge planned">In sviluppo</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- STRUMENTI -->
+<section class="section" id="strumenti">
+  <div class="section-header reveal">
+    <div class="section-eyebrow"><span class="num">04 /</span> Strumenti Scientifici</div>
+    <h2 class="stitle">OCCHI<br>SULL'IGNOTO</h2>
+    <p class="section-lead">Telescopi, sonde e rilevatori portano ai confini del cosmo la nostra curiosità, svelando i segreti della materia oscura, dei buchi neri e delle origini dell'universo.</p>
+  </div>
+  <div class="tools-bento">
+    <div class="tool big reveal" data-bs-toggle="modal" data-bs-target="#modal-jwst" style="cursor:pointer">
+      <div class="tool-bar-bottom"></div>
+      <img class="tool-img" src="https://images.unsplash.com/photo-1462331940025-496dfbfc7564?w=900&q=80" alt="JWST">
+      <div class="tool-body">
+        <div class="tool-cat">Telescopio Infrarosso</div>
+        <div class="tool-name">James Webb Space Telescope</div>
+        <div class="tool-agency">NASA / ESA / CSA · Punto L2 · 2021</div>
+        <p class="tool-desc">Il più potente osservatorio spaziale mai costruito. Specchio da 6,5 m composto da 18 segmenti esagonali in berillio dorato. Può rilevare la luce di galassie formatesi appena 300 milioni di anni dopo il Big Bang. Ha già rivoluzionato la nostra comprensione degli esopianeti, delle nebulose e della struttura cosmica.</p>
+        <div class="tool-specs">
+          <span class="tool-spec">6,5 m specchio</span>
+          <span class="tool-spec">0,6–28 µm</span>
+          <span class="tool-spec">L2 — 1,5M km</span>
+          <span class="tool-spec">–233°C operativo</span>
+        </div>
+      </div>
+    </div>
+    <div class="tool reveal" data-bs-toggle="modal" data-bs-target="#modal-solar" style="cursor:pointer">
+      <img class="tool-img" src="https://images.unsplash.com/photo-1518770660439-4636190af475?w=600&q=70" alt="Solar Orbiter">
+      <div class="tool-body">
+        <div class="tool-cat">Eliosfera</div>
+        <div class="tool-name">Solar Orbiter</div>
+        <div class="tool-agency">ESA / NASA · 2020</div>
+        <p class="tool-desc">Prima sonda a fotografare i poli del Sole. Si avvicina a 42 milioni di km dalla stella, scrutando vento solare e campo magnetico eliosferico.</p>
+        <div class="tool-specs"><span class="tool-spec">42M km min</span><span class="tool-spec">10 strumenti</span></div>
+      </div>
+    </div>
+    <div class="tool reveal reveal-delay-1" data-bs-toggle="modal" data-bs-target="#modal-euclid" style="cursor:pointer">
+      <img class="tool-img" src="https://images.unsplash.com/photo-1509773896068-7fd415d91e2e?w=600&q=70" alt="Euclid">
+      <div class="tool-body">
+        <div class="tool-cat">Materia Oscura</div>
+        <div class="tool-name">Euclid</div>
+        <div class="tool-agency">ESA · 2023 · L2</div>
+        <p class="tool-desc">Mappatura 3D dell'universo per studiare materia ed energia oscura. Osserverà 2 miliardi di galassie nei prossimi 6 anni.</p>
+        <div class="tool-specs"><span class="tool-spec">2B galassie</span><span class="tool-spec">L2</span></div>
+      </div>
+    </div>
+    <div class="tool reveal reveal-delay-2" data-bs-toggle="modal" data-bs-target="#modal-juice" style="cursor:pointer">
+      <img class="tool-img" src="https://images.unsplash.com/photo-1614728423169-3f65fd722b7e?w=600&q=70" alt="JUICE">
+      <div class="tool-body">
+        <div class="tool-cat">Sistema Solare</div>
+        <div class="tool-name">JUICE</div>
+        <div class="tool-agency">ESA · 2023–2031 · Giove</div>
+        <p class="tool-desc">Jupiter Icy Moons Explorer. Studia le lune ghiacciate di Giove — Europa, Ganimede e Callisto — alla ricerca di oceani sotterranei abitabili.</p>
+        <div class="tool-specs"><span class="tool-spec">Giove 2031</span><span class="tool-spec">10 strumenti</span></div>
+      </div>
+    </div>
+    <div class="tool reveal" data-bs-toggle="modal" data-bs-target="#modal-perseverance" style="cursor:pointer">
+      <img class="tool-img" src="https://images.unsplash.com/photo-1446776858070-70c3d5ed6758?w=600&q=70" alt="Perseverance">
+      <div class="tool-body">
+        <div class="tool-cat">Esplorazione Marziana</div>
+        <div class="tool-name">Perseverance</div>
+        <div class="tool-agency">NASA · Cratere Jezero · 2021</div>
+        <p class="tool-desc">Rover di ultima generazione su Marte. Raccoglie campioni di roccia per il futuro ritorno sulla Terra e ha già prodotto ossigeno dall'atmosfera marziana.</p>
+        <div class="tool-specs"><span class="tool-spec">Jezero Crater</span><span class="tool-spec">MOXIE O₂</span></div>
+      </div>
+    </div>
+    <div class="tool reveal reveal-delay-1" data-bs-toggle="modal" data-bs-target="#modal-lisa" style="cursor:pointer">
+      <img class="tool-img" src="https://images.unsplash.com/photo-1464802686167-b939a6910659?w=600&q=70" alt="LISA">
+      <div class="tool-body">
+        <div class="tool-cat">Onde Gravitazionali</div>
+        <div class="tool-name">LISA</div>
+        <div class="tool-agency">ESA · 2035 · L1</div>
+        <p class="tool-desc">Laser Interferometer Space Antenna. Tre satelliti a 2,5 milioni di km di distanza per rilevare onde gravitazionali da buchi neri supermassicci.</p>
+        <div class="tool-specs"><span class="tool-spec">2,5M km lato</span><span class="tool-spec">2035</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MARS SECTION -->
+<div class="mars-section" id="missioni">
+  <div class="mars-bg">
+    <img src="https://images.unsplash.com/photo-1614728423169-3f65fd722b7e?w=1800&q=80" alt="Mars">
+  </div>
+  <div class="mars-overlay"></div>
+  <div class="mars-content reveal">
+    <div class="section-eyebrow"><span class="num">05 /</span> La Prossima Frontiera</div>
+    <h2 class="stitle">MARTE<br>CI ASPETTA</h2>
+    <p class="section-lead">Nel 2025 Trump ha riaffermato l'obiettivo di inviare astronauti su Marte. SpaceX punta al primo volo non equipaggiato entro il 2026 con Starship. Una missione con equipaggio potrebbe avvenire entro il 2030.</p>
+    <div class="mars-stat-row">
+      <div class="mars-stat"><div class="num">225M</div><div class="lbl">km da Terra (media)</div></div>
+      <div class="mars-stat"><div class="num">7</div><div class="lbl">mesi di viaggio</div></div>
+      <div class="mars-stat"><div class="num">2030</div><div class="lbl">target primo umano</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- TIMELINE -->
+<div class="timeline">
+  <div class="section-header reveal">
+    <div class="section-eyebrow"><span class="num">06 /</span> Missioni Future</div>
+    <h2 class="stitle">CALENDARIO<br>COSMICO</h2>
+  </div>
+  <div class="tl-items">
+    <div class="tl-item reveal">
+      <div class="tl-dot">✓</div>
+      <div class="tl-year">2024</div>
+      <div class="tl-event">Starship Volo Integrato 4 — primo atterraggio booster riuscito. New Glenn primo lancio di successo.</div>
+    </div>
+    <div class="tl-item current reveal reveal-delay-1">
+      <div class="tl-dot">◉</div>
+      <div class="tl-year">2025–26</div>
+      <div class="tl-event">Artemis III — ritorno sulla Luna con equipaggio. Primo modulo Axiom all'ISS. Starship inizia servizio cargo.</div>
+    </div>
+    <div class="tl-item reveal reveal-delay-2">
+      <div class="tl-dot">○</div>
+      <div class="tl-year">2027</div>
+      <div class="tl-event">Lunar Gateway — primo modulo PPE+HALO. JUICE arriva al sistema di Giove. Rocket Lab Neutron operativo.</div>
+    </div>
+    <div class="tl-item reveal reveal-delay-3">
+      <div class="tl-dot">○</div>
+      <div class="tl-year">2030</div>
+      <div class="tl-event">ISS dismissione. Axiom Station autonoma. Possibile primo volo Starship verso Marte con equipaggio ridotto.</div>
+    </div>
+    <div class="tl-item reveal">
+      <div class="tl-dot">○</div>
+      <div class="tl-year">2035+</div>
+      <div class="tl-event">LISA rileva onde gravitazionali da spazio. Prima base permanente sulla Luna. Colonia su Marte — obiettivo SpaceX.</div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer class="footer">
+    <div class="speigazione-sito">
+      <h3 class="logo bangers-regular text-purple">Universum</h3>
+      <p class="siegazione-desc">
+        Universum è un piccolo progetto dedicato alla scoperta dello spazio e dell'universo. Qui si esplorano missioni
+        storiche, stelle, pianeti e tecnologie spaziali, con spiegazioni accessibili a tutti. Un viaggio tra scienza,
+        misteri cosmici e innovazione per chi ama guardare oltre la Terra.
+      </p>
+    </div>
+    <div class="link-utili">
+      <h3 class="bangers-regular">Esplora ancora!</h3>
+      <ul>
+        <li><a href="index.html" class="link">Home<span class="exclamation"></span></a></li>
+        <li><a href="esplorazioni-spaziali.html" class="link">Esplorazione spaziale<span class="exclamation"></span></a>
+        </li>
+        <li><a href="astromia-universo.html" class="link">Astronomia & universo<span class="exclamation"></span></a>
+        </li>
+        <li><a href="pianeti-corpi-celesti.html" class="link">Pianeti & corpi celesti<span
+              class="exclamation"></span></a></li>
+        <li><a href="tecnologie-spaziali.html" class="link">Tecnologie spaziali<span class="exclamation"></span></a>
+        </li>
+        <li><a href="vita-universo.html" class="link">Vita nell'universo<span class="exclamation"></span></a></li>
+      </ul>
+    </div>
+    <div class="fonti">
+      <h3 class="bangers-regular">Fonti e crediti</h3>
+      <ul>
+        <li><a href="https://www.nasa.gov/" target="_blank" rel="noopener">NASA (pubblico dominio)</a></li>
+        <li><a href="https://images.nasa.gov/" target="_blank" rel="noopener">NASA Image Library</a></li>
+        <li><a href="https://www.esa.int/" target="_blank" rel="noopener">ESA</a></li>
+        <li><a href="https://www.nationalgeographic.com/" target="_blank" rel="noopener">National Geographic</a></li>
+        <li><a href="https://www.wikipedia.org/" target="_blank" rel="noopener">Wikipedia</a></li>
+      </ul>
+    </div>
+  </footer>
+
+
+<script>
+// Stars
+const sf = document.getElementById('starField');
+for(let i=0;i<120;i++){
+  const s = document.createElement('div');
+  s.className='star';
+  const size = Math.random()*2+0.5;
+  s.style.cssText=`width:${size}px;height:${size}px;left:${Math.random()*100}%;top:${Math.random()*100}%;--d:${Math.random()*4+2}s;--delay:-${Math.random()*5}s;--op:${Math.random()*0.6+0.2}`;
+  sf.appendChild(s);
+}
+
+// Reveal
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible') });
+}, {threshold:0.1});
+document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+
+// Live time
+function updateTime(){
+  const el = document.getElementById('live-time');
+  if(el) el.textContent = new Date().toLocaleTimeString('it-IT',{hour:'2-digit',minute:'2-digit',second:'2-digit'});
+}
+setInterval(updateTime,1000); updateTime();
+
+
+</script>
+<div class="modal fade" id="modal-starship" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+    <div class="modal-content">
+
+      <div class="modal-header">
+        <div>
+          <span style="font-family:'Space Mono',monospace;font-size:.6rem;letter-spacing:4px;color:var(--ice);opacity:.7">
+            SPACE SYSTEM
+          </span>
+          <h5 class="modal-title mt-1">STARSHIP / SUPER HEAVY</h5>
+        </div>
+
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+
+      <div class="modal-body">
+
+        <div class="row align-items-center gy-4">
+
+          <!-- IMMAGINE AL POSTO DEL PIANETA -->
+          <div class="col-md-4 text-center">
+            <img
+              src="https://images.unsplash.com/photo-1517976547714-720226b864c1?w=800&q=85"
+              alt="Starship"
+              style="
+                width:100%;
+                max-width:260px;
+                border-radius:16px;
+                box-shadow:0 0 40px rgba(120,180,255,.25);
+                object-fit:cover;
+              "
+            >
+          </div>
+
+          <div class="col-md-8">
+            <p class="modal-desc">
+              Starship è il sistema di trasporto spaziale completamente riutilizzabile di SpaceX,
+              composto dal booster Super Heavy e dalla navicella Starship. È il veicolo più grande mai costruito,
+              progettato per missioni su Luna e Marte.
+            </p>
+
+            <div class="mb-3">
+              <span class="modal-tag">Super Heavy Lift</span>
+              <span class="modal-tag">Riutilizzabile</span>
+              <span class="modal-tag">Missioni Marte</span>
+            </div>
+          </div>
+
+        </div>
+
+        <hr style="border-color:rgba(123,47,255,.15);margin:24px 0">
+
+        <div class="row g-3">
+
+          <div class="col-md-6">
+            <div class="planet-stat">
+              <span class="stat-key">Altezza totale</span>
+              <span class="stat-val">120 m</span>
+            </div>
+
+            <div class="planet-stat">
+              <span class="stat-key">Carico in LEO</span>
+              <span class="stat-val">150 t</span>
+            </div>
+
+            <div class="planet-stat">
+              <span class="stat-key">Motori booster</span>
+              <span class="stat-val">33 Raptor V3</span>
+            </div>
+
+            <div class="planet-stat">
+              <span class="stat-key">Spinta decollo</span>
+              <span class="stat-val">7.400 t</span>
+            </div>
+
+            <div class="planet-stat">
+              <span class="stat-key">Propellente</span>
+              <span class="stat-val">CH₄ + LOX</span>
+            </div>
+          </div>
+
+          <div class="col-md-6">
+            <p style="font-family:'Space Mono',monospace;font-size:.6rem;letter-spacing:3px;color:var(--ice);margin-bottom:12px;opacity:.7">
+              // CURIOSITÀ
+            </p>
+
+            <p style="font-size:.78rem;color:var(--text-muted);padding:8px 0;border-bottom:1px solid rgba(255,255,255,.05)">
+              → Primo sistema completamente riutilizzabile di classe super-pesante
+            </p>
+
+            <p style="font-size:.78rem;color:var(--text-muted);padding:8px 0;border-bottom:1px solid rgba(255,255,255,.05)">
+              → Progettato per trasportare oltre 100 persone su Marte
+            </p>
+
+            <p style="font-size:.78rem;color:var(--text-muted);padding:8px 0;border-bottom:1px solid rgba(255,255,255,.05)">
+              → Booster con 33 motori simultanei
+            </p>
+          </div>
+
+        </div>
+
+      </div>
+
+      <div class="modal-footer">
+        <span style="font-family:'Space Mono',monospace;font-size:.58rem;color:var(--text-muted);letter-spacing:1px">
+          Fonte: SpaceX / NASA
+        </span>
+
+        <button type="button" class="btn-cosmos" data-bs-dismiss="modal">
+          <span>CHIUDI</span>
+        </button>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<div class="modal fade" id="modal-ariane6" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+    <div class="modal-content">
+
+      <div class="modal-header">
+        <div>
+          <span style="font-family:'Space Mono',monospace;font-size:.6rem;letter-spacing:4px;color:var(--ice);opacity:.7">
+            EUROPEAN LAUNCH SYSTEM
+          </span>
+          <h5 class="modal-title mt-1">ARIANE 6</h5>
+        </div>
+
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+
+      <div class="modal-body">
+
+        <div class="row align-items-center gy-4">
+
+          <!-- IMMAGINE (STESSO STILE STARSHIP) -->
+          <div class="col-md-4 text-center">
+            <img
+              src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSXBQDu4X5SAP9Yug9hk3wXzg4C5JNklgKa4i98tI3fuP_Ak_aAWMi-mawduaXslj00aK5kl3uwt4AX071MiqUj0sfJu0qPHa934JfbfYEB&s=10"
+              alt="Ariane 6"
+              style="
+                width:100%;
+                max-width:260px;
+                border-radius:16px;
+                box-shadow:0 0 40px rgba(120,180,255,.25);
+                object-fit:cover;
+              "
+            >
+          </div>
+
+          <div class="col-md-8">
+            <p class="modal-desc">
+              Ariane 6 è il nuovo lanciatore europeo sviluppato da ArianeGroup per l’Agenzia Spaziale Europea.
+              Progettato per sostituire Ariane 5, garantisce all’Europa autonomia di accesso allo spazio con una
+              maggiore flessibilità e costi ridotti.
+            </p>
+
+            <div class="mb-3">
+              <span class="modal-tag">Heavy Lift</span>
+              <span class="modal-tag">ESA Mission</span>
+              <span class="modal-tag">Dual Config</span>
+            </div>
+          </div>
+
+        </div>
+
+        <hr style="border-color:rgba(123,47,255,.15);margin:24px 0">
+
+        <div class="row g-3">
+
+          <div class="col-md-6">
+
+            <div class="planet-stat">
+              <span class="stat-key">Altezza totale</span>
+              <span class="stat-val">62 m</span>
+            </div>
+
+            <div class="planet-stat">
+              <span class="stat-key">Carico in LEO</span>
+              <span class="stat-val">21 t</span>
+            </div>
+
+            <div class="planet-stat">
+              <span class="stat-key">Carico GTO</span>
+              <span class="stat-val">11.5 t</span>
+            </div>
+
+            <div class="planet-stat">
+              <span class="stat-key">Configurazioni</span>
+              <span class="stat-val">A62 / A64</span>
+            </div>
+
+            <div class="planet-stat">
+              <span class="stat-key">Motore core</span>
+              <span class="stat-val">Vulcain 2.1</span>
+            </div>
+
+          </div>
+
+          <div class="col-md-6">
+
+            <p style="font-family:'Space Mono',monospace;font-size:.6rem;letter-spacing:3px;color:var(--ice);margin-bottom:12px;opacity:.7">
+              // CURIOSITÀ
+            </p>
+
+            <p style="font-size:.78rem;color:var(--text-muted);padding:8px 0;border-bottom:1px solid rgba(255,255,255,.05)">
+              → Progettato per ridurre drasticamente i costi rispetto ad Ariane 5
+            </p>
+
+            <p style="font-size:.78rem;color:var(--text-muted);padding:8px 0;border-bottom:1px solid rgba(255,255,255,.05)">
+              → Versione A64 con 4 booster per missioni pesanti
+            </p>
+
+            <p style="font-size:.78rem;color:var(--text-muted);padding:8px 0;border-bottom:1px solid rgba(255,255,255,.05)">
+              → Garantisce autonomia spaziale europea con :contentReference[oaicite:0]{index=0}
+            </p>
+
+          </div>
+
+        </div>
+
+      </div>
+
+      <div class="modal-footer">
+        <span style="font-family:'Space Mono',monospace;font-size:.58rem;color:var(--text-muted);letter-spacing:1px">
+          Fonte: ESA / ArianeGroup
+        </span>
+
+        <button type="button" class="btn-cosmos" data-bs-dismiss="modal">
+          <span>CHIUDI</span>
+        </button>
+
+      </div>
+
+    </div>
+  </div>
+</div>
+<div class="modal fade" id="modal-newglenn" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+    <div class="modal-content">
+
+      <div class="modal-header">
+        <div>
+          <span style="font-family:'Space Mono',monospace;font-size:.6rem;letter-spacing:4px;color:var(--ice);opacity:.7">
+            BLUE ORIGIN SYSTEM
+          </span>
+          <h5 class="modal-title mt-1">NEW GLENN</h5>
+        </div>
+
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+
+      <div class="modal-body">
+
+        <div class="row align-items-center gy-4">
+
+          <!-- IMMAGINE STYLE STARSHIP -->
+          <div class="col-md-4 text-center">
+            <img
+              src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wCEAAkGBwgHBgkIBwgKCgkLDRYPDQwMDRsUFRAWIB0iIiAdHx8kKDQsJCYxJx8fLT0tMTU3Ojo6Iys/RD84QzQ5OjcBCgoKDQwNGg8PGjclHyU3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3N//AABEIAFwAXAMBIgACEQEDEQH/xAAbAAACAgMBAAAAAAAAAAAAAAAAAQIEAwYHBf/EADIQAAEEAQQAAwYFBAMAAAAAAAEAAgMRBAUSITETQVEGFCJhkbEHMoHB8CNCctFSYnH/xAAYAQEBAQEBAAAAAAAAAAAAAAAAAQIDBP/EACARAQEAAgEDBQAAAAAAAAAAAAABAhESITFCAwQiQXH/2gAMAwEAAhEDEQA/AOH0ik0IFSKTQgVJ0mhUKgigmhAqCKCaEEaRQUkIEhCFAJoQgE0kwqCk6+FNTr+mP8j+y1xTbFSCFNRKmlRQhCgSaSagEKbo3ta1zmkNcLBPmoqgHakohSCsEmiyt1GlQH8KDqAx4/eRrex0+wb9ng/l3d7b5r1Wls7XS49jvwMlJO1zdZBbYredoHHrxf0XbHKYybc7LezmjhSgVN55UCueXduIlKkz2hYUgpsYd43NPaTwGuoKzgG5PDdW157PkfIpB7+Di+JLixOG9oNh3m0eix+1elStyvHgie5paA4Adfy1Xwsudro4GPMZB+J7fstpypxh6b4kklv2FxBNrruWMfbnbmuY4tc0tI7BFEJLNkzS5eQ6aU7pJCLoVfkrefomdg44yJommAgf1GOsC+K9Vzjag08rqJkEH4CMZJACMjOLmPJ6Ik7Hr0R5ef68tC23Pklf+HGmRTE+FFkvdAQBy5zn7mnnyDbuv7vkvP7nl8JL5R09Kb3+NUceVEqUjNmz/swO+qgvRtzIpJlCgStYPwyhzjtYO76VUBZY31wQCOeCoPfbH4kjZQ74K7P93z/notmlxIMvAjGY1j29sB6tc/hnla5lFxrgAfZerl6hlvxTHkytBIAbGB+UD9/9LW00tuxcTFyW5GG+NjAwhx38joL2/aDGztS0RrsCQeC4tbO17eXdbaIHqB/LWo6RhRZk5Y95Y3tz7oAfMrdM1jhowx8WaE4haBJJG/4uK6PlXazc5Esu9RzZeo/LlGie6e9ObEdrhB2HEG7+XdrIPZzOyI8iXTIn5kGMLlkYANvF8C7PAvgLJomgZutSwmCEjFYQZsl9CNjRW42eyBfAsrOWstN8uG3jzfnodAAfRYyt+9rdN0HC0xuLp0PiZPiHw8o7t0g4sk0Bx/xrixR7vRZInx8uaa9fJal2xjlMmJJSKSNAJgpKVIMsM3hU4NtwPHyRLKZCS4/NYvNNBnijlczgOLR36UrgI0/Ihkk3PaaeYug8eYPy4IXtaFkOxdDmLGRv94AieHtvaN1230PFWPJeBrMjnahktJ+EP4bd0s76jq3sx7V6NHjPPgMxsDHhLjsbvIcexyL3Wf1Wv5ftNDp8UuJguLYiwDHYWkM2DgEc98ELStPzJYYJI20WSObvabo119yoak9zXwsDnbPAje1hJIbuaHED0FkrHHqzPSx3uvVi1WPKzwzUi6RlE77Fl1cfale1DS3ZmjQ5uFEfd5y4N46LXUQtZmk8ORrQxpHhMdz6loP7q1ga1l4ePLBFsMT+drgab/5ymUy8VywneKL8WZrw3w3klrnAAWdrbs/pR+irntXJc2V3bWWRRNfoqhPK6Qf/2Q=="
+              alt="New Glenn"
+              style="
+                width:100%;
+                max-width:260px;
+                border-radius:16px;
+                box-shadow:0 0 40px rgba(120,180,255,.25);
+                object-fit:cover;
+              "
+            >
+          </div>
+
+          <div class="col-md-8">
+            <p class="modal-desc">
+              New Glenn è il razzo orbitale pesante sviluppato da Blue Origin.
+              È il primo vettore dell’azienda capace di raggiungere l’orbita terrestre,
+              progettato con un primo stadio riutilizzabile e motori BE-4 a metano.
+            </p>
+
+            <div class="mb-3">
+              <span class="modal-tag">Heavy Lift</span>
+              <span class="modal-tag">Reusable Booster</span>
+              <span class="modal-tag">Methane Engine</span>
+            </div>
+          </div>
+
+        </div>
+
+        <hr style="border-color:rgba(123,47,255,.15);margin:24px 0">
+
+        <div class="row g-3">
+
+          <div class="col-md-6">
+
+            <div class="planet-stat">
+              <span class="stat-key">Altezza totale</span>
+              <span class="stat-val">98 m</span>
+            </div>
+
+            <div class="planet-stat">
+              <span class="stat-key">Carico in LEO</span>
+              <span class="stat-val">45 t</span>
+            </div>
+
+            <div class="planet-stat">
+              <span class="stat-key">Carico GTO</span>
+              <span class="stat-val">13 t</span>
+            </div>
+
+            <div class="planet-stat">
+              <span class="stat-key">Motori booster</span>
+              <span class="stat-val">7 BE-4</span>
+            </div>
+
+            <div class="planet-stat">
+              <span class="stat-key">Propellente</span>
+              <span class="stat-val">LNG + LOX</span>
+            </div>
+
+          </div>
+
+          <div class="col-md-6">
+
+            <p style="font-family:'Space Mono',monospace;font-size:.6rem;letter-spacing:3px;color:var(--ice);margin-bottom:12px;opacity:.7">
+              // CURIOSITÀ
+            </p>
+
+            <p style="font-size:.78rem;color:var(--text-muted);padding:8px 0;border-bottom:1px solid rgba(255,255,255,.05)">
+              → Primo razzo orbitale di :contentReference[oaicite:0]{index=0}
+            </p>
+
+            <p style="font-size:.78rem;color:var(--text-muted);padding:8px 0;border-bottom:1px solid rgba(255,255,255,.05)">
+              → Progettato per riutilizzo del primo stadio
+            </p>
+
+            <p style="font-size:.78rem;color:var(--text-muted);padding:8px 0;border-bottom:1px solid rgba(255,255,255,.05)">
+              → Usa motori BE-4 a metano liquido per maggiore efficienza
+            </p>
+
+          </div>
+
+        </div>
+
+      </div>
+
+      <div class="modal-footer">
+
+        <span style="font-family:'Space Mono',monospace;font-size:.58rem;color:var(--text-muted);letter-spacing:1px">
+          Fonte: Blue Origin / NASA
+        </span>
+
+        <button type="button" class="btn-cosmos" data-bs-dismiss="modal">
+          <span>CHIUDI</span>
+        </button>
+
+      </div>
+
+    </div>
+  </div>
+</div>
+
+
+<div class="modal fade" id="modal-sls" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+    <div class="modal-content">
+
+      <div class="modal-header">
+        <div>
+          <span style="font-family:'Space Mono',monospace;font-size:.6rem;letter-spacing:4px;color:var(--ice);opacity:.7">
+            NASA DEEP SPACE SYSTEM
+          </span>
+          <h5 class="modal-title mt-1">SLS — SPACE LAUNCH SYSTEM</h5>
+        </div>
+
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+
+      <div class="modal-body">
+
+        <div class="row align-items-center gy-4">
+
+          <!-- IMMAGINE STYLE STARSHIP -->
+          <div class="col-md-4 text-center">
+            <img
+              src="https://images.pexels.com/photos/2159/flight-sky-earth-space.jpg?w=800&q=85"
+              alt="SLS"
+              style="
+                width:100%;
+                max-width:260px;
+                border-radius:16px;
+                box-shadow:0 0 40px rgba(120,180,255,.25);
+                object-fit:cover;
+              "
+            >
+          </div>
+
+          <div class="col-md-8">
+            <p class="modal-desc">
+              Il Space Launch System è il super-vettore sviluppato da NASA per il programma Artemis.
+              È progettato per missioni oltre l’orbita terrestre bassa, con destinazione Luna e futuro Marte.
+              Utilizza motori RS-25 derivati dallo Space Shuttle e booster a propellente solido.
+            </p>
+
+            <div class="mb-3">
+              <span class="modal-tag">Deep Space</span>
+              <span class="modal-tag">Artemis Program</span>
+              <span class="modal-tag">Heavy Lift</span>
+            </div>
+          </div>
+
+        </div>
+
+        <hr style="border-color:rgba(123,47,255,.15);margin:24px 0">
+
+        <div class="row g-3">
+
+          <div class="col-md-6">
+
+            <div class="planet-stat">
+              <span class="stat-key">Altezza totale</span>
+              <span class="stat-val">111 m</span>
+            </div>
+
+            <div class="planet-stat">
+              <span class="stat-key">Carico TLI</span>
+              <span class="stat-val">38 t</span>
+            </div>
+
+            <div class="planet-stat">
+              <span class="stat-key">Carico lunare</span>
+              <span class="stat-val">27 t</span>
+            </div>
+
+            <div class="planet-stat">
+              <span class="stat-key">Motori core</span>
+              <span class="stat-val">4 RS-25</span>
+            </div>
+
+            <div class="planet-stat">
+              <span class="stat-key">Propellente</span>
+              <span class="stat-val">LH₂ + LOX</span>
+            </div>
+
+          </div>
+
+          <div class="col-md-6">
+
+            <p style="font-family:'Space Mono',monospace;font-size:.6rem;letter-spacing:3px;color:var(--ice);margin-bottom:12px;opacity:.7">
+              // CURIOSITÀ
+            </p>
+
+            <p style="font-size:.78rem;color:var(--text-muted);padding:8px 0;border-bottom:1px solid rgba(255,255,255,.05)">
+              → Cuore del programma Artemis per il ritorno sulla Luna
+            </p>
+
+            <p style="font-size:.78rem;color:var(--text-muted);padding:8px 0;border-bottom:1px solid rgba(255,255,255,.05)">
+              → Utilizza motori RS-25 riadattati dallo Space Shuttle
+            </p>
+
+            <p style="font-size:.78rem;color:var(--text-muted);padding:8px 0;border-bottom:1px solid rgba(255,255,255,.05)">
+              → Sviluppato da :contentReference[oaicite:0]{index=0} per missioni deep space
+            </p>
+
+          </div>
+
+        </div>
+
+      </div>
+
+      <div class="modal-footer">
+
+        <span style="font-family:'Space Mono',monospace;font-size:.58rem;color:var(--text-muted);letter-spacing:1px">
+          Fonte: NASA / Boeing
+        </span>
+
+        <button type="button" class="btn-cosmos" data-bs-dismiss="modal">
+          <span>CHIUDI</span>
+        </button>
+
+      </div>
+
+    </div>
+  </div>
+</div>
+<div class="modal fade" id="modal-longmarch9" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+    <div class="modal-content">
+
+      <div class="modal-header">
+        <div>
+          <span style="font-family:'Space Mono',monospace;font-size:.6rem;letter-spacing:4px;color:var(--ice);opacity:.7">
+            CNSA / CASC HEAVY SYSTEM
+          </span>
+          <h5 class="modal-title mt-1">LONG MARCH 9</h5>
+        </div>
+
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+
+      <div class="modal-body">
+
+        <div class="row align-items-center gy-4">
+
+          <!-- IMMAGINE STYLE UNIFORME -->
+          <div class="col-md-4 text-center">
+            <img
+              src="https://images.unsplash.com/photo-1545156521-77bd85671d30?w=800&q=85"
+              alt="Long March 9"
+              style="
+                width:100%;
+                max-width:260px;
+                border-radius:16px;
+                box-shadow:0 0 40px rgba(120,180,255,.25);
+                object-fit:cover;
+              "
+            >
+          </div>
+
+          <div class="col-md-8">
+            <p class="modal-desc">
+              Long March 9 è il super-vettore in sviluppo della Cina progettato per missioni lunari e marziane con equipaggio.
+              Con capacità superiore a 140 tonnellate in LEO, è pensato per competere con i sistemi super-heavy occidentali
+              e supportare future missioni interplanetarie.
+            </p>
+
+            <div class="mb-3">
+              <span class="modal-tag">Super Heavy Lift</span>
+              <span class="modal-tag">Deep Space</span>
+              <span class="modal-tag">Crew Missions</span>
+            </div>
+          </div>
+
+        </div>
+
+        <hr style="border-color:rgba(123,47,255,.15);margin:24px 0">
+
+        <div class="row g-3">
+
+          <div class="col-md-6">
+
+            <div class="planet-stat">
+              <span class="stat-key">Altezza</span>
+              <span class="stat-val">114 m</span>
+            </div>
+
+            <div class="planet-stat">
+              <span class="stat-key">Carico LEO</span>
+              <span class="stat-val">140 t</span>
+            </div>
+
+            <div class="planet-stat">
+              <span class="stat-key">Carico TLI</span>
+              <span class="stat-val">50 t</span>
+            </div>
+
+            <div class="planet-stat">
+              <span class="stat-key">Booster laterali</span>
+              <span class="stat-val">4</span>
+            </div>
+
+            <div class="planet-stat">
+              <span class="stat-key">Propellente</span>
+              <span class="stat-val">LOX / Kerosene</span>
+            </div>
+
+            <div class="planet-stat">
+              <span class="stat-key">Primo volo</span>
+              <span class="stat-val">2030+</span>
+            </div>
+
+          </div>
+
+          <div class="col-md-6">
+
+            <p style="font-family:'Space Mono',monospace;font-size:.6rem;letter-spacing:3px;color:var(--ice);margin-bottom:12px;opacity:.7">
+              // CURIOSITÀ
+            </p>
+
+            <p style="font-size:.78rem;color:var(--text-muted);padding:8px 0;border-bottom:1px solid rgba(255,255,255,.05)">
+              → Il più potente vettore cinese in fase di sviluppo
+            </p>
+
+            <p style="font-size:.78rem;color:var(--text-muted);padding:8px 0;border-bottom:1px solid rgba(255,255,255,.05)">
+              → Progettato per missioni con equipaggio verso Luna e Marte
+            </p>
+
+            <p style="font-size:.78rem;color:var(--text-muted);padding:8px 0;border-bottom:1px solid rgba(255,255,255,.05)">
+              → Sviluppato da :contentReference[oaicite:0]{index=0} e CASC
+            </p>
+
+          </div>
+
+        </div>
+
+      </div>
+
+      <div class="modal-footer">
+
+        <span style="font-family:'Space Mono',monospace;font-size:.58rem;color:var(--text-muted);letter-spacing:1px">
+          Fonte: CNSA / CASC
+        </span>
+
+        <button type="button" class="btn-cosmos" data-bs-dismiss="modal">
+          <span>CHIUDI</span>
+        </button>
+
+      </div>
+
+    </div>
+  </div>
+</div>
+
+
+
+<div class="modal fade" id="modal-neutron" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+    <div class="modal-content">
+
+      <div class="modal-header">
+        <div>
+          <span style="font-family:'Space Mono',monospace;font-size:.6rem;letter-spacing:4px;color:var(--ice);opacity:.7">
+            ROCKET LAB SYSTEM
+          </span>
+          <h5 class="modal-title mt-1">NEUTRON</h5>
+        </div>
+
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+
+      <div class="modal-body">
+
+        <div class="row align-items-center gy-4">
+
+          <!-- IMMAGINE STYLE UNIFORME -->
+          <div class="col-md-4 text-center">
+            <img
+              src="https://images.unsplash.com/photo-1516849677043-ef67c9557e16?w=800&q=85"
+              alt="Neutron"
+              style="
+                width:100%;
+                max-width:260px;
+                border-radius:16px;
+                box-shadow:0 0 40px rgba(120,180,255,.25);
+                object-fit:cover;
+              "
+            >
+          </div>
+
+          <div class="col-md-8">
+            <p class="modal-desc">
+              Neutron è il razzo medio-pesante riutilizzabile sviluppato da Rocket Lab per competere nel mercato dei lanci commerciali.
+              È progettato per missioni orbitali e future costellazioni satellitari, con primo stadio riutilizzabile e architettura ottimizzata per rapid turnaround.
+            </p>
+
+            <div class="mb-3">
+              <span class="modal-tag">Reusable Booster</span>
+              <span class="modal-tag">Medium-Lift</span>
+              <span class="modal-tag">Commercial Launch</span>
+            </div>
+          </div>
+
+        </div>
+
+        <hr style="border-color:rgba(123,47,255,.15);margin:24px 0">
+
+        <div class="row g-3">
+
+          <div class="col-md-6">
+
+            <div class="planet-stat">
+              <span class="stat-key">Altezza</span>
+              <span class="stat-val">40 m</span>
+            </div>
+
+            <div class="planet-stat">
+              <span class="stat-key">Carico LEO</span>
+              <span class="stat-val">13 t</span>
+            </div>
+
+            <div class="planet-stat">
+              <span class="stat-key">Motori core</span>
+              <span class="stat-val">9 Archimedes</span>
+            </div>
+
+            <div class="planet-stat">
+              <span class="stat-key">Propellente</span>
+              <span class="stat-val">LNG + LOX</span>
+            </div>
+
+            <div class="planet-stat">
+              <span class="stat-key">Primo volo</span>
+              <span class="stat-val">Q4 2026</span>
+            </div>
+
+          </div>
+
+          <div class="col-md-6">
+
+            <p style="font-family:'Space Mono',monospace;font-size:.6rem;letter-spacing:3px;color:var(--ice);margin-bottom:12px;opacity:.7">
+              // CURIOSITÀ
+            </p>
+
+            <p style="font-size:.78rem;color:var(--text-muted);padding:8px 0;border-bottom:1px solid rgba(255,255,255,.05)">
+              → Progettato per competere direttamente con Falcon 9 nel mercato commerciale
+            </p>
+
+            <p style="font-size:.78rem;color:var(--text-muted);padding:8px 0;border-bottom:1px solid rgba(255,255,255,.05)">
+              → Primo stadio riutilizzabile per ridurre drasticamente i costi di lancio
+            </p>
+
+            <p style="font-size:.78rem;color:var(--text-muted);padding:8px 0;border-bottom:1px solid rgba(255,255,255,.05)">
+              → Sviluppato da :contentReference[oaicite:0]{index=0} per missioni orbitali frequenti
+            </p>
+
+          </div>
+
+        </div>
+
+      </div>
+
+      <div class="modal-footer">
+
+        <span style="font-family:'Space Mono',monospace;font-size:.58rem;color:var(--text-muted);letter-spacing:1px">
+          Fonte: Rocket Lab / NASA
+        </span>
+
+        <button type="button" class="btn-cosmos" data-bs-dismiss="modal">
+          <span>CHIUDI</span>
+        </button>
+
+      </div>
+
+    </div>
+  </div>
+</div>
+
+
+
+
+
+<div class="modal fade" id="modal-starlink" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+    <div class="modal-content">
+
+      <div class="modal-header">
+        <div>
+          <span style="font-family:'Space Mono',monospace;font-size:.6rem;letter-spacing:4px;color:var(--ice);opacity:.7">
+            SPACE NETWORK SYSTEM
+          </span>
+          <h5 class="modal-title mt-1">STARLINK</h5>
+        </div>
+
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+
+      <div class="modal-body">
+
+        <div class="row align-items-center gy-4">
+
+          <!-- IMMAGINE STYLE UNIFORME -->
+          <div class="col-md-4 text-center">
+            <img
+              src="https://images.unsplash.com/photo-1562408590-e32931084e23?w=800&q=85"
+              alt="Starlink"
+              style="
+                width:100%;
+                max-width:260px;
+                border-radius:16px;
+                box-shadow:0 0 40px rgba(120,180,255,.25);
+                object-fit:cover;
+              "
+            >
+          </div>
+
+          <div class="col-md-8">
+            <p class="modal-desc">
+              Starlink è la mega-costellazione satellitare sviluppata da SpaceX per fornire internet a banda larga globale.
+              Con migliaia di satelliti in orbita bassa terrestre, garantisce connessioni ad alta velocità anche in aree remote.
+              È la più grande rete satellitare operativa mai costruita.
+            </p>
+
+            <div class="mb-3">
+              <span class="modal-tag">LEO Constellation</span>
+              <span class="modal-tag">Global Coverage</span>
+              <span class="modal-tag">Low Latency</span>
+            </div>
+          </div>
+
+        </div>
+
+        <hr style="border-color:rgba(123,47,255,.15);margin:24px 0">
+
+        <div class="row g-3">
+
+          <div class="col-md-6">
+
+            <div class="planet-stat">
+              <span class="stat-key">Satelliti attivi</span>
+              <span class="stat-val">6.500+</span>
+            </div>
+
+            <div class="planet-stat">
+              <span class="stat-key">Quota orbitale</span>
+              <span class="stat-val">540–570 km</span>
+            </div>
+
+            <div class="planet-stat">
+              <span class="stat-key">Latenza</span>
+              <span class="stat-val">< 40 ms</span>
+            </div>
+
+            <div class="planet-stat">
+              <span class="stat-key">Velocità tipica</span>
+              <span class="stat-val">250 Mbps</span>
+            </div>
+
+            <div class="planet-stat">
+              <span class="stat-key">Copertura</span>
+              <span class="stat-val">99,9%</span>
+            </div>
+
+            <div class="planet-stat">
+              <span class="stat-key">Generazione</span>
+              <span class="stat-val">V2 Mini</span>
+            </div>
+
+          </div>
+
+          <div class="col-md-6">
+
+            <p style="font-family:'Space Mono',monospace;font-size:.6rem;letter-spacing:3px;color:var(--ice);margin-bottom:12px;opacity:.7">
+              // CURIOSITÀ
+            </p>
+
+            <p style="font-size:.78rem;color:var(--text-muted);padding:8px 0;border-bottom:1px solid rgba(255,255,255,.05)">
+              → La più grande costellazione satellitare mai messa in orbita
+            </p>
+
+            <p style="font-size:.78rem;color:var(--text-muted);padding:8px 0;border-bottom:1px solid rgba(255,255,255,.05)">
+              → Usata anche in contesti critici e missioni militari e umanitarie
+            </p>
+
+            <p style="font-size:.78rem;color:var(--text-muted);padding:8px 0;border-bottom:1px solid rgba(255,255,255,.05)">
+              → Progetto sviluppato da :contentReference[oaicite:0]{index=0} per connettività globale
+            </p>
+
+          </div>
+
+        </div>
+
+      </div>
+
+      <div class="modal-footer">
+
+        <span style="font-family:'Space Mono',monospace;font-size:.58rem;color:var(--text-muted);letter-spacing:1px">
+          Fonte: SpaceX / NASA
+        </span>
+
+        <button type="button" class="btn-cosmos" data-bs-dismiss="modal">
+          <span>CHIUDI</span>
+        </button>
+
+      </div>
+
+    </div>
+  </div>
+</div>
+
+
+
+<div class="modal fade" id="modal-webb" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+    <div class="modal-content">
+
+      <div class="modal-header">
+        <div>
+          <span style="font-family:'Space Mono',monospace;font-size:.6rem;letter-spacing:4px;color:var(--ice);opacity:.7">
+            DEEP SPACE OBSERVATORY
+          </span>
+          <h5 class="modal-title mt-1">JAMES WEBB SPACE TELESCOPE</h5>
+        </div>
+
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+
+      <div class="modal-body">
+
+        <div class="row align-items-center gy-4">
+
+          <div class="col-md-4 text-center">
+            <img
+              src="https://images.unsplash.com/photo-1444703686981-a3abbc4d4fe3?w=800&q=85"
+              alt="James Webb Space Telescope"
+              style="
+                width:100%;
+                max-width:260px;
+                border-radius:16px;
+                box-shadow:0 0 40px rgba(120,180,255,.25);
+                object-fit:cover;
+              "
+            >
+          </div>
+
+          <div class="col-md-8">
+            <p class="modal-desc">
+              Il James Webb Space Telescope è il più avanzato osservatorio spaziale mai costruito.
+              Permette di osservare galassie primordiali, studiare esopianeti e analizzare l’universo nell’infrarosso
+              con una precisione senza precedenti.
+            </p>
+
+            <div class="mb-3">
+              <span class="modal-tag">Deep Space</span>
+              <span class="modal-tag">Infrared Observatory</span>
+              <span class="modal-tag">Lagrange L2</span>
+            </div>
+          </div>
+
+        </div>
+
+        <hr style="border-color:rgba(123,47,255,.15);margin:24px 0">
+
+        <div class="row g-3">
+
+          <div class="col-md-6">
+
+            <div class="planet-stat">
+              <span class="stat-key">Diametro specchio</span>
+              <span class="stat-val">6,5 m</span>
+            </div>
+
+            <div class="planet-stat">
+              <span class="stat-key">Spettro</span>
+              <span class="stat-val">0,6–28 µm</span>
+            </div>
+
+            <div class="planet-stat">
+              <span class="stat-key">Distanza da Terra</span>
+              <span class="stat-val">1,5M km</span>
+            </div>
+
+            <div class="planet-stat">
+              <span class="stat-key">Temperatura</span>
+              <span class="stat-val">-233°C</span>
+            </div>
+
+            <div class="planet-stat">
+              <span class="stat-key">Vita utile</span>
+              <span class="stat-val">10+ anni</span>
+            </div>
+
+            <div class="planet-stat">
+              <span class="stat-key">Posizione</span>
+              <span class="stat-val">L2</span>
+            </div>
+
+          </div>
+
+          <div class="col-md-6">
+
+            <p style="font-family:'Space Mono',monospace;font-size:.6rem;letter-spacing:3px;color:var(--ice);margin-bottom:12px;opacity:.7">
+              // CURIOSITÀ
+            </p>
+
+            <p style="font-size:.78rem;color:var(--text-muted);padding:8px 0;border-bottom:1px solid rgba(255,255,255,.05)">
+              → Ha osservato galassie a oltre 13 miliardi di anni luce
+            </p>
+
+            <p style="font-size:.78rem;color:var(--text-muted);padding:8px 0;border-bottom:1px solid rgba(255,255,255,.05)">
+              → Studia atmosfere di esopianeti per cercare molecole organiche
+            </p>
+
+            <p style="font-size:.78rem;color:var(--text-muted);padding:8px 0;border-bottom:1px solid rgba(255,255,255,.05)">
+              → Missione congiunta di :contentReference[oaicite:1]{index=1}, ESA e CSA
+            </p>
+
+          </div>
+
+        </div>
+
+      </div>
+
+      <div class="modal-footer">
+
+        <span style="font-family:'Space Mono',monospace;font-size:.58rem;color:var(--text-muted);letter-spacing:1px">
+          Fonte: NASA / ESA / CSA
+        </span>
+
+        <button type="button" class="btn-cosmos" data-bs-dismiss="modal">
+          <span>CHIUDI</span>
+        </button>
+
+      </div>
+
+    </div>
+  </div>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+<div class="modal fade" id="modal-galileo" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+    <div class="modal-content">
+
+      <div class="modal-header">
+        <div>
+          <span style="font-family:'Space Mono',monospace;font-size:.6rem;letter-spacing:4px;color:var(--ice);opacity:.7">
+            EUROPEAN NAVIGATION SYSTEM
+          </span>
+          <h5 class="modal-title mt-1">GALILEO</h5>
+        </div>
+
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+
+      <div class="modal-body">
+
+        <div class="row align-items-center gy-4">
+
+          <!-- IMMAGINE STYLE UNIFORME -->
+          <div class="col-md-4 text-center">
+            <img
+              src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=800&q=85"
+              alt="Galileo Satellite System"
+              style="
+                width:100%;
+                max-width:260px;
+                border-radius:16px;
+                box-shadow:0 0 40px rgba(120,180,255,.25);
+                object-fit:cover;
+              "
+            >
+          </div>
+
+          <div class="col-md-8">
+            <p class="modal-desc">
+              Galileo è il sistema di navigazione satellitare europeo sviluppato per garantire autonomia rispetto al GPS.
+              Offre servizi di posizionamento ad alta precisione per uso civile, commerciale e governativo,
+              integrato in miliardi di dispositivi in tutto il mondo.
+            </p>
+
+            <div class="mb-3">
+              <span class="modal-tag">GNSS System</span>
+              <span class="modal-tag">High Precision</span>
+              <span class="modal-tag">Global Coverage</span>
+            </div>
+          </div>
+
+        </div>
+
+        <hr style="border-color:rgba(123,47,255,.15);margin:24px 0">
+
+        <div class="row g-3">
+
+          <div class="col-md-6">
+
+            <div class="planet-stat">
+              <span class="stat-key">Satelliti</span>
+              <span class="stat-val">30</span>
+            </div>
+
+            <div class="planet-stat">
+              <span class="stat-key">Quota orbitale</span>
+              <span class="stat-val">23.222 km (MEO)</span>
+            </div>
+
+            <div class="planet-stat">
+              <span class="stat-key">Precisione civile</span>
+              <span class="stat-val">~1 m</span>
+            </div>
+
+            <div class="planet-stat">
+              <span class="stat-key">Precisione professionale</span>
+              <span class="stat-val">< 1 mm</span>
+            </div>
+
+            <div class="planet-stat">
+              <span class="stat-key">Disponibilità</span>
+              <span class="stat-val">24h</span>
+            </div>
+
+            <div class="planet-stat">
+              <span class="stat-key">Operatore</span>
+              <span class="stat-val">EUSPA</span>
+            </div>
+
+          </div>
+
+          <div class="col-md-6">
+
+            <p style="font-family:'Space Mono',monospace;font-size:.6rem;letter-spacing:3px;color:var(--ice);margin-bottom:12px;opacity:.7">
+              // CURIOSITÀ
+            </p>
+
+            <p style="font-size:.78rem;color:var(--text-muted);padding:8px 0;border-bottom:1px solid rgba(255,255,255,.05)">
+              → Sistema GNSS europeo indipendente dal GPS statunitense
+            </p>
+
+            <p style="font-size:.78rem;color:var(--text-muted);padding:8px 0;border-bottom:1px solid rgba(255,255,255,.05)">
+              → Usato in smartphone, aviazione e infrastrutture critiche
+            </p>
+
+            <p style="font-size:.78rem;color:var(--text-muted);padding:8px 0;border-bottom:1px solid rgba(255,255,255,.05)">
+              → Gestito dall’:contentReference[oaicite:0]{index=0} per l’Unione Europea
+            </p>
+
+          </div>
+
+        </div>
+
+      </div>
+
+      <div class="modal-footer">
+
+        <span style="font-family:'Space Mono',monospace;font-size:.58rem;color:var(--text-muted);letter-spacing:1px">
+          Fonte: ESA / EUSPA
+        </span>
+
+        <button type="button" class="btn-cosmos" data-bs-dismiss="modal">
+          <span>CHIUDI</span>
+        </button>
+
+      </div>
+
+    </div>
+  </div>
+</div>
+
+
+
+
+
+<div class="modal fade" id="modal-sentinel" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+    <div class="modal-content">
+
+      <div class="modal-header">
+        <div>
+          <span style="font-family:'Space Mono',monospace;font-size:.6rem;letter-spacing:4px;color:var(--ice);opacity:.7">
+            EARTH OBSERVATION SYSTEM
+          </span>
+          <h5 class="modal-title mt-1">SENTINEL-2A / 2B</h5>
+        </div>
+
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+
+      <div class="modal-body">
+
+        <div class="row align-items-center gy-4">
+
+          <!-- IMMAGINE STYLE UNIFORME -->
+          <div class="col-md-4 text-center">
+            <img
+              src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wCEAAkGBwgHBgkIBwgKCgkLDRYPDQwMDRsUFRAWIB0iIiAdHx8kKDQsJCYxJx8fLT0tMTU3Ojo6Iys/RD84QzQ5OjcBCgoKDQwNGg8PGjclHyU3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3N//AABEIAFwAXAMBIgACEQEDEQH/xAAbAAACAwEBAQAAAAAAAAAAAAABAgAFBgQHA//EADIQAAEEAQEFBgUDBQAAAAAAAAEAAgMRBCEFEjFBUQYTInGBoTJCYZHRFGLxFiQ0UsH/xAAYAQADAQEAAAAAAAAAAAAAAAAAAQQDAv/EACERAAICAwABBQEAAAAAAAAAAAABAhEDBDESIUFRcZEi/9oADAMBAAIRAxEAPwDxdRBFbiCilRTAYFFKiCgQVFLUTAiiiiAIooogD4opUVmMYK82P2YzdpbxcW4zGsL7kGp9OXquLYOG7O2rjx0DG17XyWflBF/hemTwujga64poo9WxA7tD911fEfXhVcVFt7TxNRj0r19dZLbMBL2aymRF8c0Mr7oMbYsdbKqsnHlxpO7naGvq6Dg73BK2nax7ocDHhZUM+RI400AHda0WLHCy8aft14rEysLWsdRAdfLp/K11ss8iuRxnxwg6ihEwSqBVkwyilqJgRRRRAHOiltELIZ3bKlZDkOdIfCWUefzBXbNrOaWuxs1zHNcD8ZZ7mlmYpHxSNkie5j2m2uaaIK1rRh5mxzNkNYczum92AXkvPAlxJrh/PELOafxZrj+6ObOjnyNowZGYJJhIxgDi75g1u97m+SrcvHyHYZyXWYQ6ySQBrp4b+L0tXu5Fn4zYXRvilkcwODSaFabwsaXqSAeQWgmyHzyF8tA01nhFBtABvpQAS1cbm65R1sNRV9s8xBRW82jgbOfBNPk4kVsaXOLRumwOoo6qq/paJ+OxzMmRkm6C7eaHDUeiteKSJvJMzKIKtM3s/nYjHyERSRsFucx9UOutKumgnx6/UQyRXw7xhbf3XDTXR2KogCigDlRS2isToYFbbY8zsfZcMe0XOlxHwh0UMZbvX5/KPP7LEKxwNoNgb3UjPD/sCk4xlXkOMnHhr8EZW0HR5P6LGhixg8vdAzd3tNL1rS+PP6ldjdDprpXmPys1BtRsbWOZJUYLy4CrdQBoc/TyXzb2olbKf7dro7sC6I/57LXWlHG5J/oZv6UaNDtK347IAQTO9rBfAt4n2BXW0jSga5eXSln4u0GFkZMLpS+ENDj423TjXAj1+6ucfJhyW3DLG8c+7cDR6qyMlJ2idpoXaRL4YsdhG9kStjF9Lsj7BWNhw+GwQSAefUKtcO+2nCHDwQxue6xwcfCPa1Yczejrs/Q8imusCh7TYWz8fZr5mYsTZi5ojcwbuh56evFY9aftrkf42N9XSEdDw/KzCnyV5ehpHhyohKipDsZRBFMAhFKiCmIZM1xabaSD1BpIiugLDE2vnYshkjyHOcQAe88VgcOKt8XtY9tDKxWu0omJ1WPI/lZhFdxnJe4qRY7bzm7RzzOze3AxrW73Gh191wpUUm79RnKigosBhRQRCYBRSpgmAUUqITEMogimAUUAomB//9k="
+              alt="Sentinel-2 Satellite"
+              style="
+                width:100%;
+                max-width:260px;
+                border-radius:16px;
+                box-shadow:0 0 40px rgba(120,180,255,.25);
+                object-fit:cover;
+              "
+            >
+          </div>
+
+          <div class="col-md-8">
+            <p class="modal-desc">
+              I satelliti Sentinel-2 fanno parte del programma Copernicus e forniscono immagini multispettrali della Terra ad alta risoluzione.
+              Sono fondamentali per il monitoraggio ambientale, l’agricoltura di precisione e la gestione dei disastri naturali.
+            </p>
+
+            <div class="mb-3">
+              <span class="modal-tag">Earth Observation</span>
+              <span class="modal-tag">Multispectral Imaging</span>
+              <span class="modal-tag">Copernicus Program</span>
+            </div>
+          </div>
+
+        </div>
+
+        <hr style="border-color:rgba(123,47,255,.15);margin:24px 0">
+
+        <div class="row g-3">
+
+          <div class="col-md-6">
+
+            <div class="planet-stat">
+              <span class="stat-key">Risoluzione</span>
+              <span class="stat-val">10 m</span>
+            </div>
+
+            <div class="planet-stat">
+              <span class="stat-key">Bande spettrali</span>
+              <span class="stat-val">13</span>
+            </div>
+
+            <div class="planet-stat">
+              <span class="stat-key">Swath width</span>
+              <span class="stat-val">290 km</span>
+            </div>
+
+            <div class="planet-stat">
+              <span class="stat-key">Tempo revisita</span>
+              <span class="stat-val">5 giorni</span>
+            </div>
+
+            <div class="planet-stat">
+              <span class="stat-key">Orbita</span>
+              <span class="stat-val">786 km SSO</span>
+            </div>
+
+            <div class="planet-stat">
+              <span class="stat-key">Dati</span>
+              <span class="stat-val">Open Access</span>
+            </div>
+
+          </div>
+
+          <div class="col-md-6">
+
+            <p style="font-family:'Space Mono',monospace;font-size:.6rem;letter-spacing:3px;color:var(--ice);margin-bottom:12px;opacity:.7">
+              // CURIOSITÀ
+            </p>
+
+            <p style="font-size:.78rem;color:var(--text-muted);padding:8px 0;border-bottom:1px solid rgba(255,255,255,.05)">
+              → Copertura globale completa ogni 5 giorni
+            </p>
+
+            <p style="font-size:.78rem;color:var(--text-muted);padding:8px 0;border-bottom:1px solid rgba(255,255,255,.05)">
+              → Usato per agricoltura, foreste, clima e disastri naturali
+            </p>
+
+            <p style="font-size:.78rem;color:var(--text-muted);padding:8px 0;border-bottom:1px solid rgba(255,255,255,.05)">
+              → Missione del programma :contentReference[oaicite:0]{index=0} Copernicus
+            </p>
+
+          </div>
+
+        </div>
+
+      </div>
+
+      <div class="modal-footer">
+
+        <span style="font-family:'Space Mono',monospace;font-size:.58rem;color:var(--text-muted);letter-spacing:1px">
+          Fonte: ESA / Copernicus
+        </span>
+
+        <button type="button" class="btn-cosmos" data-bs-dismiss="modal">
+          <span>CHIUDI</span>
+        </button>
+
+      </div>
+
+    </div>
+  </div>
+</div>
+
+
+
+
+
+
+<div class="modal fade" id="modal-hubble" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+    <div class="modal-content">
+
+      <div class="modal-header">
+        <div>
+          <span style="font-family:'Space Mono',monospace;font-size:.6rem;letter-spacing:4px;color:var(--ice);opacity:.7">
+            ORBITAL SPACE TELESCOPE
+          </span>
+          <h5 class="modal-title mt-1">HUBBLE SPACE TELESCOPE</h5>
+        </div>
+
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+
+      <div class="modal-body">
+
+        <div class="row align-items-center gy-4">
+
+          <!-- IMMAGINE STYLE UNIFORME -->
+          <div class="col-md-4 text-center">
+            <img
+              src="https://images.unsplash.com/photo-1502134249126-9f3755a50d78?w=800&q=85"
+              alt="Hubble Space Telescope"
+              style="
+                width:100%;
+                max-width:260px;
+                border-radius:16px;
+                box-shadow:0 0 40px rgba(120,180,255,.25);
+                object-fit:cover;
+              "
+            >
+          </div>
+
+          <div class="col-md-8">
+            <p class="modal-desc">
+              Il telescopio spaziale Hubble è uno dei più importanti strumenti scientifici mai costruiti.
+              Ha rivoluzionato l’astronomia moderna osservando galassie lontane, buchi neri supermassicci e contribuendo alla misura dell’espansione dell’universo.
+            </p>
+
+            <div class="mb-3">
+              <span class="modal-tag">Space Telescope</span>
+              <span class="modal-tag">Low Earth Orbit</span>
+              <span class="modal-tag">UV–Visible–IR</span>
+            </div>
+          </div>
+
+        </div>
+
+        <hr style="border-color:rgba(123,47,255,.15);margin:24px 0">
+
+        <div class="row g-3">
+
+          <div class="col-md-6">
+
+            <div class="planet-stat">
+              <span class="stat-key">Diametro specchio</span>
+              <span class="stat-val">2,4 m</span>
+            </div>
+
+            <div class="planet-stat">
+              <span class="stat-key">Anno lancio</span>
+              <span class="stat-val">1990</span>
+            </div>
+
+            <div class="planet-stat">
+              <span class="stat-key">Orbita</span>
+              <span class="stat-val">540 km LEO</span>
+            </div>
+
+            <div class="planet-stat">
+              <span class="stat-key">Spettro</span>
+              <span class="stat-val">UV – IR</span>
+            </div>
+
+            <div class="planet-stat">
+              <span class="stat-key">Missioni servizio</span>
+              <span class="stat-val">5</span>
+            </div>
+
+            <div class="planet-stat">
+              <span class="stat-key">Operatività</span>
+              <span class="stat-val">35+ anni</span>
+            </div>
+
+          </div>
+
+          <div class="col-md-6">
+
+            <p style="font-family:'Space Mono',monospace;font-size:.6rem;letter-spacing:3px;color:var(--ice);margin-bottom:12px;opacity:.7">
+              // CURIOSITÀ
+            </p>
+
+            <p style="font-size:.78rem;color:var(--text-muted);padding:8px 0;border-bottom:1px solid rgba(255,255,255,.05)">
+              → Ha contribuito alla scoperta dell’espansione accelerata dell’universo
+            </p>
+
+            <p style="font-size:.78rem;color:var(--text-muted);padding:8px 0;border-bottom:1px solid rgba(255,255,255,.05)">
+              → Ha osservato galassie primordiali e buchi neri supermassicci
+            </p>
+
+            <p style="font-size:.78rem;color:var(--text-muted);padding:8px 0;border-bottom:1px solid rgba(255,255,255,.05)">
+              → Missione congiunta di :contentReference[oaicite:0]{index=0} e ESA
+            </p>
+
+          </div>
+
+        </div>
+
+      </div>
+
+      <div class="modal-footer">
+
+        <span style="font-family:'Space Mono',monospace;font-size:.58rem;color:var(--text-muted);letter-spacing:1px">
+          Fonte: NASA / ESA
+        </span>
+
+        <button type="button" class="btn-cosmos" data-bs-dismiss="modal">
+          <span>CHIUDI</span>
+        </button>
+
+      </div>
+
+    </div>
+  </div>
+</div>
+
+
+
+
+
+
+
+
+<div class="modal fade" id="modal-cosmo" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+    <div class="modal-content">
+
+      <div class="modal-header">
+        <div>
+          <span style="font-family:'Space Mono',monospace;font-size:.6rem;letter-spacing:4px;color:var(--ice);opacity:.7">
+            SAR EARTH OBSERVATION SYSTEM
+          </span>
+          <h5 class="modal-title mt-1">COSMO-SKYMED 2ª GENERAZIONE</h5>
+        </div>
+
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+
+      <div class="modal-body">
+
+        <div class="row align-items-center gy-4">
+
+          <!-- IMMAGINE STYLE UNIFORME -->
+          <div class="col-md-4 text-center">
+            <img
+              src="https://images.unsplash.com/photo-1446776877081-d282a0f896e2?w=800&q=85"
+              alt="COSMO SkyMed"
+              style="
+                width:100%;
+                max-width:260px;
+                border-radius:16px;
+                box-shadow:0 0 40px rgba(120,180,255,.25);
+                object-fit:cover;
+              "
+            >
+          </div>
+
+          <div class="col-md-8">
+            <p class="modal-desc">
+              COSMO-SkyMed è il sistema satellitare radar italiano per osservazione della Terra in ogni condizione meteo e di illuminazione.
+              La seconda generazione migliora risoluzione e capacità di monitoraggio per applicazioni civili e di difesa.
+            </p>
+
+            <div class="mb-3">
+              <span class="modal-tag">SAR Radar</span>
+              <span class="modal-tag">All-Weather Imaging</span>
+              <span class="modal-tag">Dual Use System</span>
+            </div>
+          </div>
+
+        </div>
+
+        <hr style="border-color:rgba(123,47,255,.15);margin:24px 0">
+
+        <div class="row g-3">
+
+          <div class="col-md-6">
+
+            <div class="planet-stat">
+              <span class="stat-key">Risoluzione massima</span>
+              <span class="stat-val">40 cm</span>
+            </div>
+
+            <div class="planet-stat">
+              <span class="stat-key">Numero satelliti</span>
+              <span class="stat-val">4</span>
+            </div>
+
+            <div class="planet-stat">
+              <span class="stat-key">Orbita</span>
+              <span class="stat-val">619 km SSO</span>
+            </div>
+
+            <div class="planet-stat">
+              <span class="stat-key">Sensore</span>
+              <span class="stat-val">SAR</span>
+            </div>
+
+            <div class="planet-stat">
+              <span class="stat-key">Copertura</span>
+              <span class="stat-val">24/7</span>
+            </div>
+
+            <div class="planet-stat">
+              <span class="stat-key">Operatore</span>
+              <span class="stat-val">ASI + Difesa Italiana</span>
+            </div>
+
+          </div>
+
+          <div class="col-md-6">
+
+            <p style="font-family:'Space Mono',monospace;font-size:.6rem;letter-spacing:3px;color:var(--ice);margin-bottom:12px;opacity:.7">
+              // CURIOSITÀ
+            </p>
+
+            <p style="font-size:.78rem;color:var(--text-muted);padding:8px 0;border-bottom:1px solid rgba(255,255,255,.05)">
+              → Opera indipendentemente da nuvole e illuminazione solare
+            </p>
+
+            <p style="font-size:.78rem;color:var(--text-muted);padding:8px 0;border-bottom:1px solid rgba(255,255,255,.05)">
+              → Usato per emergenze, sicurezza e monitoraggio ambientale
+            </p>
+
+            <p style="font-size:.78rem;color:var(--text-muted);padding:8px 0;border-bottom:1px solid rgba(255,255,255,.05)">
+              → Programma gestito dall’:contentReference[oaicite:0]{index=0}
+            </p>
+
+          </div>
+
+        </div>
+
+      </div>
+
+      <div class="modal-footer">
+
+        <span style="font-family:'Space Mono',monospace;font-size:.58rem;color:var(--text-muted);letter-spacing:1px">
+          Fonte: ASI / Ministero della Difesa
+        </span>
+
+        <button type="button" class="btn-cosmos" data-bs-dismiss="modal">
+          <span>CHIUDI</span>
+        </button>
+
+      </div>
+
+    </div>
+  </div>
+</div>
+
+
+
+
+
+
+
+<div class="modal fade" id="modal-iss" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+    <div class="modal-content">
+
+      <div class="modal-header">
+        <div>
+          <span style="font-family:'Space Mono',monospace;font-size:.6rem;letter-spacing:4px;color:var(--ice);opacity:.7">
+            LOW EARTH ORBIT OUTPOST
+          </span>
+          <h5 class="modal-title mt-1">STAZIONE SPAZIALE INTERNAZIONALE</h5>
+        </div>
+
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+
+      <div class="modal-body">
+
+        <div class="row align-items-center gy-4">
+
+          <div class="col-md-4 text-center">
+            <img
+              src="https://images.unsplash.com/photo-1446941611757-91d2c3bd3d45?w=800&q=85"
+              alt="International Space Station"
+              style="
+                width:100%;
+                max-width:260px;
+                border-radius:16px;
+                box-shadow:0 0 40px rgba(120,180,255,.25);
+                object-fit:cover;
+              "
+            >
+          </div>
+
+          <div class="col-md-8">
+            <p class="modal-desc">
+              La Stazione Spaziale Internazionale è il più grande laboratorio orbitante mai costruito,
+              frutto della collaborazione tra NASA, ESA, Roscosmos, JAXA e CSA.
+              Permette ricerca scientifica in microgravità e presenza umana continua nello spazio dal 1998.
+            </p>
+
+            <div class="mb-3">
+              <span class="modal-tag">Microgravity Lab</span>
+              <span class="modal-tag">International Cooperation</span>
+              <span class="modal-tag">Continuous Human Presence</span>
+            </div>
+          </div>
+
+        </div>
+
+        <hr style="border-color:rgba(123,47,255,.15);margin:24px 0">
+
+        <div class="row g-3">
+
+          <div class="col-md-6">
+
+            <div class="planet-stat">
+              <span class="stat-key">Massa</span>
+              <span class="stat-val">420 t</span>
+            </div>
+
+            <div class="planet-stat">
+              <span class="stat-key">Equipaggio</span>
+              <span class="stat-val">Fino a 7</span>
+            </div>
+
+            <div class="planet-stat">
+              <span class="stat-key">Orbita</span>
+              <span class="stat-val">408 km LEO</span>
+            </div>
+
+            <div class="planet-stat">
+              <span class="stat-key">Velocità</span>
+              <span class="stat-val">27.600 km/h</span>
+            </div>
+
+            <div class="planet-stat">
+              <span class="stat-key">Orbite/giorno</span>
+              <span class="stat-val">16</span>
+            </div>
+
+            <div class="planet-stat">
+              <span class="stat-key">Fine missione</span>
+              <span class="stat-val">~2030</span>
+            </div>
+
+          </div>
+
+          <div class="col-md-6">
+
+            <p style="font-family:'Space Mono',monospace;font-size:.6rem;letter-spacing:3px;color:var(--ice);margin-bottom:12px;opacity:.7">
+              // CURIOSITÀ
+            </p>
+
+            <p style="font-size:.78rem;color:var(--text-muted);padding:8px 0;border-bottom:1px solid rgba(255,255,255,.05)">
+              → Ha ospitato astronauti di oltre 15 nazioni
+            </p>
+
+            <p style="font-size:.78rem;color:var(--text-muted);padding:8px 0;border-bottom:1px solid rgba(255,255,255,.05)">
+              → Il primo modulo è stato lanciato nel 1998
+            </p>
+
+            <p style="font-size:.78rem;color:var(--text-muted);padding:8px 0;border-bottom:1px solid rgba(255,255,255,.05)">
+              → Programma congiunto di NASA, ESA, Roscosmos, JAXA e CSA
+            </p>
+
+          </div>
+
+        </div>
+
+      </div>
+
+      <div class="modal-footer">
+
+        <span style="font-family:'Space Mono',monospace;font-size:.58rem;color:var(--text-muted);letter-spacing:1px">
+          Fonte: NASA / ESA / ISS Program
+        </span>
+
+        <button type="button" class="btn-cosmos" data-bs-dismiss="modal">
+          <span>CHIUDI</span>
+        </button>
+
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<div class="modal fade" id="modal-tiangong" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+    <div class="modal-content">
+
+      <div class="modal-header">
+        <div>
+          <span style="font-family:'Space Mono',monospace;font-size:.6rem;letter-spacing:4px;color:var(--ice);opacity:.7">
+            CHINESE SPACE STATION
+          </span>
+          <h5 class="modal-title mt-1">TIANGONG — 天宫</h5>
+        </div>
+
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+
+      <div class="modal-body">
+
+        <div class="row align-items-center gy-4">
+
+          <div class="col-md-4 text-center">
+            <img
+              src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wCEAAkGBwgHBgkIBwgKCgkLDRYPDQwMDRsUFRAWIB0iIiAdHx8kKDQsJCYxJx8fLT0tMTU3Ojo6Iys/RD84QzQ5OjcBCgoKDQwNGg8PGjclHyU3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3N//AABEIAFwAXAMBIgACEQEDEQH/xAAbAAABBQEBAAAAAAAAAAAAAAAFAAEDBAYHAv/EADgQAAIBAwIDBgQDBgcAAAAAAAECAwAEEQUhEhMxBiJBUXGBFDJhkaGx0QcjM0NiwRUkQnKCkuH/xAAYAQADAQEAAAAAAAAAAAAAAAAAAQIDBP/EACQRAAICAwABAgcAAAAAAAAAAAABAhEDITFBBBITMkJRYbHx/9oADAMBAAIRAxEAPwDhxq3pzRCUieBZl4dgWYY+xqpVnTjF8Uon5nLIOeXji/Gk+Dj0sXa24tiI7YI4b5w7HI9DQ7FF71bP4SXlNPzQe6GVcYyOpB64oTSiOXRbDxpYpqcjFUSNT5pt6frQBJbRpLOiSOUQndguce1Xzp9nxgC/bgxuxtzsfLGaq6dBJcXKxwoXfBOFGaINaXIcx/DTFl3ZQhJGenSplZcarYNvYI4JSkU3NXAIfgK59qr5qa74hO6sCCNiD4GoQxHl9qpEvoqltj++Xaoq9R7Op8iKBIITfwm/2nahtE3GU38sUN2xUxLmN40qVLqaogVOabH1peFAFqxdllypYELsQcYogtzco2Y7iYE9WDnJ8qH2X+oj6VabqPoKh9NI8B87GSeR2JJZiSSeu9edz9PemJ8aY1ZmOSOmKS5pvHen9KADPFYm1WfnzIC5QqUViDgHOxGx3+1DY7SWS2knj3VCBjxPmR6ZX/sKP9lNV07TYnkv9KFxwTI3xQPEYzg8PdO22Cf7Gt7pc3ZJ5IFeWyHNiJWEzfKrkkqxzuTk5H/lJKuFOV9OOetWdOtJb69itbeISyynhRS3Dk+tdon7I9k76J5YYeDuZzFOcdPLJFU+yvZmz06aS4t5YmlZlWNhuwG3Ujpvj5T59fAti0Z+Ps1b9kNPfU+0EEU7yJyxbBuJRnwz4t9egrn7CBslWZPJSM12ftl2T1ftEI1gubaNIi2YzK3C+cf09QPPzrB3/wCzvXLRyqW/Ox4xOG/DY0WFGZsx3G23zU9wcK/0U1ZigTT5IrW/gPNlkxnmcBj34dwQfEH7VFqUtiomht3nd1cqGYKUYA9Rip3ZaqugmnDY8vtTGlVmYqempDbwoAMWl5cCzEXM4oh/LkAddvociqRnSOSRHtonBYnpg1JafwSPL9aq3K/v29qmN2XL5TQ9m2ht7pbr/D2l4XUG2ecorqc5bJ64wNjtvvtV6/1qS4mnvbCcQ20U6i0LjeIqc5675+2MCsgksyfJI496OW+tW0PZebS/hGa6km5hmbBUjIO/j4Vr7X9jMMxftC12z4XkexugTgkKeI/b9KdP2hvLqIvbm1uFkAwFiun5Z2xunymsfzLdvntsHzRj+VV2Uk0nFhZ0J+3dnqz28V7ofxbhu6HweE46jbf39awN7JFNdTS28XJidyyR5zwAnYZoppd5LaJGY0hyqnBaFSwznPexnx86o6gYSUMVukJ3yI2Yg/cnFRe6LcdWUiPKlS9aWaZIqlggkncRwxtI7dFUEk+1a7TuxyxBZdXlK5GeREd/dv0z61o7QWdjCY7SFIF8kXdvVup9678fpPMzmn6hLUTGWmj3FqYIb+2aFrlm5bGQDGAM5G/mPKi+jdmdM1GwTUJ7m54XYjlgBSMHG/WtPDPBPyviLeK4KHKLxgFT59M0X0qO102y5FnaxIhYleLLYz5E0lj+Hlutfwp5PfjpPZlhonZ+12GmtMxGzSyN+WamXTtNUnh0izYAZwUyfzzRp7OCNna5PEzb8ORkfmTVX4BA7sVlRD8nACMn3rq+JE53Gb8go2GlklW0q1BHUBOE1MezGjTRO8lg0J6ARSsDn/kSPwo3Hpt9BAt2JOOMdIzuR4nB9qurHLextc2UHNkQFjEwH5f2qZZIvwChLyzk8mnxC71SOGUpFZIxXm/MxDBeH16/aq0mhajc6el/BayS2xBw0Y4iMMQcgbjcGiEsEsg1R4jHI88vyxvuMuWII9q0ehXHwulW9vJlSqkkHusjHc/n0rhwY1Oe/wA/s7M03COjmTLwkg14rqV7aafqw/z9urSH+cndf7+PvmgU3YSZ3LWV7btCenOBVh9DgGtp+kf0syh6iL7o0c80t2S7cpRjJaqq273BHK5b5/r3qkZ5GyrEEHxI6V7iyGU5PdGw8OuK7HaOWKTLL2NxbxieflIpOBk5J9AKv6ddIeJbm9lKHqqtgH+9DbWJZLmMNnvNg7+GSKa/PJmMUShAHK5UYJArKUr0axjWw1NPYcXBbhOLYADfb8aM6dfSQxfCiUuhz3xHxBfPbAJrnUHeuVAJU8WMqcGjyTSyMbQyOIySOLi7w8ep9KznGvJcXZq31xUtuRJLGwkHc4SoY/Ub+tZybWHsGT/Drlo5yzcXA2e74b9D49KzTpym7jsMnB369f0pxcOqcAxwh8gEVccaQnJsrTaYTbTQQzo5eUSFpVKnbO2d/OitqGjhEa8XEoCv5V4guXiZ+EIcDbiUH8KgLFlMmACx6DoPSlhwrG20PLk962gvbh3y/IbgXZmAPCKOWWtywQCNUt3AOxeMMfvQHTpZV0+5uI5XjliKgMhxxA9QfMUwuGnZpJQrOx3IHD+AwK1e+mS1w//Z"
+              alt="Tiangong Space Station"
+              style="
+                width:100%;
+                max-width:260px;
+                border-radius:16px;
+                box-shadow:0 0 40px rgba(120,180,255,.25);
+                object-fit:cover;
+              "
+            >
+          </div>
+
+          <div class="col-md-8">
+            <p class="modal-desc">
+              Tiangong è la stazione spaziale cinese sviluppata dalla CNSA, composta da moduli abitativi e scientifici.
+              Supporta equipaggi permanenti di taikonauti e rappresenta il principale laboratorio orbitale della Cina.
+            </p>
+
+            <div class="mb-3">
+              <span class="modal-tag">Space Station</span>
+              <span class="modal-tag">LEO Habitat</span>
+              <span class="modal-tag">Crewed Science Lab</span>
+            </div>
+          </div>
+
+        </div>
+
+        <hr style="border-color:rgba(123,47,255,.15);margin:24px 0">
+
+        <div class="row g-3">
+
+          <div class="col-md-6">
+
+            <div class="planet-stat">
+              <span class="stat-key">Moduli</span>
+              <span class="stat-val">3</span>
+            </div>
+
+            <div class="planet-stat">
+              <span class="stat-key">Massa totale</span>
+              <span class="stat-val">~180 t</span>
+            </div>
+
+            <div class="planet-stat">
+              <span class="stat-key">Orbita</span>
+              <span class="stat-val">340–450 km LEO</span>
+            </div>
+
+            <div class="planet-stat">
+              <span class="stat-key">Equipaggio</span>
+              <span class="stat-val">3 taikonauti</span>
+            </div>
+
+            <div class="planet-stat">
+              <span class="stat-key">Completamento</span>
+              <span class="stat-val">2022</span>
+            </div>
+
+            <div class="planet-stat">
+              <span class="stat-key">Espansione</span>
+              <span class="stat-val">Fino a 6 moduli</span>
+            </div>
+
+          </div>
+
+          <div class="col-md-6">
+
+            <p style="font-family:'Space Mono',monospace;font-size:.6rem;letter-spacing:3px;color:var(--ice);margin-bottom:12px;opacity:.7">
+              // CURIOSITÀ
+            </p>
+
+            <p style="font-size:.78rem;color:var(--text-muted);padding:8px 0;border-bottom:1px solid rgba(255,255,255,.05)">
+              → È la prima stazione spaziale cinese completamente indipendente
+            </p>
+
+            <p style="font-size:.78rem;color:var(--text-muted);padding:8px 0;border-bottom:1px solid rgba(255,255,255,.05)">
+              → Supporta missioni di lunga durata per ricerca scientifica
+            </p>
+
+            <p style="font-size:.78rem;color:var(--text-muted);padding:8px 0;border-bottom:1px solid rgba(255,255,255,.05)">
+              → Operata dalla :contentReference[oaicite:0]{index=0}
+            </p>
+
+          </div>
+
+        </div>
+
+      </div>
+
+      <div class="modal-footer">
+
+        <span style="font-family:'Space Mono',monospace;font-size:.58rem;color:var(--text-muted);letter-spacing:1px">
+          Fonte: CNSA
+        </span>
+
+        <button type="button" class="btn-cosmos" data-bs-dismiss="modal">
+          <span>CHIUDI</span>
+        </button>
+
+      </div>
+
+    </div>
+  </div>
+</div>
+
+
+
+
+
+
+<div class="modal fade" id="modal-axiom" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+    <div class="modal-content">
+
+      <div class="modal-header">
+        <div>
+          <span style="font-family:'Space Mono',monospace;font-size:.6rem;letter-spacing:4px;color:var(--ice);opacity:.7">
+            COMMERCIAL SPACE STATION
+          </span>
+          <h5 class="modal-title mt-1">AXIOM STATION</h5>
+        </div>
+
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+
+      <div class="modal-body">
+
+        <div class="row align-items-center gy-4">
+
+          <div class="col-md-4 text-center">
+            <img
+              src="https://images.unsplash.com/photo-1446776858070-70c3d5ed6758?w=800&q=85"
+              alt="Axiom Station"
+              style="
+                width:100%;
+                max-width:260px;
+                border-radius:16px;
+                box-shadow:0 0 40px rgba(120,180,255,.25);
+                object-fit:cover;
+              "
+            >
+          </div>
+
+          <div class="col-md-8">
+            <p class="modal-desc">
+              Axiom Station è la prima stazione spaziale commerciale privata, sviluppata da Axiom Space.
+              Inizierà come estensione della ISS per poi diventare una stazione indipendente dedicata a ricerca, turismo spaziale e missioni private.
+            </p>
+
+            <div class="mb-3">
+              <span class="modal-tag">Commercial Space Station</span>
+              <span class="modal-tag">Private Spaceflight</span>
+              <span class="modal-tag">LEO Habitat</span>
+            </div>
+          </div>
+
+        </div>
+
+        <hr style="border-color:rgba(123,47,255,.15);margin:24px 0">
+
+        <div class="row g-3">
+
+          <div class="col-md-6">
+
+            <div class="planet-stat">
+              <span class="stat-key">Primo modulo</span>
+              <span class="stat-val">2026 (ISS)</span>
+            </div>
+
+            <div class="planet-stat">
+              <span class="stat-key">Autonomia</span>
+              <span class="stat-val">2030+</span>
+            </div>
+
+            <div class="planet-stat">
+              <span class="stat-key">Equipaggio max</span>
+              <span class="stat-val">8</span>
+            </div>
+
+            <div class="planet-stat">
+              <span class="stat-key">Uso</span>
+              <span class="stat-val">Commerciale</span>
+            </div>
+
+            <div class="planet-stat">
+              <span class="stat-key">Supporto</span>
+              <span class="stat-val">NASA</span>
+            </div>
+
+            <div class="planet-stat">
+              <span class="stat-key">Categoria</span>
+              <span class="stat-val">Space Hotel / Lab</span>
+            </div>
+
+          </div>
+
+          <div class="col-md-6">
+
+            <p style="font-family:'Space Mono',monospace;font-size:.6rem;letter-spacing:3px;color:var(--ice);margin-bottom:12px;opacity:.7">
+              // CURIOSITÀ
+            </p>
+
+            <p style="font-size:.78rem;color:var(--text-muted);padding:8px 0;border-bottom:1px solid rgba(255,255,255,.05)">
+              → Prima stazione spaziale completamente commerciale
+            </p>
+
+            <p style="font-size:.78rem;color:var(--text-muted);padding:8px 0;border-bottom:1px solid rgba(255,255,255,.05)">
+              → Inizialmente agganciata alla Stazione Spaziale Internazionale
+            </p>
+
+            <p style="font-size:.78rem;color:var(--text-muted);padding:8px 0;border-bottom:1px solid rgba(255,255,255,.05)">
+              → Progetto supportato da :contentReference[oaicite:0]{index=0} e NASA
+            </p>
+
+          </div>
+
+        </div>
+
+      </div>
+
+      <div class="modal-footer">
+
+        <span style="font-family:'Space Mono',monospace;font-size:.58rem;color:var(--text-muted);letter-spacing:1px">
+          Fonte: Axiom Space / NASA
+        </span>
+
+        <button type="button" class="btn-cosmos" data-bs-dismiss="modal">
+          <span>CHIUDI</span>
+        </button>
+
+      </div>
+
+    </div>
+  </div>
+</div>
+
+
+
+<div class="modal fade" id="modal-gateway" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+    <div class="modal-content">
+
+      <div class="modal-header">
+        <div>
+          <span style="font-family:'Space Mono',monospace;font-size:.6rem;letter-spacing:4px;color:var(--ice);opacity:.7">
+            LUNAR ORBITAL STATION
+          </span>
+          <h5 class="modal-title mt-1">LUNAR GATEWAY</h5>
+        </div>
+
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+
+      <div class="modal-body">
+
+        <div class="row align-items-center gy-4">
+
+          <div class="col-md-4 text-center">
+            <img
+              src="https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?w=800&q=85"
+              alt="Lunar Gateway"
+              style="
+                width:100%;
+                max-width:260px;
+                border-radius:16px;
+                box-shadow:0 0 40px rgba(120,180,255,.25);
+                object-fit:cover;
+              "
+            >
+          </div>
+
+          <div class="col-md-8">
+            <p class="modal-desc">
+              Lunar Gateway è una stazione spaziale in orbita lunare NRHO sviluppata da NASA, ESA, JAXA e CSA.
+              Funziona come punto di transito per le missioni Artemis e futura esplorazione di Marte.
+            </p>
+
+            <div class="mb-3">
+              <span class="modal-tag">Lunar Orbit</span>
+              <span class="modal-tag">Artemis Program</span>
+              <span class="modal-tag">Deep Space Gateway</span>
+            </div>
+          </div>
+
+        </div>
+
+        <hr style="border-color:rgba(123,47,255,.15);margin:24px 0">
+
+        <div class="row g-3">
+
+          <div class="col-md-6">
+
+            <div class="planet-stat">
+              <span class="stat-key">Lancio modulo iniziale</span>
+              <span class="stat-val">2027</span>
+            </div>
+
+            <div class="planet-stat">
+              <span class="stat-key">Orbita</span>
+              <span class="stat-val">NRHO lunare</span>
+            </div>
+
+            <div class="planet-stat">
+              <span class="stat-key">Equipaggio max</span>
+              <span class="stat-val">4</span>
+            </div>
+
+            <div class="planet-stat">
+              <span class="stat-key">Durata missione</span>
+              <span class="stat-val">~30 giorni</span>
+            </div>
+
+            <div class="planet-stat">
+              <span class="stat-key">Vettore</span>
+              <span class="stat-val">Falcon Heavy</span>
+            </div>
+
+            <div class="planet-stat">
+              <span class="stat-key">Partner</span>
+              <span class="stat-val">NASA / ESA / JAXA / CSA</span>
+            </div>
+
+          </div>
+
+          <div class="col-md-6">
+
+            <p style="font-family:'Space Mono',monospace;font-size:.6rem;letter-spacing:3px;color:var(--ice);margin-bottom:12px;opacity:.7">
+              // CURIOSITÀ
+            </p>
+
+            <p style="font-size:.78rem;color:var(--text-muted);padding:8px 0;border-bottom:1px solid rgba(255,255,255,.05)">
+              → Sarà il primo avamposto umano permanente nell’orbita lunare
+            </p>
+
+            <p style="font-size:.78rem;color:var(--text-muted);padding:8px 0;border-bottom:1px solid rgba(255,255,255,.05)">
+              → Supporta le missioni del programma Artemis
+            </p>
+
+            <p style="font-size:.78rem;color:var(--text-muted);padding:8px 0;border-bottom:1px solid rgba(255,255,255,.05)">
+              → Include moduli europei come ESPRIT e I-HAB
+            </p>
+
+          </div>
+
+        </div>
+
+      </div>
+
+      <div class="modal-footer">
+        <span style="font-family:'Space Mono',monospace;font-size:.58rem;color:var(--text-muted);letter-spacing:1px">
+          Fonte: NASA / ESA / JAXA / CSA
+        </span>
+
+        <button type="button" class="btn-cosmos" data-bs-dismiss="modal">
+          <span>CHIUDI</span>
+        </button>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+
+<div class="modal fade" id="modal-jwst" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+    <div class="modal-content">
+
+      <div class="modal-header">
+        <div>
+          <span style="font-family:'Space Mono',monospace;font-size:.6rem;letter-spacing:4px;color:var(--ice);opacity:.7">
+            DEEP SPACE OBSERVATORY
+          </span>
+          <h5 class="modal-title mt-1">JAMES WEBB SPACE TELESCOPE</h5>
+        </div>
+
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+
+      <div class="modal-body">
+
+        <div class="row align-items-center gy-4">
+
+          <div class="col-md-4 text-center">
+            <img
+              src="https://images.unsplash.com/photo-1462331940025-496dfbfc7564?w=800&q=85"
+              alt="James Webb Space Telescope"
+              style="
+                width:100%;
+                max-width:260px;
+                border-radius:16px;
+                box-shadow:0 0 40px rgba(120,180,255,.25);
+                object-fit:cover;
+              "
+            >
+          </div>
+
+          <div class="col-md-8">
+            <p class="modal-desc">
+              Il James Webb Space Telescope è il più potente osservatorio infrarosso mai costruito.
+              Ha permesso di osservare galassie primordiali, studiare atmosfere di esopianeti e ottenere immagini ad altissima profondità dell’universo.
+            </p>
+
+            <div class="mb-3">
+              <span class="modal-tag">Infrared Observatory</span>
+              <span class="modal-tag">Deep Space</span>
+              <span class="modal-tag">Lagrange L2</span>
+            </div>
+          </div>
+
+        </div>
+
+        <hr style="border-color:rgba(123,47,255,.15);margin:24px 0">
+
+        <div class="row g-3">
+
+          <div class="col-md-6">
+
+            <div class="planet-stat">
+              <span class="stat-key">Specchio primario</span>
+              <span class="stat-val">6,5 m</span>
+            </div>
+
+            <div class="planet-stat">
+              <span class="stat-key">Segmenti</span>
+              <span class="stat-val">18 esagonali</span>
+            </div>
+
+            <div class="planet-stat">
+              <span class="stat-key">Spettro</span>
+              <span class="stat-val">0,6–28 µm</span>
+            </div>
+
+            <div class="planet-stat">
+              <span class="stat-key">Temperatura</span>
+              <span class="stat-val">-233°C</span>
+            </div>
+
+            <div class="planet-stat">
+              <span class="stat-key">Posizione</span>
+              <span class="stat-val">L2</span>
+            </div>
+
+            <div class="planet-stat">
+              <span class="stat-key">Costo</span>
+              <span class="stat-val">~10 mld $</span>
+            </div>
+
+          </div>
+
+          <div class="col-md-6">
+
+            <p style="font-family:'Space Mono',monospace;font-size:.6rem;letter-spacing:3px;color:var(--ice);margin-bottom:12px;opacity:.7">
+              // CURIOSITÀ
+            </p>
+
+            <p style="font-size:.78rem;color:var(--text-muted);padding:8px 0;border-bottom:1px solid rgba(255,255,255,.05)">
+              → Ha osservato galassie a oltre 13 miliardi di anni luce
+            </p>
+
+            <p style="font-size:.78rem;color:var(--text-muted);padding:8px 0;border-bottom:1px solid rgba(255,255,255,.05)">
+              → Ha rilevato CO₂ e metano in atmosfere esoplanetarie
+            </p>
+
+            <p style="font-size:.78rem;color:var(--text-muted);padding:8px 0;border-bottom:1px solid rgba(255,255,255,.05)">
+              → Operativo nel punto di Lagrange L2 a 1,5 milioni di km dalla Terra
+            </p>
+
+          </div>
+
+        </div>
+
+      </div>
+
+      <div class="modal-footer">
+
+        <span style="font-family:'Space Mono',monospace;font-size:.58rem;color:var(--text-muted);letter-spacing:1px">
+          Fonte: NASA / ESA / CSA
+        </span>
+
+        <button type="button" class="btn-cosmos" data-bs-dismiss="modal">
+          <span>CHIUDI</span>
+        </button>
+
+      </div>
+
+    </div>
+  </div>
+</div>
+
+
+
+<div class="modal fade" id="modal-solar" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+    <div class="modal-content">
+
+      <div class="modal-header">
+        <div>
+          <span style="font-family:'Space Mono',monospace;font-size:.6rem;letter-spacing:4px;color:var(--ice);opacity:.7">
+            SOLAR MISSION
+          </span>
+          <h5 class="modal-title mt-1">SOLAR ORBITER</h5>
+        </div>
+
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+
+      <div class="modal-body">
+
+        <div class="row align-items-center gy-4">
+
+          <div class="col-md-4 text-center">
+            <img
+              src="https://images.unsplash.com/photo-1518770660439-4636190af475?w=800&q=85"
+              alt="Solar Orbiter"
+              style="
+                width:100%;
+                max-width:260px;
+                border-radius:16px;
+                box-shadow:0 0 40px rgba(120,180,255,.25);
+                object-fit:cover;
+              "
+            >
+          </div>
+
+          <div class="col-md-8">
+            <p class="modal-desc">
+              Solar Orbiter è una missione ESA/NASA progettata per studiare il Sole da distanze ravvicinate,
+              incluse le sue regioni polari, il vento solare e le espulsioni di massa coronale.
+            </p>
+
+            <div class="mb-3">
+              <span class="modal-tag">Solar Probe</span>
+              <span class="modal-tag">Heliospheric Study</span>
+              <span class="modal-tag">ESA/NASA Mission</span>
+            </div>
+          </div>
+
+        </div>
+
+        <hr style="border-color:rgba(123,47,255,.15);margin:24px 0">
+
+        <div class="row g-3">
+
+          <div class="col-md-6">
+
+            <div class="planet-stat">
+              <span class="stat-key">Distanza minima</span>
+              <span class="stat-val">42M km</span>
+            </div>
+
+            <div class="planet-stat">
+              <span class="stat-key">Temperatura scudo</span>
+              <span class="stat-val">500°C</span>
+            </div>
+
+            <div class="planet-stat">
+              <span class="stat-key">Strumenti</span>
+              <span class="stat-val">10</span>
+            </div>
+
+            <div class="planet-stat">
+              <span class="stat-key">Lancio</span>
+              <span class="stat-val">2020</span>
+            </div>
+
+            <div class="planet-stat">
+              <span class="stat-key">Durata missione</span>
+              <span class="stat-val">6+ anni</span>
+            </div>
+
+            <div class="planet-stat">
+              <span class="stat-key">Obiettivo</span>
+              <span class="stat-val">Poli del Sole</span>
+            </div>
+
+          </div>
+
+          <div class="col-md-6">
+
+            <p style="font-family:'Space Mono',monospace;font-size:.6rem;letter-spacing:3px;color:var(--ice);margin-bottom:12px;opacity:.7">
+              // CURIOSITÀ
+            </p>
+
+            <p style="font-size:.78rem;color:var(--text-muted);padding:8px 0;border-bottom:1px solid rgba(255,255,255,.05)">
+              → Prima sonda a osservare direttamente i poli solari
+            </p>
+
+            <p style="font-size:.78rem;color:var(--text-muted);padding:8px 0;border-bottom:1px solid rgba(255,255,255,.05)">
+              → Opera a temperature estreme fino a 500°C sullo scudo termico
+            </p>
+
+            <p style="font-size:.78rem;color:var(--text-muted);padding:8px 0;border-bottom:1px solid rgba(255,255,255,.05)">
+              → Studia vento solare e attività magnetica solare
+            </p>
+
+          </div>
+
+        </div>
+
+      </div>
+
+      <div class="modal-footer">
+
+        <span style="font-family:'Space Mono',monospace;font-size:.58rem;color:var(--text-muted);letter-spacing:1px">
+          Fonte: ESA / NASA
+        </span>
+
+        <button type="button" class="btn-cosmos" data-bs-dismiss="modal">
+          <span>CHIUDI</span>
+        </button>
+
+      </div>
+
+    </div>
+  </div>
+</div>
+
+
+
+<div class="modal fade" id="modal-euclid" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+    <div class="modal-content">
+
+      <div class="modal-header">
+        <div>
+          <span style="font-family:'Space Mono',monospace;font-size:.6rem;letter-spacing:4px;color:var(--ice);opacity:.7">
+            COSMOLOGY MISSION
+          </span>
+          <h5 class="modal-title mt-1">EUCLID</h5>
+        </div>
+
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+
+      <div class="modal-body">
+
+        <div class="row align-items-center gy-4">
+
+          <div class="col-md-4 text-center">
+            <img
+              src="https://images.unsplash.com/photo-1509773896068-7fd415d91e2e?w=800&q=85"
+              alt="Euclid Telescope"
+              style="
+                width:100%;
+                max-width:260px;
+                border-radius:16px;
+                box-shadow:0 0 40px rgba(120,180,255,.25);
+                object-fit:cover;
+              "
+            >
+          </div>
+
+          <div class="col-md-8">
+            <p class="modal-desc">
+              Euclid è una missione ESA dedicata alla mappatura dell’universo oscuro, studiando materia ed energia oscura
+              attraverso l’osservazione di miliardi di galassie fino a distanze cosmologiche estreme.
+            </p>
+
+            <div class="mb-3">
+              <span class="modal-tag">Dark Universe</span>
+              <span class="modal-tag">Cosmology Survey</span>
+              <span class="modal-tag">Lagrange L2</span>
+            </div>
+          </div>
+
+        </div>
+
+        <hr style="border-color:rgba(123,47,255,.15);margin:24px 0">
+
+        <div class="row g-3">
+
+          <div class="col-md-6">
+
+            <div class="planet-stat">
+              <span class="stat-key">Specchio</span>
+              <span class="stat-val">1,2 m</span>
+            </div>
+
+            <div class="planet-stat">
+              <span class="stat-key">Galassie osservate</span>
+              <span class="stat-val">~2 miliardi</span>
+            </div>
+
+            <div class="planet-stat">
+              <span class="stat-key">Profondità campo</span>
+              <span class="stat-val">~10 miliardi a.l.</span>
+            </div>
+
+            <div class="planet-stat">
+              <span class="stat-key">Area cielo</span>
+              <span class="stat-val">15.000 deg²</span>
+            </div>
+
+            <div class="planet-stat">
+              <span class="stat-key">Orbita</span>
+              <span class="stat-val">L2</span>
+            </div>
+
+            <div class="planet-stat">
+              <span class="stat-key">Durata missione</span>
+              <span class="stat-val">6 anni</span>
+            </div>
+
+          </div>
+
+          <div class="col-md-6">
+
+            <p style="font-family:'Space Mono',monospace;font-size:.6rem;letter-spacing:3px;color:var(--ice);margin-bottom:12px;opacity:.7">
+              // CURIOSITÀ
+            </p>
+
+            <p style="font-size:.78rem;color:var(--text-muted);padding:8px 0;border-bottom:1px solid rgba(255,255,255,.05)">
+              → Studia il 95% dell’universo composto da materia ed energia oscura
+            </p>
+
+            <p style="font-size:.78rem;color:var(--text-muted);padding:8px 0;border-bottom:1px solid rgba(255,255,255,.05)">
+              → Costruisce la più grande mappa 3D cosmica mai realizzata
+            </p>
+
+            <p style="font-size:.78rem;color:var(--text-muted);padding:8px 0;border-bottom:1px solid rgba(255,255,255,.05)">
+              → Opera dal punto di Lagrange L2
+            </p>
+
+          </div>
+
+        </div>
+
+      </div>
+
+      <div class="modal-footer">
+
+        <span style="font-family:'Space Mono',monospace;font-size:.58rem;color:var(--text-muted);letter-spacing:1px">
+          Fonte: ESA
+        </span>
+
+        <button type="button" class="btn-cosmos" data-bs-dismiss="modal">
+          <span>CHIUDI</span>
+        </button>
+
+      </div>
+
+    </div>
+  </div>
+</div>
+
+
+
+
+<div class="modal fade" id="modal-juice" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+    <div class="modal-content">
+
+      <div class="modal-header">
+        <div>
+          <span style="font-family:'Space Mono',monospace;font-size:.6rem;letter-spacing:4px;color:var(--ice);opacity:.7">
+            OUTER PLANETS MISSION
+          </span>
+          <h5 class="modal-title mt-1">JUICE</h5>
+        </div>
+
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+
+      <div class="modal-body">
+
+        <div class="row align-items-center gy-4">
+
+          <div class="col-md-4 text-center">
+            <img
+              src="https://images.unsplash.com/photo-1614728423169-3f65fd722b7e?w=800&q=85"
+              alt="JUICE spacecraft"
+              style="
+                width:100%;
+                max-width:260px;
+                border-radius:16px;
+                box-shadow:0 0 40px rgba(120,180,255,.25);
+                object-fit:cover;
+              "
+            >
+          </div>
+
+          <div class="col-md-8">
+            <p class="modal-desc">
+              JUICE (Jupiter Icy Moons Explorer) è una missione ESA dedicata allo studio delle lune ghiacciate di Giove,
+              con particolare attenzione a Ganimede, Europa e Callisto e ai loro potenziali oceani sotterranei.
+            </p>
+
+            <div class="mb-3">
+              <span class="modal-tag">Jovian System</span>
+              <span class="modal-tag">Ice Moon Exploration</span>
+              <span class="modal-tag">Astrobiology Mission</span>
+            </div>
+          </div>
+
+        </div>
+
+        <hr style="border-color:rgba(123,47,255,.15);margin:24px 0">
+
+        <div class="row g-3">
+
+          <div class="col-md-6">
+
+            <div class="planet-stat">
+              <span class="stat-key">Arrivo Giove</span>
+              <span class="stat-val">2031</span>
+            </div>
+
+            <div class="planet-stat">
+              <span class="stat-key">Orbita Ganimede</span>
+              <span class="stat-val">2034</span>
+            </div>
+
+            <div class="planet-stat">
+              <span class="stat-key">Strumenti</span>
+              <span class="stat-val">10</span>
+            </div>
+
+            <div class="planet-stat">
+              <span class="stat-key">Lune principali</span>
+              <span class="stat-val">Europa, Ganimede, Callisto</span>
+            </div>
+
+            <div class="planet-stat">
+              <span class="stat-key">Distanza viaggio</span>
+              <span class="stat-val">~6 miliardi km</span>
+            </div>
+
+            <div class="planet-stat">
+              <span class="stat-key">Durata missione</span>
+              <span class="stat-val">2034+</span>
+            </div>
+
+          </div>
+
+          <div class="col-md-6">
+
+            <p style="font-family:'Space Mono',monospace;font-size:.6rem;letter-spacing:3px;color:var(--ice);margin-bottom:12px;opacity:.7">
+              // CURIOSITÀ
+            </p>
+
+            <p style="font-size:.78rem;color:var(--text-muted);padding:8px 0;border-bottom:1px solid rgba(255,255,255,.05)">
+              → Prima missione dedicata allo studio approfondito delle lune ghiacciate di Giove
+            </p>
+
+            <p style="font-size:.78rem;color:var(--text-muted);padding:8px 0;border-bottom:1px solid rgba(255,255,255,.05)">
+              → Indagherà la possibile abitabilità degli oceani sotterranei
+            </p>
+
+            <p style="font-size:.78rem;color:var(--text-muted);padding:8px 0;border-bottom:1px solid rgba(255,255,255,.05)">
+              → Inserimento in orbita di Ganimede previsto per il 2034
+            </p>
+
+          </div>
+
+        </div>
+
+      </div>
+
+      <div class="modal-footer">
+
+        <span style="font-family:'Space Mono',monospace;font-size:.58rem;color:var(--text-muted);letter-spacing:1px">
+          Fonte: ESA
+        </span>
+
+        <button type="button" class="btn-cosmos" data-bs-dismiss="modal">
+          <span>CHIUDI</span>
+        </button>
+
+      </div>
+
+    </div>
+  </div>
+</div>
+
+
+
+
+
+
+<div class="modal fade" id="modal-longmarch9" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-xl modal-dialog-centered modal-dialog-scrollable">
+    <div class="modal-content">
+      <img class="m-img" src="https://images.unsplash.com/photo-1545156521-77bd85671d30?w=1200&q=85" alt="Long March 9">
+      <div class="m-header">
+        <div class="m-header-left">
+          <div class="m-eyebrow">CNSA / CASC · Super-Vettore · Cina</div>
+          <div class="m-title">Long March 9</div>
+          <div class="m-agency">CASC / CNSA — Wenchang, Hainan — Previsto: 2030+</div>
+        </div>
+        <button class="m-close" data-bs-dismiss="modal" aria-label="Chiudi">✕</button>
+      </div>
+      <div class="m-body">
+        <p class="m-desc">Super-vettore cinese per missioni con equipaggio verso Luna e Marte. Con 140 t in LEO supera anche l'SLS Block 1B. Prevede un primo stadio riutilizzabile. La Cina punta a far atterrare taikonauti sulla Luna entro il 2030, in diretta competizione con il programma Artemis USA.</p>
+        <div class="m-specs-label">Specifiche tecniche</div>
+        <div class="m-specs"><div class="m-spec"><div class="m-spec-val">114 m</div><div class="m-spec-key">Altezza</div></div><div class="m-spec"><div class="m-spec-val">140 t</div><div class="m-spec-key">Carico LEO</div></div><div class="m-spec"><div class="m-spec-val">50 t</div><div class="m-spec-key">Carico TLI</div></div><div class="m-spec"><div class="m-spec-val">4</div><div class="m-spec-key">Booster laterali</div></div><div class="m-spec"><div class="m-spec-val">LOX / Kero</div><div class="m-spec-key">Propellente</div></div><div class="m-spec"><div class="m-spec-val">2030+</div><div class="m-spec-key">Primo volo</div></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal fade" id="modal-neutron" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-xl modal-dialog-centered modal-dialog-scrollable">
+    <div class="modal-content">
+      <img class="m-img" src="https://images.unsplash.com/photo-1516849677043-ef67c9557e16?w=1200&q=85" alt="Neutron">
+      <div class="m-header">
+        <div class="m-header-left">
+          <div class="m-eyebrow">Rocket Lab · Vettore Medio-Pesante · USA</div>
+          <div class="m-title">Neutron</div>
+          <div class="m-agency">Rocket Lab — Wallops Island, Virginia — Previsto: Q4 2026</div>
+        </div>
+        <button class="m-close" data-bs-dismiss="modal" aria-label="Chiudi">✕</button>
+      </div>
+      <div class="m-body">
+        <p class="m-desc">Razzo riutilizzabile medio-pesante di Rocket Lab, competitore diretto del Falcon 9. Corpo in fibra di carbonio, 9 motori Archimedes a metano, fairing integrato nel corpo del razzo. Rocket Lab nel 2025 ha registrato ricavi record da 602 milioni con 21 missioni Electron al 100% di successo.</p>
+        <div class="m-specs-label">Specifiche tecniche</div>
+        <div class="m-specs"><div class="m-spec"><div class="m-spec-val">40 m</div><div class="m-spec-key">Altezza</div></div><div class="m-spec"><div class="m-spec-val">13 t</div><div class="m-spec-key">Carico LEO</div></div><div class="m-spec"><div class="m-spec-val">9</div><div class="m-spec-key">Motori Archimedes</div></div><div class="m-spec"><div class="m-spec-val">LNG + LOX</div><div class="m-spec-key">Propellente</div></div><div class="m-spec"><div class="m-spec-val">Riusabile</div><div class="m-spec-key">1° stadio</div></div><div class="m-spec"><div class="m-spec-val">Q4 2026</div><div class="m-spec-key">Primo volo</div></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal fade" id="modal-starlink" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-xl modal-dialog-centered modal-dialog-scrollable">
+    <div class="modal-content">
+      <img class="m-img" src="https://images.unsplash.com/photo-1562408590-e32931084e23?w=1200&q=85" alt="Starlink">
+      <div class="m-header">
+        <div class="m-header-left">
+          <div class="m-eyebrow">SpaceX · Mega-costellazione LEO · Globale</div>
+          <div class="m-title">Starlink</div>
+          <div class="m-agency">SpaceX — Orbita Bassa 540–570 km — Operativo dal 2019</div>
+        </div>
+        <button class="m-close" data-bs-dismiss="modal" aria-label="Chiudi">✕</button>
+      </div>
+      <div class="m-body">
+        <p class="m-desc">La più grande costellazione satellitare della storia con oltre 6.500 satelliti attivi. Internet a banda larga globale con latenza sotto i 40ms. La generazione V2 Mini aumenta notevolmente la capacità per satellite. Amazon Project Kuiper è il principale concorrente emergente, con i primi lanci avvenuti nel 2025.</p>
+        <div class="m-specs-label">Specifiche tecniche</div>
+        <div class="m-specs"><div class="m-spec"><div class="m-spec-val">6.500+</div><div class="m-spec-key">Satelliti attivi</div></div><div class="m-spec"><div class="m-spec-val">540–570 km</div><div class="m-spec-key">Quota orbita</div></div><div class="m-spec"><div class="m-spec-val">< 40 ms</div><div class="m-spec-key">Latenza</div></div><div class="m-spec"><div class="m-spec-val">250 Mbps</div><div class="m-spec-key">Velocità tipica</div></div><div class="m-spec"><div class="m-spec-val">99,9%</div><div class="m-spec-key">Copertura globale</div></div><div class="m-spec"><div class="m-spec-val">V2 Mini</div><div class="m-spec-key">Generazione attuale</div></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+
+<div class="modal fade" id="modal-galileo" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-xl modal-dialog-centered modal-dialog-scrollable">
+    <div class="modal-content">
+      <img class="m-img" src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=1200&q=85" alt="Galileo">
+      <div class="m-header">
+        <div class="m-header-left">
+          <div class="m-eyebrow">ESA / EUSPA · Navigazione Satellitare · MEO</div>
+          <div class="m-title">Galileo</div>
+          <div class="m-agency">ESA / EUSPA — 30 satelliti — Operativo dal 2016</div>
+        </div>
+        <button class="m-close" data-bs-dismiss="modal" aria-label="Chiudi">✕</button>
+      </div>
+      <div class="m-body">
+        <p class="m-desc">Sistema di navigazione europeo indipendente da GPS, GLONASS e BeiDou. Precisione civile di 1 metro, submillimetrica per uso professionale con il servizio High Accuracy gratuito. Integrato in ogni smartphone moderno venduto in Europa. 30 satelliti in orbita media a 23.222 km.</p>
+        <div class="m-specs-label">Specifiche tecniche</div>
+        <div class="m-specs"><div class="m-spec"><div class="m-spec-val">30</div><div class="m-spec-key">Satelliti in orbita</div></div><div class="m-spec"><div class="m-spec-val">23.222 km</div><div class="m-spec-key">Quota MEO</div></div><div class="m-spec"><div class="m-spec-val">1 m</div><div class="m-spec-key">Precisione civile</div></div><div class="m-spec"><div class="m-spec-val">< 1 mm</div><div class="m-spec-key">Precisione prof.</div></div><div class="m-spec"><div class="m-spec-val">Globale</div><div class="m-spec-key">Copertura</div></div><div class="m-spec"><div class="m-spec-val">EUSPA</div><div class="m-spec-key">Operatore</div></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<div class="modal fade" id="modal-iss" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-xl modal-dialog-centered modal-dialog-scrollable">
+    <div class="modal-content">
+      <img class="m-img" src="https://images.unsplash.com/photo-1446941611757-91d2c3bd3d45?w=1200&q=85" alt="Stazione Spaziale Internazionale">
+      <div class="m-header">
+        <div class="m-header-left">
+          <div class="m-eyebrow">NASA / ESA / Roscosmos / JAXA / CSA</div>
+          <div class="m-title">Stazione Spaziale Internazionale</div>
+          <div class="m-agency">15 nazioni — 408 km LEO — In orbita continua dal 2000</div>
+        </div>
+        <button class="m-close" data-bs-dismiss="modal" aria-label="Chiudi">✕</button>
+      </div>
+      <div class="m-body">
+        <p class="m-desc">Il più grande oggetto mai costruito in orbita: 420 tonnellate, 109 metri di apertura. Nel 2025 ha celebrato 25 anni di presenza umana ininterrotta. Fine 2025: tutti e 8 i portelli occupati simultaneamente per la prima volta nella storia. Dismissione pianificata entro il 2030, sostituita da stazioni commerciali.</p>
+        <div class="m-specs-label">Specifiche tecniche</div>
+        <div class="m-specs"><div class="m-spec"><div class="m-spec-val">420 t</div><div class="m-spec-key">Massa totale</div></div><div class="m-spec"><div class="m-spec-val">7</div><div class="m-spec-key">Astronauti a bordo</div></div><div class="m-spec"><div class="m-spec-val">408 km</div><div class="m-spec-key">Quota orbita</div></div><div class="m-spec"><div class="m-spec-val">27.600 km/h</div><div class="m-spec-key">Velocità orbitale</div></div><div class="m-spec"><div class="m-spec-val">16</div><div class="m-spec-key">Orbite al giorno</div></div><div class="m-spec"><div class="m-spec-val">2030</div><div class="m-spec-key">Dismissione prevista</div></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal fade" id="modal-tiangong" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-xl modal-dialog-centered modal-dialog-scrollable">
+    <div class="modal-content">
+      <img class="m-img" src="https://images.unsplash.com/photo-1567416661576-659e4f5e0e93?w=1200&q=85" alt="Tiangong — 天宫">
+      <div class="m-header">
+        <div class="m-header-left">
+          <div class="m-eyebrow">CNSA · Stazione Spaziale · LEO</div>
+          <div class="m-title">Tiangong — 天宫</div>
+          <div class="m-agency">CNSA / CMSEO — 340–450 km LEO — Completata nel 2022</div>
+        </div>
+        <button class="m-close" data-bs-dismiss="modal" aria-label="Chiudi">✕</button>
+      </div>
+      <div class="m-body">
+        <p class="m-desc">Palazzo Celeste: la stazione spaziale modulare cinese con i moduli Tianhe (centrale), Wentian e Mengtian (laboratori). Ospita 3 taikonauti in rotazione semestrale. Sviluppata in totale autonomia dopo l'esclusione della Cina dall'ISS per motivi politici. Pianificata espansione fino a 6 moduli.</p>
+        <div class="m-specs-label">Specifiche tecniche</div>
+        <div class="m-specs"><div class="m-spec"><div class="m-spec-val">3</div><div class="m-spec-key">Moduli</div></div><div class="m-spec"><div class="m-spec-val">~180 t</div><div class="m-spec-key">Massa totale</div></div><div class="m-spec"><div class="m-spec-val">340–450 km</div><div class="m-spec-key">Quota orbita</div></div><div class="m-spec"><div class="m-spec-val">3</div><div class="m-spec-key">Taikonauti</div></div><div class="m-spec"><div class="m-spec-val">2022</div><div class="m-spec-key">Completamento</div></div><div class="m-spec"><div class="m-spec-val">6 moduli</div><div class="m-spec-key">Espansione pianificata</div></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal fade" id="modal-axiom" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-xl modal-dialog-centered modal-dialog-scrollable">
+    <div class="modal-content">
+      <img class="m-img" src="https://images.unsplash.com/photo-1446776858070-70c3d5ed6758?w=1200&q=85" alt="Axiom Station">
+      <div class="m-header">
+        <div class="m-header-left">
+          <div class="m-eyebrow">Axiom Space · Prima Stazione Commerciale · LEO</div>
+          <div class="m-title">Axiom Station</div>
+          <div class="m-agency">Axiom Space — Cape Canaveral — 1° modulo previsto: 2026</div>
+        </div>
+        <button class="m-close" data-bs-dismiss="modal" aria-label="Chiudi">✕</button>
+      </div>
+      <div class="m-body">
+        <p class="m-desc">Prima stazione spaziale commerciale privata, supportata da NASA nell'ambito della commercializzazione LEO. I moduli AxH1 e AxH2 si agganceranno all'ISS entro il 2026 come hotel spaziale. Dopo la dismissione dell'ISS si separeranno formando una stazione autonoma. Ospiterà turisti, laboratori privati e missioni governative.</p>
+        <div class="m-specs-label">Specifiche tecniche</div>
+        <div class="m-specs"><div class="m-spec"><div class="m-spec-val">2026</div><div class="m-spec-key">1° modulo all'ISS</div></div><div class="m-spec"><div class="m-spec-val">2030+</div><div class="m-spec-key">Stazione autonoma</div></div><div class="m-spec"><div class="m-spec-val">8</div><div class="m-spec-key">Astronauti max</div></div><div class="m-spec"><div class="m-spec-val">Privata</div><div class="m-spec-key">Gestione</div></div><div class="m-spec"><div class="m-spec-val">NASA</div><div class="m-spec-key">Supporto istituzionale</div></div><div class="m-spec"><div class="m-spec-val">Hotel</div><div class="m-spec-key">Uso commerciale</div></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal fade" id="modal-gateway" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-xl modal-dialog-centered modal-dialog-scrollable">
+    <div class="modal-content">
+      <img class="m-img" src="https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?w=1200&q=85" alt="Lunar Gateway">
+      <div class="m-header">
+        <div class="m-header-left">
+          <div class="m-eyebrow">NASA / ESA / JAXA / CSA · Orbita Lunare</div>
+          <div class="m-title">Lunar Gateway</div>
+          <div class="m-agency">NASA / ESA / JAXA / CSA — NRHO Lunare — Lancio PPE+HALO: 2027</div>
+        </div>
+        <button class="m-close" data-bs-dismiss="modal" aria-label="Chiudi">✕</button>
+      </div>
+      <div class="m-body">
+        <p class="m-desc">Stazione spaziale in orbita lunare altamente ellittica (NRHO). Base di sosta per le missioni Artemis sulla superficie lunare e trampolino verso Marte. I moduli PPE e HALO saranno lanciati insieme su Falcon Heavy. L'ESA contribuisce con i moduli ESPRIT (comunicazioni) e LUNAR I-HAB (abitativo).</p>
+        <div class="m-specs-label">Specifiche tecniche</div>
+        <div class="m-specs"><div class="m-spec"><div class="m-spec-val">2027</div><div class="m-spec-key">Lancio PPE + HALO</div></div><div class="m-spec"><div class="m-spec-val">NRHO</div><div class="m-spec-key">Tipo orbita</div></div><div class="m-spec"><div class="m-spec-val">4</div><div class="m-spec-key">Astronauti</div></div><div class="m-spec"><div class="m-spec-val">30 giorni</div><div class="m-spec-key">Missione massima</div></div><div class="m-spec"><div class="m-spec-val">Falcon Heavy</div><div class="m-spec-key">Vettore lancio</div></div><div class="m-spec"><div class="m-spec-val">ESA / JAXA</div><div class="m-spec-key">Contributi</div></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal fade" id="modal-jwst" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-xl modal-dialog-centered modal-dialog-scrollable">
+    <div class="modal-content">
+      <img class="m-img" src="https://images.unsplash.com/photo-1462331940025-496dfbfc7564?w=1200&q=85" alt="James Webb Space Telescope">
+      <div class="m-header">
+        <div class="m-header-left">
+          <div class="m-eyebrow">NASA / ESA / CSA · Osservatorio Infrarosso · L2</div>
+          <div class="m-title">James Webb Space Telescope</div>
+          <div class="m-agency">NASA / ESA / CSA — L2, 1,5 milioni km — Operativo dal luglio 2022</div>
+        </div>
+        <button class="m-close" data-bs-dismiss="modal" aria-label="Chiudi">✕</button>
+      </div>
+      <div class="m-body">
+        <p class="m-desc">Ha già rivoluzionato l'astronomia: Deep Field più profondo mai catturato, CO₂ e metano rilevati in atmosfere di esopianeti (potenziali indicatori di vita), i Pilastri della Creazione in infrarosso con risoluzione impossibile per Hubble, e galassie a 13,4 miliardi di anni luce che sfidano i modelli cosmologici standard.</p>
+        <div class="m-specs-label">Specifiche tecniche</div>
+        <div class="m-specs"><div class="m-spec"><div class="m-spec-val">6,5 m</div><div class="m-spec-key">Specchio primario</div></div><div class="m-spec"><div class="m-spec-val">18</div><div class="m-spec-key">Segmenti esagonali</div></div><div class="m-spec"><div class="m-spec-val">0,6–28 µm</div><div class="m-spec-key">Lunghezze d'onda</div></div><div class="m-spec"><div class="m-spec-val">–233 °C</div><div class="m-spec-key">Temperatura operativa</div></div><div class="m-spec"><div class="m-spec-val">L2</div><div class="m-spec-key">Posizione nello spazio</div></div><div class="m-spec"><div class="m-spec-val">$10 mld</div><div class="m-spec-key">Costo totale sviluppo</div></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+
+<div class="modal fade" id="modal-euclid" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-xl modal-dialog-centered modal-dialog-scrollable">
+    <div class="modal-content">
+      <img class="m-img" src="https://images.unsplash.com/photo-1509773896068-7fd415d91e2e?w=1200&q=85" alt="Euclid">
+      <div class="m-header">
+        <div class="m-header-left">
+          <div class="m-eyebrow">ESA · Materia Oscura & Energia Oscura · L2</div>
+          <div class="m-title">Euclid</div>
+          <div class="m-agency">ESA — Punto Lagrange L2 — Lanciato luglio 2023</div>
+        </div>
+        <button class="m-close" data-bs-dismiss="modal" aria-label="Chiudi">✕</button>
+      </div>
+      <div class="m-body">
+        <p class="m-desc">Missione per mappare in 3D la struttura su larga scala dell'universo e studiare materia oscura ed energia oscura — che insieme costituiscono il 95% del cosmo. Osserverà 2 miliardi di galassie fino a 10 miliardi di anni luce nei prossimi 6 anni tramite weak gravitational lensing e clustering galattico.</p>
+        <div class="m-specs-label">Specifiche tecniche</div>
+        <div class="m-specs"><div class="m-spec"><div class="m-spec-val">1,2 m</div><div class="m-spec-key">Specchio</div></div><div class="m-spec"><div class="m-spec-val">2 miliardi</div><div class="m-spec-key">Galassie osservate</div></div><div class="m-spec"><div class="m-spec-val">10 Glyr</div><div class="m-spec-key">Profondità campo</div></div><div class="m-spec"><div class="m-spec-val">15.000 deg²</div><div class="m-spec-key">Area cielo mappata</div></div><div class="m-spec"><div class="m-spec-val">L2</div><div class="m-spec-key">Posizione orbitale</div></div><div class="m-spec"><div class="m-spec-val">6 anni</div><div class="m-spec-key">Durata missione</div></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal fade" id="modal-juice" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-xl modal-dialog-centered modal-dialog-scrollable">
+    <div class="modal-content">
+      <img class="m-img" src="https://images.unsplash.com/photo-1614728423169-3f65fd722b7e?w=1200&q=85" alt="JUICE — Jupiter Icy Moons Explorer">
+      <div class="m-header">
+        <div class="m-header-left">
+          <div class="m-eyebrow">ESA · Sistema di Giove · 2023–2034</div>
+          <div class="m-title">JUICE — Jupiter Icy Moons Explorer</div>
+          <div class="m-agency">ESA — Lanciato aprile 2023 — Arrivo a Giove: luglio 2031</div>
+        </div>
+        <button class="m-close" data-bs-dismiss="modal" aria-label="Chiudi">✕</button>
+      </div>
+      <div class="m-body">
+        <p class="m-desc">La missione ESA più ambiziosa verso il sistema solare esterno. Studia le lune ghiacciate Europa, Ganimede e Callisto alla ricerca di oceani sotterranei abitabili. Nel 2034 sarà la prima sonda a orbitare attorno a una luna di un altro pianeta — Ganimede, con un oceano stimato di 800 km di profondità.</p>
+        <div class="m-specs-label">Specifiche tecniche</div>
+        <div class="m-specs"><div class="m-spec"><div class="m-spec-val">2031</div><div class="m-spec-key">Arrivo a Giove</div></div><div class="m-spec"><div class="m-spec-val">2034</div><div class="m-spec-key">Orbita Ganimede</div></div><div class="m-spec"><div class="m-spec-val">10</div><div class="m-spec-key">Strumenti scientifici</div></div><div class="m-spec"><div class="m-spec-val">800 km</div><div class="m-spec-key">Oceano di Ganimede</div></div><div class="m-spec"><div class="m-spec-val">Europa</div><div class="m-spec-key">Luna prioritaria</div></div><div class="m-spec"><div class="m-spec-val">~6G km</div><div class="m-spec-key">Distanza percorsa</div></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal fade" id="modal-perseverance" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+    <div class="modal-content">
+
+      <div class="modal-header">
+        <div>
+          <span style="font-family:'Space Mono',monospace;font-size:.6rem;letter-spacing:4px;color:var(--ice);opacity:.7">
+            MARS ROVER · NASA · JEZERO CRATER
+          </span>
+          <h5 class="modal-title mt-1">PERSEVERANCE</h5>
+        </div>
+
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+
+      <div class="modal-body">
+
+        <div class="row align-items-center gy-4">
+
+          <div class="col-md-4 text-center">
+            <img
+              src="https://images.unsplash.com/photo-1446776858070-70c3d5ed6758?w=800&q=85"
+              alt="Perseverance Rover"
+              style="
+                width:100%;
+                max-width:260px;
+                border-radius:16px;
+                box-shadow:0 0 40px rgba(120,180,255,.25);
+                object-fit:cover;
+              "
+            >
+          </div>
+
+          <div class="col-md-8">
+            <p class="modal-desc">
+              Rover di quinta generazione su Marte, progettato per la ricerca di tracce di vita antica nel cratere Jezero.
+              Produce ossigeno dall’atmosfera marziana tramite MOXIE e raccoglie campioni per il futuro ritorno sulla Terra.
+            </p>
+
+            <div class="mb-3">
+              <span class="modal-tag">Astrobiologia</span>
+              <span class="modal-tag">Sample Return</span>
+              <span class="modal-tag">MOXIE</span>
+            </div>
+          </div>
+
+        </div>
+
+        <hr style="border-color:rgba(123,47,255,.15);margin:24px 0">
+
+        <div class="row g-3">
+
+          <div class="col-md-6">
+
+            <div class="planet-stat">
+              <span class="stat-key">Massa</span>
+              <span class="stat-val">1.025 kg</span>
+            </div>
+
+            <div class="planet-stat">
+              <span class="stat-key">Velocità max</span>
+              <span class="stat-val">~300 m/sol</span>
+            </div>
+
+            <div class="planet-stat">
+              <span class="stat-key">Strumenti</span>
+              <span class="stat-val">7</span>
+            </div>
+
+            <div class="planet-stat">
+              <span class="stat-key">Sito di atterraggio</span>
+              <span class="stat-val">Cratere Jezero</span>
+            </div>
+
+            <div class="planet-stat">
+              <span class="stat-key">Tecnologia chiave</span>
+              <span class="stat-val">MOXIE</span>
+            </div>
+
+          </div>
+
+          <div class="col-md-6">
+
+            <p style="font-family:'Space Mono',monospace;font-size:.6rem;letter-spacing:3px;color:var(--ice);margin-bottom:12px;opacity:.7">
+              // CURIOSITÀ
+            </p>
+
+            <p style="font-size:.78rem;color:var(--text-muted);padding:8px 0;border-bottom:1px solid rgba(255,255,255,.05)">
+              → Ha dimostrato la produzione di ossigeno su Marte
+            </p>
+
+            <p style="font-size:.78rem;color:var(--text-muted);padding:8px 0;border-bottom:1px solid rgba(255,255,255,.05)">
+              → Raccoglie campioni per la missione Mars Sample Return
+            </p>
+
+            <p style="font-size:.78rem;color:var(--text-muted);padding:8px 0;border-bottom:1px solid rgba(255,255,255,.05)">
+              → Ha trasportato il drone Ingenuity su Marte
+            </p>
+
+          </div>
+
+        </div>
+
+      </div>
+
+      <div class="modal-footer">
+        <span style="font-family:'Space Mono',monospace;font-size:.58rem;color:var(--text-muted);letter-spacing:1px">
+          Fonte: NASA / JPL
+        </span>
+
+        <button type="button" class="btn-cosmos" data-bs-dismiss="modal">
+          <span>CHIUDI</span>
+        </button>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<div class="modal fade" id="modal-lisa" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+    <div class="modal-content">
+
+      <div class="modal-header">
+        <div>
+          <span style="font-family:'Space Mono',monospace;font-size:.6rem;letter-spacing:4px;color:var(--ice);opacity:.7">
+            GRAVITATIONAL WAVES · ESA · DEEP SPACE
+          </span>
+          <h5 class="modal-title mt-1">LISA — LASER INTERFEROMETER SPACE ANTENNA</h5>
+        </div>
+
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+
+      <div class="modal-body">
+
+        <div class="row align-items-center gy-4">
+
+          <div class="col-md-4 text-center">
+            <img
+              src="https://images.unsplash.com/photo-1464802686167-b939a6910659?w=800&q=85"
+              alt="LISA Mission"
+              style="
+                width:100%;
+                max-width:260px;
+                border-radius:16px;
+                box-shadow:0 0 40px rgba(120,180,255,.25);
+                object-fit:cover;
+              "
+            >
+          </div>
+
+          <div class="col-md-8">
+
+            <p class="modal-desc">
+              LISA è una missione ESA composta da tre satelliti in formazione triangolare progettata per rilevare onde gravitazionali
+              direttamente dallo spazio, aprendo una nuova finestra sull’universo primordiale e sulle fusioni di buchi neri supermassicci.
+            </p>
+
+            <div class="mb-3">
+              <span class="modal-tag">Gravitational Waves</span>
+              <span class="modal-tag">Deep Space Interferometry</span>
+              <span class="modal-tag">ESA Pathfinder</span>
+            </div>
+
+          </div>
+
+        </div>
+
+        <hr style="border-color:rgba(123,47,255,.15);margin:24px 0">
+
+        <div class="row g-3">
+
+          <div class="col-md-6">
+
+            <div class="planet-stat">
+              <span class="stat-key">Lato formazione</span>
+              <span class="stat-val">2,5M km</span>
+            </div>
+
+            <div class="planet-stat">
+              <span class="stat-key">Satelliti</span>
+              <span class="stat-val">3</span>
+            </div>
+
+            <div class="planet-stat">
+              <span class="stat-key">Lancio previsto</span>
+              <span class="stat-val">2035</span>
+            </div>
+
+            <div class="planet-stat">
+              <span class="stat-key">Tecnologia</span>
+              <span class="stat-val">Laser interferometry</span>
+            </div>
+
+            <div class="planet-stat">
+              <span class="stat-key">Durata missione</span>
+              <span class="stat-val">4 anni</span>
+            </div>
+
+          </div>
+
+          <div class="col-md-6">
+
+            <p style="font-family:'Space Mono',monospace;font-size:.6rem;letter-spacing:3px;color:var(--ice);margin-bottom:12px;opacity:.7">
+              // CURIOSITÀ
+            </p>
+
+            <p style="font-size:.78rem;color:var(--text-muted);padding:8px 0;border-bottom:1px solid rgba(255,255,255,.05)">
+              → Rileverà onde gravitazionali impossibili da osservare da Terra
+            </p>
+
+            <p style="font-size:.78rem;color:var(--text-muted);padding:8px 0;border-bottom:1px solid rgba(255,255,255,.05)">
+              → Studierà fusioni di buchi neri supermassicci
+            </p>
+
+            <p style="font-size:.78rem;color:var(--text-muted);padding:8px 0;border-bottom:1px solid rgba(255,255,255,.05)">
+              → Basata su tecnologia dimostrata da LISA Pathfinder (2016)
+            </p>
+
+          </div>
+
+        </div>
+
+      </div>
+
+      <div class="modal-footer">
+        <span style="font-family:'Space Mono',monospace;font-size:.58rem;color:var(--text-muted);letter-spacing:1px">
+          Fonte: ESA / NASA
+        </span>
+
+        <button type="button" class="btn-cosmos" data-bs-dismiss="modal">
+          <span>CHIUDI</span>
+        </button>
+      </div>
+
+    </div>
+  </div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

@@ -1,0 +1,877 @@
+<!DOCTYPE html>
+<html lang="it">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="shortcut icon" href="immagini/universum.png" type="image/x-icon" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+    integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous" />
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bangers&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="sfondo.css">
+  <link rel="stylesheet" href="animation.css">
+  <link rel="stylesheet" href="footer.css">
+  <link rel="stylesheet" href="astro.css">
+  <link rel="stylesheet" href="crediti.css">
+  <link rel="stylesheet" href="tooltip.css">
+  <link rel="stylesheet" href="nav.css">
+  <script src="tooltip.js" defer></script>
+  <title>Universum – Astronomia & Universo</title>
+
+</head>
+
+<body>
+  <canvas id="outerspace"></canvas>
+
+  <!-- ===== NAVBAR ===== -->
+   <header>
+    <nav class="navbar navbar-dark fixed-top" style="background-color: #070010">
+      <div class="container-fluid">
+        <p class="logo bangers-regular" style="margin:0">
+          <a href="index.html" class="text-purple">
+            <img src="immagini/universum.png" alt="torna alla home" width="70px" height="70px" />
+            Universum
+          </a>
+        </p>
+        <button class="navbar-toggler" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasDarkNavbar"
+          aria-controls="offcanvasDarkNavbar" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="offcanvas offcanvas-end text-bg-dark" tabindex="-1" id="offcanvasDarkNavbar"
+          aria-labelledby="offcanvasDarkNavbarLabel">
+          <div class="offcanvas-header" style="background-color:#070010">
+            <h5 class="offcanvas-title" id="offcanvasDarkNavbarLabel">
+              <p class="logo bangers-regular" style="background-color:#070010; margin:0">
+                <a href="index.html" class="text-purple">
+                  <img src="immagini/universum.png" alt="torna alla home" width="70px" height="70px" />
+                  Universum
+                </a>
+              </p>
+            </h5>
+            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas"
+              aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body" style="background-color:#070010; overflow-x:hidden">
+            <ul class="navbar-nav justify-content-end flex-grow-1 pe-3">
+              <li class="nav-item"><a class="nav-link active text-purple link" href="index.html"><strong>Home
+                    <span class="exclamation"></span></strong></a></li>
+              <li class="nav-item dropdown">
+                <a class="nav-link dropdown-toggle text-purple link" href="esplorazioni-spaziali.html"
+                  role="button" data-bs-toggle="dropdown"><strong>Esplorazione spaziale<span
+                      class="exclamation"></span></strong></a>
+                <ul class="dropdown-menu dropdown-menu-dark">
+                  <li><a class="dropdown-item text-purple"
+                      href="esplorazioni-spaziali.html#miss-storiche"><strong>Missioni storiche</strong></a></li>
+                  <li><a class="dropdown-item text-purple"
+                      href="esplorazioni-spaziali.html#miss-attuali"><strong>Missioni attuali</strong></a></li>
+                  <li><a class="dropdown-item text-purple"
+                      href="esplorazioni-spaziali.html#prog-futuri"><strong>Progetti futuri</strong></a></li>
+                </ul>
+              </li>
+              <li class="nav-item dropdown">
+                <a class="nav-link dropdown-toggle text-purple link" href="#" role="button"
+                  data-bs-toggle="dropdown"><strong>Astronomia & Universo<span class="exclamation"></span></strong></a>
+                <ul class="dropdown-menu dropdown-menu-dark">
+                  <li><a class="dropdown-item text-purple" href="astromia-universo.html#stelle"><strong>Stelle e
+                        galassie</strong></a></li>
+                  <li><a class="dropdown-item text-purple" href="astromia-universo.html#origine"><strong>Origine
+                        dell'Universo</strong></a></li>
+                  <li><a class="dropdown-item text-purple" href="astromia-universo.html#cosmo"><strong>Fenomeni
+                        cosmici</strong></a></li>
+                </ul>
+              </li>
+              <li class="nav-item dropdown">
+                <a class="nav-link dropdown-toggle text-purple link" href="#" role="button"
+                  data-bs-toggle="dropdown"><strong>Pianeti & corpi celesti<span
+                      class="exclamation"></span></strong></a>
+                <ul class="dropdown-menu dropdown-menu-dark">
+                  <li><a class="dropdown-item text-purple" href="pianeti-corpi-celesti.html#pianeti"><strong>Pianeti del
+                        Sistema Solare</strong></a></li>
+                  <li><a class="dropdown-item text-purple" href="pianeti-corpi-celesti.html#corpi"><strong>Corpi
+                        minori</strong></a></li>
+                  <li><a class="dropdown-item text-purple" href="pianeti-corpi-celesti.html#luna"><strong>Lune e
+                        satelliti (naturali)</strong></a></li>
+                  <li><a class="dropdown-item text-purple" href="pianeti-corpi-celesti.html#extrasolari"><strong>Pianeti
+                        extrasolari</strong></a></li>
+                </ul>
+              </li>
+              <li class="nav-item dropdown">
+                <a class="nav-link dropdown-toggle text-purple link" href="#" role="button"
+                  data-bs-toggle="dropdown"><strong>Tecnologie spaziali<span class="exclamation"></span></strong></a>
+                <ul class="dropdown-menu dropdown-menu-dark">
+                  <li><a class="dropdown-item text-purple" href="tecnologie-spaziali.html#razzi"><strong>Razzi e veicoli
+                        spaziali</strong></a></li>
+                  <li><a class="dropdown-item text-purple" href="tecnologie-spaziali.html#satelliti"><strong>Satelliti
+                        (artificiali)</strong></a></li>
+                  <li><a class="dropdown-item text-purple" href="tecnologie-spaziali.html#spaziali"><strong>Stazioni
+                        spaziali</strong></a></li>
+                  <li><a class="dropdown-item text-purple" href="tecnologie-spaziali.html#strumenti"><strong>Strumenti
+                        scientifici</strong></a></li>
+                </ul>
+              </li>
+              <li class="nav-item"><a class="nav-link text-purple link"
+                  href="vita-universo.html"><strong>Vita nell'universo<span class="exclamation"></span></strong></a>
+              </li>
+             
+            </ul>
+          </div>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <!-- ═══════════════ HERO ═══════════════ -->
+  <section class="astro-hero">
+    <div class="astro-hero-content Fadeup">
+      <p class="astro-hero-eyebrow">Universum · Astronomia & Universo</p>
+      <h1 class="bangers-regular">Stelle, Galassie<br><span>&amp; Cosmo</span></h1>
+      <p class="astro-hero-sub">
+        Dal Big Bang ai buchi neri, dalle nebulose alle galassie più lontane mai osservate.
+        Un viaggio attraverso 13,8 miliardi di anni di universo.
+      </p>
+      <nav class="astro-hero-nav">
+        <a href="#stelle">✦ Stelle &amp; Galassie</a>
+        <a href="#origine">◉ Nascita dell'Universo</a>
+        <a href="#cosmo">⁂ Fenomeni Cosmici</a>
+      </nav>
+    </div>
+  </section>
+
+  <!-- ═══════════════ STELLE & GALASSIE ═══════════════ -->
+  <section class="astro-section astro-section-stelle" id="stelle">
+    <div class="astro-container">
+      <h2 class="astro-section-title bangers-regular Autoshow">✦ Stelle &amp; Galassie</h2>
+      <p class="astro-section-sub">I mattoni luminosi dell'universo — da singole stelle al Hubble Deep Field</p>
+      <div class="astro-section-divider"></div>
+
+      <!-- Magazine row 1 -->
+      <div class="astro-magazine Fadeup">
+        <div class="astro-mag-text">
+          <h3>Cosa sono le stelle?</h3>
+          <p>Una stella è una sfera di plasma tenuta insieme dalla <span class="termine" data-bs-toggle="tooltip"
+              data-bs-placement="top"
+              title="Forza di gravità: attrazione reciproca tra masse. In una stella la gravità comprime il gas verso il centro, mentre la pressione del plasma e la radiazione spingono verso l'esterno — l'equilibrio tra questi due crea la stabilità stellare">gravità</span>,
+            al cui centro si svolgono reazioni di <span class="termine" data-bs-toggle="tooltip" data-bs-placement="top"
+              title="Fusione nucleare: processo in cui nuclei leggeri (es. idrogeno) si fondono in nuclei più pesanti (es. elio), liberando enormi quantità di energia secondo E=mc². È la fonte di energia del Sole e di tutte le stelle">fusione
+              nucleare</span>. Nel nucleo del Sole, 620 milioni di tonnellate di idrogeno si trasformano in elio ogni
+            secondo, liberando l'energia che illumina la Terra.</p>
+          <p>Le stelle si classificano in base a <span class="termine" data-bs-toggle="tooltip" data-bs-placement="top"
+              title="Classificazione spettrale (OBAFGKM): sequenza di classi stellari in ordine di temperatura decrescente. O e B = stelle blu caldissime (>10.000 K); G = stelle gialle come il Sole (~5.800 K); M = nane rosse fredde (~3.000 K). La sequenza si ricorda con 'Oh Be A Fine Girl/Guy, Kiss Me'">tipo
+              spettrale</span>: dalle giganti blu roventi (classe O) alle nane rosse fredde (classe M). Il Sole è una
+            nana gialla di classe G — una stella del tutto ordinaria tra i 200-400 miliardi di stelle della Via Lattea.
+          </p>
+          <div class="fatto-rapido Fadeup">
+            <span class="fatto-icon">✦</span>
+            <p class="fatto-testo">La stella più vicina al Sole è <strong>Proxima Centauri</strong>, a 4,24 anni luce.
+              Viaggiando alla velocità del suolo ci vorrebbero oltre 37.000 anni per raggiungerla.</p>
+          </div>
+        </div>
+        <div class="astro-mag-img Fadeup">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/8/89/Sagittarius_Star_Cloud.jpg"
+            alt="Pilastri della Creazione – Nebulosa Aquila, Hubble/JWST" onerror="this.src='immagini/astro-univ.png'">
+          <div class="img-credit">
+            <a href="https://it.wikipedia.org/wiki/Stella" target="_blank" rel="noopener">📷 Wikipedia commons –
+              Stelle</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Magazine row 2 (reversed) -->
+      <div class="astro-magazine reverse Fadeup" style="margin-top: 60px;">
+        <div class="astro-mag-img">
+          <img
+            src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/12/Improvement_in_Hubble_images_after_SMM1.jpg/330px-Improvement_in_Hubble_images_after_SMM1.jpg"
+            alt="Galassia" onerror="this.src='immagini/astro-univ.png'">
+          <div class="img-credit">
+            <a href="https://en.wikipedia.org/wiki/Hubble_Deep_Field" target="_blank" rel="noopener">📷 Wikipedia –
+              Galassia </a>
+          </div>
+        </div>
+        <div class="astro-mag-text">
+          <h3>Le galassie: isole nell'universo</h3>
+          <p>Una galassia è un sistema gravitazionalmente legato di stelle, gas, polvere e <span class="termine"
+              data-bs-toggle="tooltip" data-bs-placement="top"
+              title="Materia oscura: componente invisibile dell'universo che non interagisce con la luce ma esercita forza gravitazionale. Costituisce circa il 27% del contenuto totale dell'universo. Non sappiamo ancora cosa sia — è una delle maggiori domande aperte della fisica">materia
+              oscura</span>. L'immagine Hubble Ultra Deep Field (2004) mostrò per la prima volta circa 10.000 galassie
+            in una porzione di cielo grande come la testa di uno spillo tenuta a braccio teso.</p>
+          <p>La Via Lattea è una galassia <span class="termine" data-bs-toggle="tooltip" data-bs-placement="top"
+              title="Galassia a spirale barrata (SBbc): tipo di galassia con un nucleo centrale allungato a forma di barra da cui si dipartono bracci spirali. Il 65% delle galassie note sono spirali. La barra della Via Lattea misura circa 27.000 anni luce">a
+              spirale barrata</span> di circa 100.000 anni luce di diametro, con un <span class="termine"
+              data-bs-toggle="tooltip" data-bs-placement="top"
+              title="Buco nero supermassiccio Sagittarius A* (Sgr A*): si trova al centro della Via Lattea, a ~26.000 anni luce da noi. Ha una massa di 4 milioni di soli. Nel 2022 l'Event Horizon Telescope ha fotografato la sua ombra per la prima volta">buco
+              nero supermassiccio</span> da 4 milioni di masse solari al centro.</p>
+          <div class="fatto-rapido Fadeup">
+            <span class="fatto-icon">✦</span>
+            <p class="fatto-testo">L'universo osservabile contiene circa <strong>2 trilioni di galassie</strong> (2 ×
+              10¹²). Se fossero granelli di sabbia, riempireste 100.000 piscine olimpioniche.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════ NASCITA DELL'UNIVERSO ═══════════════ -->
+  <section class="astro-section astro-section-universo" id="origine">
+    <div class="astro-container">
+      <h2 class="astro-section-title bangers-regular Autoshow">◉ Nascita dell'Universo</h2>
+      <p class="astro-section-sub">Dal Big Bang ai primi atomi — i 13,8 miliardi di anni della storia cosmica</p>
+      <div class="astro-section-divider"></div>
+
+      <div class="astro-magazine Fadeup">
+        <div class="astro-mag-text">
+          <h3>Il Big Bang</h3>
+          <p>Il <span class="termine" data-bs-toggle="tooltip" data-bs-placement="top"
+              title="Big Bang: non un'esplosione nello spazio, ma un'espansione dello spazio stesso. 13,8 miliardi di anni fa tutto l'universo era concentrato in un punto di densità e temperatura infinita (singolarità). La teoria è confermata da tre evidenze: l'espansione dell'universo, la CMB e le abbondanze cosmiche di idrogeno ed elio">Big
+              Bang</span> non fu un'esplosione nello spazio — fu l'espansione dello spazio stesso da uno stato di
+            temperatura e densità estreme. I primi 380.000 anni l'universo era così caldo che la luce non poteva
+            viaggiare liberamente, finché gli atomi si formarono e l'universo diventò <span class="terme termine"
+              data-bs-toggle="tooltip" data-bs-placement="top"
+              title="Trasparenza cosmica (ricombinazione): quando la temperatura scese sotto ~3.000 K, protoni ed elettroni si combinarono in atomi di idrogeno neutri. La luce poté finalmente viaggiare liberamente — questa è la radiazione cosmica di fondo (CMB) che vediamo ancora oggi">trasparente</span>.
+          </p>
+          <p>La prova più diretta del Big Bang è la <span class="termine" data-bs-toggle="tooltip"
+              data-bs-placement="top"
+              title="CMB (Cosmic Microwave Background – Fondo cosmico a microonde): radiazione elettromagnetica relitto del Big Bang, oggi raffreddata a -270,4°C. Rilevata per caso nel 1964 da Penzias e Wilson (Nobel 1978). Le minuscole variazioni di temperatura nella CMB sono i semi da cui si sono formate galassie e strutture cosmiche">radiazione
+              cosmica di fondo (CMB)</span>: una luce fossilizzata che riempie l'intero universo, emessa 380.000 anni
+            dopo il Big Bang e ora raffreddata a soli 2,7 K sopra lo zero assoluto.</p>
+          <div class="fatto-rapido Fadeup">
+            <span class="fatto-icon">◉</span>
+            <p class="fatto-testo">Nei primi <strong>3 minuti</strong> dal Big Bang si formò il 99% dell'idrogeno e
+              dell'elio presenti oggi nell'universo — tutti gli altri elementi pesanti furono creati nelle stelle.</p>
+          </div>
+        </div>
+        <div class="astro-mag-img Fadeup">
+          <img
+            src="https://images-assets.nasa.gov/image/GSFC_20171208_Archive_e000031/GSFC_20171208_Archive_e000031~thumb.jpg"
+            alt="Mappa della radiazione cosmica di fondo – WMAP/Planck" onerror="this.src='immagini/astro-univ.png'">
+          <div class="img-credit">
+            <a href="https://images.nasa.gov/details-GSFC_20171208_Archive_e000031" target="_blank" rel="noopener">📷
+              NASA/WMAP Science Team · Pubblico dominio</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Timeline -->
+      <div class="timeline-wrap Fadeup">
+        <h4 class="timeline-title bangers-regular">Cronologia dell'Universo</h4>
+        <div class="timeline-track">
+
+          <div class="timeline-node" data-info="Singolarità: densità e temperatura infinite" data-bs-toggle="tooltip"
+            data-bs-placement="bottom"
+            title="t=0: singolarità cosmologica. L'universo occupa un volume infinitesimo a temperatura e densità infinite. Le leggi della fisica classica non si applicano.">
+            <div class="timeline-dot dot-bb"></div>
+            <span class="timeline-label">Big Bang</span>
+            <span class="timeline-time">t = 0</span>
+          </div>
+
+          <div class="timeline-node" data-bs-toggle="tooltip" data-bs-placement="bottom"
+            title="Inflazione cosmica: espansione esponenziale in 10⁻³⁶ secondi. L'universo si espanse di un fattore 10²⁶ — più veloce della luce. Spianò la curvatura e distribuì uniformemente la materia.">
+            <div class="timeline-dot dot-sol"></div>
+            <span class="timeline-label">Inflazione</span>
+            <span class="timeline-time">10⁻³⁶ s</span>
+          </div>
+
+          <div class="timeline-node" data-bs-toggle="tooltip" data-bs-placement="bottom"
+            title="Nucleosintesi del Big Bang: nei primi 3 minuti, protoni e neutroni si fondono formando nuclei di deuterio, elio-4 (25%) e tracce di litio. Il restante 75% rimase idrogeno.">
+            <div class="timeline-dot dot-rec"></div>
+            <span class="timeline-label">Nucleosintesi</span>
+            <span class="timeline-time">3 minuti</span>
+          </div>
+
+          <div class="timeline-node" data-bs-toggle="tooltip" data-bs-placement="bottom"
+            title="CMB (radiazione cosmica di fondo): a 380.000 anni la temperatura scende a ~3.000 K. Protoni ed elettroni si combinano in atomi neutri. L'universo diventa trasparente e la luce viaggia libera — questa è la CMB che osserviamo oggi.">
+            <div class="timeline-dot dot-gal"></div>
+            <span class="timeline-label">CMB</span>
+            <span class="timeline-time">380.000 anni</span>
+          </div>
+
+          <div class="timeline-node" data-bs-toggle="tooltip" data-bs-placement="bottom"
+            title="Prime stelle (Population III): stelle massicce formate da puro idrogeno ed elio. Bruciavano intensamente per pochi milioni di anni, poi esplodevano come supernovae, seminando l'universo con i primi elementi pesanti (carbonio, ossigeno, ferro).">
+            <div class="timeline-dot dot-ss"></div>
+            <span class="timeline-label">Prime stelle</span>
+            <span class="timeline-time">200 mln anni</span>
+          </div>
+
+          <div class="timeline-node" data-bs-toggle="tooltip" data-bs-placement="bottom"
+            title="Sistema Solare: si forma dalla collisione di una nube molecolare gigante, probabilmente innescata dall'onda d'urto di una supernova vicina. Il proto-Sole accumula massa nel centro mentre i pianeti si formano dal disco protoplanetario.">
+            <div class="timeline-dot dot-life"></div>
+            <span class="timeline-label">Sistema Solare</span>
+            <span class="timeline-time">9,2 mld anni</span>
+          </div>
+
+          <div class="timeline-node" data-bs-toggle="tooltip" data-bs-placement="bottom"
+            title="Oggi: l'universo ha 13,8 miliardi di anni e si sta espandendo ad accelerazione crescente grazie all'energia oscura (~68% del contenuto totale). Tra ~5 miliardi di anni il Sole si espanderà in gigante rossa, inglobando Mercurio e Venere.">
+            <div class="timeline-dot dot-now"></div>
+            <span class="timeline-label">Oggi</span>
+            <span class="timeline-time">13,8 mld anni</span>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════ FENOMENI COSMICI ═══════════════ -->
+  <section class="astro-section astro-section-fenomeni" id="cosmo">
+    <div class="astro-container">
+      <h2 class="astro-section-title bangers-regular Autoshow">⁂ Fenomeni Cosmici</h2>
+      <p class="astro-section-sub">I processi più estremi dell'universo — da buchi neri a onde gravitazionali</p>
+      <div class="astro-section-divider"></div>
+
+      <div class="fenomeni-grid">
+
+        <!-- Buchi neri -->
+        <div class="fenomeno-card Fadeup" data-bs-toggle="modal" data-bs-target="#modal-buchi-neri">
+          <img class="fenomeno-img" src="https://images-assets.nasa.gov/image/PIA16695/PIA16695~thumb.jpg"
+            alt="Buco nero – Artist concept"
+            onerror="this.style.cssText='height:170px;background:linear-gradient(135deg,#1a0035,#0d0020);display:block'">
+          <div class="fenomeno-body">
+            <span class="fenomeno-tag">Gravità estrema</span>
+            <span class="badge-astro badge-confermato">● Confermato</span>
+            <div class="fenomeno-title bangers-regular">Buchi Neri</div>
+            <p class="fenomeno-desc">Regioni dello spazio dove la gravità è così intensa che nulla — nemmeno la luce —
+              può sfuggire oltre l'<span class="termine" data-bs-toggle="tooltip" data-bs-placement="top"
+                title="Orizzonte degli eventi: superficie immaginaria attorno a un buco nero oltre la quale la velocità di fuga supera quella della luce. Qualsiasi cosa attraversi l'orizzonte è perduta per sempre per l'universo esterno">orizzonte
+                degli eventi</span>.</p>
+          </div>
+          <div class="fenomeno-footer"><a href="https://www.nasa.gov/black-holes" target="_blank" rel="noopener">📷 NASA
+              · Pubblico dominio</a></div>
+          <div class="fenomeno-clicca">🔍 Clicca per scoprire di più</div>
+        </div>
+
+        <!-- Supernovae -->
+        <div class="fenomeno-card Fadeup" data-bs-toggle="modal" data-bs-target="#modal-supernovae">
+          <img class="fenomeno-img"
+            src="https://images-assets.nasa.gov/image/GSFC_20171208_Archive_e000693/GSFC_20171208_Archive_e000693~thumb.jpg"
+            alt="Nebulosa del Granchio – resto di supernova"
+            onerror="this.style.cssText='height:170px;background:linear-gradient(135deg,#1a0035,#0d0020);display:block'">
+          <div class="fenomeno-body">
+            <span class="fenomeno-tag">Morte stellare</span>
+            <span class="badge-astro badge-confermato">● Confermato</span>
+            <div class="fenomeno-title bangers-regular">Supernovae</div>
+            <p class="fenomeno-desc">L'esplosione di una stella massiccia al termine della sua vita — uno degli eventi
+              più energetici dell'universo, che può superare in luminosità l'intera galassia ospite per settimane.</p>
+          </div>
+          <div class="fenomeno-footer"><a href="https://images.nasa.gov/details-GSFC_20171208_Archive_e000693"
+              target="_blank" rel="noopener">📷 NASA/GSFC · Pubblico dominio</a></div>
+          <div class="fenomeno-clicca">🔍 Clicca per scoprire di più</div>
+        </div>
+
+        <!-- Onde gravitazionali -->
+        <div class="fenomeno-card Fadeup" data-bs-toggle="modal" data-bs-target="#modal-onde-grav">
+          <img class="fenomeno-img" src="https://images-assets.nasa.gov/image/PIA00117/PIA00117~thumb.jpg"
+            alt="Onde gravitazionali – rappresentazione artistica"
+            onerror="this.style.cssText='height:170px;background:linear-gradient(135deg,#1a0035,#0d0020);display:block'">
+          <div class="fenomeno-body">
+            <span class="fenomeno-tag">Spazio-tempo</span>
+            <span class="badge-astro badge-confermato">● Rilevate 2015</span>
+            <div class="fenomeno-title bangers-regular">Onde Gravitazionali</div>
+            <p class="fenomeno-desc">Increspature nel <span class="termine" data-bs-toggle="tooltip"
+                data-bs-placement="top"
+                title="Spazio-tempo: il tessuto quadridimensionale (3 spaziali + 1 temporale) dell'universo, descritto dalla relatività generale di Einstein (1915). Masse e energie lo curvano, e la curvatura dice alla materia come muoversi">tessuto
+                dello spazio-tempo</span> generate da masse accelerate. Previste da Einstein nel 1916, rilevate per la
+              prima volta da LIGO nel settembre 2015.</p>
+          </div>
+          <div class="fenomeno-footer"><a href="https://images.nasa.gov/details-PIA00117" target="_blank"
+              rel="noopener">📷 NASA · Pubblico dominio</a></div>
+          <div class="fenomeno-clicca">🔍 Clicca per scoprire di più</div>
+        </div>
+
+        <!-- Materia e energia oscura -->
+        <div class="fenomeno-card Fadeup" data-bs-toggle="modal" data-bs-target="#modal-oscura">
+          <img class="fenomeno-img" src="https://images-assets.nasa.gov/image/PIA15416/PIA15416~thumb.jpg"
+            alt="Mappa della materia oscura – lente gravitazionale"
+            onerror="this.style.cssText='height:170px;background:linear-gradient(135deg,#1a0035,#0d0020);display:block'">
+          <div class="fenomeno-body">
+            <span class="fenomeno-tag">Mistero cosmico</span>
+            <span class="badge-astro badge-studio">● In studio</span>
+            <div class="fenomeno-title bangers-regular">Materia &amp; Energia Oscura</div>
+            <p class="fenomeno-desc">Il 95% dell'universo è composto da qualcosa che non conosciamo: materia oscura
+              (27%) ed energia oscura (68%). Solo il 5% è la materia ordinaria che compone stelle, pianeti e noi.</p>
+          </div>
+          <div class="fenomeno-footer"><a href="https://images.nasa.gov/details-PIA15416" target="_blank"
+              rel="noopener">📷 NASA/ESA/JPL · Pubblico dominio</a></div>
+          <div class="fenomeno-clicca">🔍 Clicca per scoprire di più</div>
+        </div>
+
+        <!-- Pulsar e Quasar -->
+        <div class="fenomeno-card Fadeup" data-bs-toggle="modal" data-bs-target="#modal-pulsar">
+          <img class="fenomeno-img" src="https://images-assets.nasa.gov/image/PIA12120/PIA12120~thumb.jpg"
+            alt="Pulsar – rappresentazione artistica"
+            onerror="this.style.cssText='height:170px;background:linear-gradient(135deg,#1a0035,#0d0020);display:block'">
+          <div class="fenomeno-body">
+            <span class="fenomeno-tag">Stelle di neutroni</span>
+            <span class="badge-astro badge-confermato">● Confermato</span>
+            <div class="fenomeno-title bangers-regular">Pulsar &amp; Quasar</div>
+            <p class="fenomeno-desc">Pulsar: stelle di <span class="terme termine" data-bs-toggle="tooltip"
+                data-bs-placement="top"
+                title="Stella di neutroni: resto di una supernova, sferica di ~20 km ma con 1,4–2 masse solari. La materia è così compressa che protoni ed elettroni si fondono in neutroni. Un cucchiaino pesa ~1 miliardo di tonnellate">neutroni</span>
+              che ruotano centinaia di volte al secondo emettendo fasci radio precisi come orologi atomici. Quasar:
+              nuclei galattici attivi miliardi di volte più luminosi del Sole.</p>
+          </div>
+          <div class="fenomeno-footer"><a href="https://images.nasa.gov/details-PIA12120" target="_blank"
+              rel="noopener">📷 NASA/JPL · Pubblico dominio</a></div>
+          <div class="fenomeno-clicca">🔍 Clicca per scoprire di più</div>
+        </div>
+
+        <!-- Nebulose -->
+        <div class="fenomeno-card Fadeup" data-bs-toggle="modal" data-bs-target="#modal-nebulose">
+          <img class="fenomeno-img"
+            src="https://images-assets.nasa.gov/image/GSFC_20171208_Archive_e002151/GSFC_20171208_Archive_e002151~thumb.jpg"
+            alt="Pilastri della Creazione – Nebulosa Aquila"
+            onerror="this.style.cssText='height:170px;background:linear-gradient(135deg,#1a0035,#0d0020);display:block'">
+          <div class="fenomeno-body">
+            <span class="fenomeno-tag">Nascita stellare</span>
+            <span class="badge-astro badge-confermato">● Confermato</span>
+            <div class="fenomeno-title bangers-regular">Nebulose</div>
+            <p class="fenomeno-desc">Nuvole di gas e polvere interstellare: le culle dove nascono le stelle. I Pilastri
+              della Creazione nella Nebulosa Aquila sono colonne di gas alto 4-5 anni luce dove si stanno formando nuove
+              stelle in questo momento.</p>
+          </div>
+          <div class="fenomeno-footer"><a href="https://images.nasa.gov/details-GSFC_20171208_Archive_e002151"
+              target="_blank" rel="noopener">📷 NASA/ESA – Hubble · Pubblico dominio</a></div>
+          <div class="fenomeno-clicca">🔍 Clicca per scoprire di più</div>
+        </div>
+
+      </div>
+
+      <!-- Banner finale -->
+
+  </section>
+
+
+  <!-- ═══════════════ MODAL FENOMENI ═══════════════ -->
+
+  <!-- BUCHI NERI -->
+  <div class="modal fade" id="modal-buchi-neri" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-fullscreen modal-dialog-scrollable">
+      <div class="modal-content modal-missione-content">
+        <div class="modal-header modal-missione-header">
+          <h2 class="modal-title bangers-regular text-purple">Buchi Neri</h2>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body p-0">
+          <ul class="nav nav-tabs modal-tabs" role="tablist">
+            <li class="nav-item"><button class="nav-link active" data-bs-toggle="tab" data-bs-target="#bn-cos">📖 Cosa
+                sono</button></li>
+            <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#bn-tipi">🔭
+                Tipi</button></li>
+            <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#bn-cu">💡
+                Curiosità</button></li>
+          </ul>
+          <div class="tab-content modal-tab-content">
+            <div class="tab-pane fade show active p-4" id="bn-cos">
+              <div class="modal-info-box">
+                <h5>Cosa sono i buchi neri?</h5>
+                <p>Un buco nero è una regione dello spazio-tempo in cui la <span class="termine"
+                    data-bs-toggle="tooltip" data-bs-placement="top"
+                    title="Velocità di fuga: la velocità minima necessaria per sfuggire alla gravità di un corpo. Sulla Terra è ~11 km/s. In un buco nero, oltre l'orizzonte degli eventi, la velocità di fuga supera quella della luce (~300.000 km/s), rendendo ogni fuga impossibile">velocità
+                    di fuga supera quella della luce</span>. Si forma quando una stella massiccia collassa su se stessa
+                  al termine della sua vita, oppure si trova al centro delle galassie come <span class="termine"
+                    data-bs-toggle="tooltip" data-bs-placement="top"
+                    title="Buco nero supermassiccio: buco nero con massa tra milioni e miliardi di masse solari. Si trovano al centro della quasi totalità delle galassie. Il primo mai fotografato è M87*, rilevato dall'Event Horizon Telescope nel 2019: massa 6,5 miliardi di soli, a 55 milioni di anni luce">buco
+                    nero supermassiccio</span>. La fisica dentro l'orizzonte degli eventi è descritta dalla <span
+                    class="termine" data-bs-toggle="tooltip" data-bs-placement="top"
+                    title="Relatività generale (Einstein, 1915): teoria della gravità come curvatura dello spazio-tempo. Una massa curva lo spazio-tempo attorno a sé, e gli altri corpi seguono le geodetiche (percorsi più brevi) in questo spazio curvo. Sostituisce la gravità newtoniana per grandi masse e velocità">relatività
+                    generale</span>.</p>
+                <p class="fonte-credito">Fonte: <a href="https://www.nasa.gov/black-holes" target="_blank"
+                    rel="noopener">NASA – Black Holes</a></p>
+              </div>
+            </div>
+            <div class="tab-pane fade p-4" id="bn-tipi">
+              <div class="modal-info-box">
+                <h5>Tipi di buchi neri</h5>
+                <ul>
+                  <li><strong>Buchi neri stellari</strong> (3–100 masse solari): si formano dal collasso di stelle
+                    massicce. Ce ne sono stimati 10-100 milioni nella Via Lattea.</li>
+                  <li><strong>Buchi neri di massa intermedia</strong> (100–10.000 masse solari): rari e poco compresi.
+                    Forse si formano per fusioni di buchi neri stellari.</li>
+                  <li><strong>Buchi neri supermassicci</strong> (milioni–miliardi di masse solari): al centro delle
+                    galassie. Sagittarius A* al centro della Via Lattea ha 4 milioni di masse solari. M87* ne ha 6,5
+                    miliardi.</li>
+                  <li><strong>Buchi neri primordiali</strong> (teorici): formati subito dopo il Big Bang, prima delle
+                    stelle. La loro esistenza spiegherebbe parte della materia oscura.</li>
+                </ul>
+                <p class="fonte-credito">Fonte: <a href="https://www.nasa.gov/black-holes" target="_blank"
+                    rel="noopener">NASA</a></p>
+              </div>
+            </div>
+            <div class="tab-pane fade p-4" id="bn-cu">
+              <div class="modal-info-box">
+                <h5>Curiosità</h5>
+                <ul>
+                  <li>Nel 2019 l'<span class="termine" data-bs-toggle="tooltip" data-bs-placement="top"
+                      title="Event Horizon Telescope (EHT): rete globale di radiotelescopi che insieme formano un telescopio virtuale delle dimensioni della Terra. Ha fotografato per la prima volta l'ombra di un buco nero (M87*, 2019) e poi Sagittarius A* (2022)">Event
+                      Horizon Telescope</span> ha fotografato per la prima volta l'ombra di M87* — un anello di luce
+                    attorno all'oscurità, esattamente come predetto dalla relatività generale.</li>
+                  <li>La <span class="termine" data-bs-toggle="tooltip" data-bs-placement="top"
+                      title="Radiazione di Hawking: predetta teoricamente da Stephen Hawking nel 1974. Per effetti quantistici vicino all'orizzonte degli eventi, i buchi neri emettono lentamente radiazione termica e perdono massa. Un buco nero stellare impiegherebbe 10⁶⁷ anni per evaporare completamente — molto più dell'età attuale dell'universo">radiazione
+                      di Hawking</span>, predetta da Stephen Hawking, suggerisce che i buchi neri evaporano lentamente
+                    nel tempo — ma per i buchi neri stellari ci vorrebbero tempi astronomicamente superiori all'età
+                    dell'universo.</li>
+                  <li>Se il Sole diventasse un buco nero (non accadrà — è troppo piccolo), la Terra continuerebbe a
+                    orbitare normalmente: la gravità totale sarebbe identica. Solo se ci avvicinassimo abbastanza agli
+                    ~3 km dell'orizzonte sentiremmo la differenza.</li>
+                  <li>La fusione dei buchi neri rilevata da LIGO nel 2015 (GW150914) rilasciò più energia in una
+                    frazione di secondo di quanta tutta la luce dell'universo osservabile emette nello stesso tempo.
+                  </li>
+                </ul>
+                <p class="fonte-credito">Fonte: <a href="https://www.ligo.caltech.edu/" target="_blank"
+                    rel="noopener">LIGO/Caltech</a> · <a href="https://eventhorizontelescope.org/" target="_blank"
+                    rel="noopener">EHT</a></p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SUPERNOVAE -->
+  <div class="modal fade" id="modal-supernovae" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-fullscreen modal-dialog-scrollable">
+      <div class="modal-content modal-missione-content">
+        <div class="modal-header modal-missione-header">
+          <h2 class="modal-title bangers-regular text-purple">Supernovae</h2>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body p-0">
+          <ul class="nav nav-tabs modal-tabs" role="tablist">
+            <li class="nav-item"><button class="nav-link active" data-bs-toggle="tab" data-bs-target="#sn-cos">📖 Cosa
+                sono</button></li>
+            <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#sn-cu">💡
+                Curiosità</button></li>
+          </ul>
+          <div class="tab-content modal-tab-content">
+            <div class="tab-pane fade show active p-4" id="sn-cos">
+              <div class="modal-info-box">
+                <h5>La morte esplosiva delle stelle</h5>
+                <p>Una supernova è l'esplosione che conclude la vita di una stella massiccia (più di ~8 masse solari).
+                  Quando il nucleo esaurisce il combustibile nucleare, collassa in <span class="termine"
+                    data-bs-toggle="tooltip" data-bs-placement="top"
+                    title="Stella di neutroni: nucleo residuo di una supernova di tipo II, densissimo (~1,4 masse solari in 20 km di diametro). La materia è così compressa che protoni ed elettroni si fondono in neutroni. Ruota fino a 700 volte al secondo emettendo fasci radio (pulsar)">stella
+                    di neutroni</span> o buco nero, e l'onda d'urto rimbalzando verso l'esterno distrugge tutto il resto
+                  in pochi secondi. Esistono anche le supernovae di Tipo Ia, dove una <span class="termine"
+                    data-bs-toggle="tooltip" data-bs-placement="top"
+                    title="Nana bianca: nucleo residuo di stelle di piccola/media massa (come il Sole), composto principalmente di carbonio e ossigeno. Dimensioni terrestri ma massa solare. Nessuna fusione nucleare attiva — si raffredda gradualmente per miliardi di anni">nana
+                    bianca</span> accumula materia da una compagna fino a esplodere: candele standard dell'universo
+                  usate per misurare distanze cosmologiche.</p>
+                <p>Le supernovae sono le fornaci in cui si creano elementi pesanti come ferro, oro, platino e uranio,
+                  poi dispersi nel mezzo interstellare. <em>Ogni atomo di ferro nel sangue è stato creato
+                    nell'esplosione di una stella miliardi di anni fa.</em></p>
+                <p class="fonte-credito">Fonte: <a
+                    href="https://www.nasa.gov/universe/nasas-chandra-finds-galaxy-collision-sparking-star-formation/"
+                    target="_blank" rel="noopener">NASA – Supernovae</a></p>
+              </div>
+            </div>
+            <div class="tab-pane fade p-4" id="sn-cu">
+              <div class="modal-info-box">
+                <h5>Curiosità</h5>
+                <ul>
+                  <li>La Nebulosa del Granchio (M1) è il resto della supernova SN 1054, osservata da astronomi cinesi e
+                    arabi nel 1054 d.C. Per 3 settimane fu visibile a occhio nudo di giorno.</li>
+                  <li>La supernova più vicina osservata di recente è SN 1987A nella Grande Nube di Magellano (1987): i
+                    neutrini arrivarono 3 ore prima della luce, confermando la teoria del collasso stellare.</li>
+                  <li>Una supernova nelle vicinanze del Sistema Solare (&lt;25-50 anni luce) potrebbe danneggiare lo
+                    strato di ozono. L'ultima candidata pericolosa fu una supernova a ~300 anni luce ~2,5 milioni di
+                    anni fa (tracce di ferro-60 nella crosta oceanica).</li>
+                  <li>Il Sole NON esploderà in supernova — è troppo piccolo. Tra ~5 miliardi di anni si espanderà in
+                    <span class="termine" data-bs-toggle="tooltip" data-bs-placement="top"
+                      title="Gigante rossa: fase evolutiva di stelle di piccola/media massa. Il nucleo si contrae e riscalda mentre gli strati esterni si espandono enormemente. Il Sole diventerà una gigante rossa inglobando Mercurio e Venere e quasi raggiungendo l'orbita terrestre">gigante
+                      rossa</span>, poi si restringerà in nana bianca.</li>
+                </ul>
+                <p class="fonte-credito">Fonte: <a href="https://www.nasa.gov/" target="_blank" rel="noopener">NASA</a>
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ONDE GRAVITAZIONALI -->
+  <div class="modal fade" id="modal-onde-grav" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-fullscreen modal-dialog-scrollable">
+      <div class="modal-content modal-missione-content">
+        <div class="modal-header modal-missione-header">
+          <h2 class="modal-title bangers-regular text-purple">Onde Gravitazionali</h2>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body p-0">
+          <ul class="nav nav-tabs modal-tabs" role="tablist">
+            <li class="nav-item"><button class="nav-link active" data-bs-toggle="tab" data-bs-target="#og-cos">📖 Cosa
+                sono</button></li>
+            <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#og-cu">💡
+                Curiosità</button></li>
+          </ul>
+          <div class="tab-content modal-tab-content">
+            <div class="tab-pane fade show active p-4" id="og-cos">
+              <div class="modal-info-box">
+                <h5>Increspature nello spazio-tempo</h5>
+                <p>Le onde gravitazionali sono perturbazioni del tessuto dello spazio-tempo causate dall'accelerazione
+                  di masse enormi. Einstein le predisse nel 1916 come conseguenza della relatività generale, ma per 99
+                  anni furono irrilevabili. Il 14 settembre 2015, i rivelatori <span class="termine"
+                    data-bs-toggle="tooltip" data-bs-placement="top"
+                    title="LIGO (Laser Interferometer Gravitational-Wave Observatory): due rivelatori gemelli negli USA (Louisiana e Washington), con bracci da 4 km. Misura variazioni di lunghezza 1.000 volte più piccole di un protone usando interferometria laser. Ha rilevato la prima onda gravitazionale (GW150914) il 14 settembre 2015">LIGO</span>
+                  rilevarono le prime onde gravitazionali: la fusione di due buchi neri a 1,3 miliardi di anni luce, che
+                  aveva deformato lo spazio di 1/1000 del diametro di un protone.</p>
+                <p>Le onde gravitazionali aprono una <em>nuova finestra sull'universo</em>: possiamo ora "ascoltare"
+                  eventi che la luce non ci mostrerebbe mai — fusioni di buchi neri, collassi stellari, forse il Big
+                  Bang stesso.</p>
+                <p class="fonte-credito">Fonte: <a href="https://www.ligo.caltech.edu/" target="_blank"
+                    rel="noopener">LIGO/Caltech</a></p>
+              </div>
+            </div>
+            <div class="tab-pane fade p-4" id="og-cu">
+              <div class="modal-info-box">
+                <h5>Curiosità</h5>
+                <ul>
+                  <li>La scoperta delle onde gravitazionali valse il Nobel per la Fisica 2017 a Weiss, Barish e Thorne.
+                  </li>
+                  <li>Nel 2017 LIGO e Virgo rilevarono la fusione di due stelle di neutroni (GW170817): per la prima
+                    volta lo stesso evento fu osservato sia in onde gravitazionali che in luce (telescopi). Questo
+                    confermò che le fusioni di stelle di neutroni producono oro, platino e altri metalli pesanti.</li>
+                  <li>Il futuro rivelatore spaziale <span class="termine" data-bs-toggle="tooltip"
+                      data-bs-placement="top"
+                      title="LISA (Laser Interferometer Space Antenna): tre sonde ESA in formazione triangolare con bracci da 2,5 milioni di km, lancio previsto 2035. Rileverà onde gravitazionali a frequenze molto più basse di LIGO — fusioni di buchi neri supermassicci, binarie compatte, forse echi del Big Bang">LISA</span>
+                    (ESA, lancio 2035) avrà bracci di 2,5 milioni di km e potrà rilevare fusioni di buchi neri
+                    supermassicci nell'universo lontano.</li>
+                  <li>La deformazione rilevata da LIGO durante GW150914 era equivalente a una variazione di 1/1000 della
+                    dimensione di un nucleo atomico — nella distanza Terra-Centauro.</li>
+                </ul>
+                <p class="fonte-credito">Fonte: <a href="https://www.ligo.caltech.edu/" target="_blank"
+                    rel="noopener">LIGO/Caltech</a></p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MATERIA OSCURA -->
+  <div class="modal fade" id="modal-oscura" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-fullscreen modal-dialog-scrollable">
+      <div class="modal-content modal-missione-content">
+        <div class="modal-header modal-missione-header">
+          <h2 class="modal-title bangers-regular text-purple">Materia &amp; Energia Oscura</h2>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body p-0">
+          <ul class="nav nav-tabs modal-tabs" role="tablist">
+            <li class="nav-item"><button class="nav-link active" data-bs-toggle="tab" data-bs-target="#mo-cos">📖 Cosa
+                sono</button></li>
+            <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#mo-cu">💡
+                Curiosità</button></li>
+          </ul>
+          <div class="tab-content modal-tab-content">
+            <div class="tab-pane fade show active p-4" id="mo-cos">
+              <div class="modal-info-box">
+                <h5>Il 95% dell'universo è invisibile</h5>
+                <p>La <strong>materia oscura</strong> (27% del cosmo) è una forma di materia che non interagisce con la
+                  luce — non emette, non assorbe, non riflette radiazione. La sua esistenza è dedotta indirettamente: le
+                  galassie ruotano troppo velocemente per la materia visibile (curva di rotazione piatta), e la <span
+                    class="termine" data-bs-toggle="tooltip" data-bs-placement="top"
+                    title="Lente gravitazionale: deviazione della luce di oggetti lontani causata dalla massa di un oggetto interposto (galassia, ammasso). Prevista dalla relatività generale. Usata per mappare la materia oscura: anche dove non si vede materia, la luce viene deviata da masse invisibili">lente
+                    gravitazionale</span> degli ammassi di galassie rivela più massa di quella visibile.</p>
+                <p>L'<strong>energia oscura</strong> (68%) è ancora più misteriosa: è responsabile dell'accelerazione
+                  dell'espansione dell'universo, scoperta nel 1998 (Nobel 2011). La sua natura è sconosciuta — potrebbe
+                  essere la <span class="terme termine" data-bs-toggle="tooltip" data-bs-placement="top"
+                    title="Costante cosmologica (Λ): termine introdotto da Einstein nelle equazioni della relatività generale per descrivere un universo statico (poi abbandonato, poi reintrodotto). Oggi rappresenta l'energia del vuoto — lo spazio vuoto avrebbe energia intrinseca che si manifesta come forza repulsiva a grande scala">costante
+                    cosmologica</span> di Einstein, un campo scalare (quintessenza), o qualcosa di completamente nuovo.
+                </p>
+                <p class="fonte-credito">Fonte: <a
+                    href="https://science.nasa.gov/astrophysics/focus-areas/what-is-dark-energy/" target="_blank"
+                    rel="noopener">NASA – Dark Energy</a></p>
+              </div>
+            </div>
+            <div class="tab-pane fade p-4" id="mo-cu">
+              <div class="modal-info-box">
+                <h5>Curiosità</h5>
+                <ul>
+                  <li>La "Bullet Cluster" (2006) fornisce la prova più diretta della materia oscura: in una collisione
+                    tra ammassi di galassie, il gas visibile rallenta per attrito mentre la materia oscura attraversa
+                    indisturbata, separandosi dal gas.</li>
+                  <li>Nessun esperimento ha mai rilevato direttamente una particella di materia oscura. I candidati
+                    principali sono i <span class="termine" data-bs-toggle="tooltip" data-bs-placement="top"
+                      title="WIMP (Weakly Interacting Massive Particles): particelle ipotetiche con massa 10–1000 volte quella del protone che interagiscono solo tramite la forza debole e la gravità. Sono il candidato più popolare per la materia oscura, predette da teorie supersimmetriche, ma non ancora rilevate da decenni di esperimenti">WIMP</span>
+                    e gli assioni, ma decenni di esperimenti non li hanno trovati.</li>
+                  <li>Se l'energia oscura continua ad aumentare, potrebbe portare al "Big Rip" tra ~22 miliardi di anni:
+                    l'espansione accelerata lacera prima le strutture cosmiche, poi le galassie, i sistemi planetari,
+                    infine gli atomi stessi.</li>
+                  <li>Il telescopio spaziale Euclid (ESA, 2023) sta mappando 1/3 del cielo per capire come l'energia
+                    oscura ha influenzato la struttura dell'universo nel tempo.</li>
+                </ul>
+                <p class="fonte-credito">Fonte: <a href="https://www.esa.int/Science_Exploration/Space_Science/Euclid"
+                    target="_blank" rel="noopener">ESA – Euclid</a></p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PULSAR & QUASAR -->
+  <div class="modal fade" id="modal-pulsar" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-fullscreen modal-dialog-scrollable">
+      <div class="modal-content modal-missione-content">
+        <div class="modal-header modal-missione-header">
+          <h2 class="modal-title bangers-regular text-purple">Pulsar &amp; Quasar</h2>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body p-0">
+          <ul class="nav nav-tabs modal-tabs" role="tablist">
+            <li class="nav-item"><button class="nav-link active" data-bs-toggle="tab" data-bs-target="#pq-cos">📖 Cosa
+                sono</button></li>
+            <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#pq-cu">💡
+                Curiosità</button></li>
+          </ul>
+          <div class="tab-content modal-tab-content">
+            <div class="tab-pane fade show active p-4" id="pq-cos">
+              <div class="modal-info-box">
+                <h5>Gli oggetti più estremi</h5>
+                <p><strong>Pulsar:</strong> stelle di neutroni altamente magnetizzate che ruotano fino a 700 volte al
+                  secondo, emettendo fasci di onde radio come fari cosmici. Quando il fascio punta verso la Terra
+                  rileviamo un impulso preciso — tanto preciso da essere usato come <span class="terme termine"
+                    data-bs-toggle="tooltip" data-bs-placement="top"
+                    title="Orologi cosmici: le pulsar millisecondo hanno una precisione temporale paragonabile agli orologi atomici. Vengono usate per rilevare onde gravitazionali a bassa frequenza (pulsar timing array) e come riferimento per la navigazione spaziale futura">orologi
+                    cosmici</span> più affidabili degli orologi atomici.</p>
+                <p><strong>Quasar</strong> (quasi-stellar object): i nuclei galattici attivi più luminosi dell'universo.
+                  Un buco nero supermassiccio che accresce materia a ritmo frenetico emette getti di plasma
+                  relativistici e brilla fino a 1.000 volte l'intera Via Lattea. I quasar più lontani risalgono a meno
+                  di 700 milioni di anni dopo il Big Bang — sono finestrini sul cosmo primordiale.</p>
+                <p class="fonte-credito">Fonte: <a href="https://www.nasa.gov/" target="_blank" rel="noopener">NASA</a>
+                </p>
+              </div>
+            </div>
+            <div class="tab-pane fade p-4" id="pq-cu">
+              <div class="modal-info-box">
+                <h5>Curiosità</h5>
+                <ul>
+                  <li>La prima pulsar (CP 1919) fu scoperta nel 1967 da Jocelyn Bell Burnell come segnale così regolare
+                    che inizialmente fu chiamata LGM-1 (Little Green Men): si pensò potesse essere un segnale
+                    artificiale.</li>
+                  <li>Il quasar più luminoso conosciuto, J0529-4351 (scoperto nel 2024), è 500 trilioni di volte più
+                    luminoso del Sole e accresce l'equivalente di un Sole ogni giorno.</li>
+                  <li>Alcune pulsar in sistemi binari con altra stella di neutroni hanno confermato la relatività
+                    generale con precisione superiore al 99,9%, osservando la perdita di energia per emissione di onde
+                    gravitazionali.</li>
+                  <li>I quasar lontanissimi ci mostrano l'universo com'era miliardi di anni fa — guardare lontano nello
+                    spazio equivale a guardare indietro nel tempo, perché la luce impiega miliardi di anni a
+                    raggiungerci.</li>
+                </ul>
+                <p class="fonte-credito">Fonte: <a href="https://www.nasa.gov/" target="_blank" rel="noopener">NASA</a>
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- NEBULOSE -->
+  <div class="modal fade" id="modal-nebulose" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-fullscreen modal-dialog-scrollable">
+      <div class="modal-content modal-missione-content">
+        <div class="modal-header modal-missione-header">
+          <h2 class="modal-title bangers-regular text-purple">Nebulose</h2>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body p-0">
+          <ul class="nav nav-tabs modal-tabs" role="tablist">
+            <li class="nav-item"><button class="nav-link active" data-bs-toggle="tab" data-bs-target="#neb-cos">📖 Cosa
+                sono</button></li>
+            <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#neb-cu">💡
+                Curiosità</button></li>
+          </ul>
+          <div class="tab-content modal-tab-content">
+            <div class="tab-pane fade show active p-4" id="neb-cos">
+              <div class="modal-info-box">
+                <h5>Le culle e le tombe delle stelle</h5>
+                <p>Una nebulosa è una nube di gas (principalmente idrogeno ed elio) e polvere interstellare. Esistono
+                  due tipi principali: le <strong>nebulose a emissione</strong> (riscaldate da stelle giovani vicine,
+                  brillano di luce propria) e le <strong>nebulose planetarie</strong> (gusci di gas espulsi da stelle
+                  morenti come il Sole — nonostante il nome, non hanno nulla a che fare con i pianeti).</p>
+                <p>I Pilastri della Creazione nella Nebulosa Aquila (M16) sono colonne di gas dense alte 4-5 anni luce
+                  dove si stanno formando stelle in questo momento. Le nuove stelle si formano quando la <span
+                    class="terme termine" data-bs-toggle="tooltip" data-bs-placement="top"
+                    title="Instabilità di Jeans: condizione per cui una nube di gas collassa per gravità invece di espandersi. Avviene quando la massa supera la massa di Jeans (dipende da temperatura e densità). Una volta innescata, il collasso accelera: la temperatura al centro sale finché si accende la fusione nucleare e nasce una stella protostellare">gravità
+                    vince sulla pressione</span> del gas e la nube inizia a collassare.</p>
+                <p class="fonte-credito">Fonte: <a href="https://www.nasa.gov/universe/the-milky-way-galaxy/"
+                    target="_blank" rel="noopener">NASA</a> · <a href="https://esahubble.org/" target="_blank"
+                    rel="noopener">ESA/Hubble</a></p>
+              </div>
+            </div>
+            <div class="tab-pane fade p-4" id="neb-cu">
+              <div class="modal-info-box">
+                <h5>Curiosità</h5>
+                <ul>
+                  <li>I Pilastri della Creazione sono già stati parzialmente distrutti da un'esplosione di supernova
+                    circa 6.000 anni fa — ma la luce dell'esplosione non ci ha ancora raggiunto. Li stiamo ancora
+                    vedendo "vivi" per via del ritardo della luce.</li>
+                  <li>La Nebulosa del Granchio (M1) è il resto della supernova SN 1054 e si espande a ~1.500 km/s. Al
+                    suo centro c'è una pulsar che ruota 30 volte al secondo.</li>
+                  <li>Le nebulose planetarie hanno vita breve su scala astronomica: si disperdono in ~10.000 anni. Tra 5
+                    miliardi di anni il Sole formerà una piccola nebulosa planetaria, visibile da galassie vicine come
+                    un piccolo puntino colorato.</li>
+                  <li>La Nebulosa di Orione (M42) è una delle zone di formazione stellare più studiate: è visibile a
+                    occhio nudo come parte della "spada" di Orione ed è a soli 1.344 anni luce da noi.</li>
+                </ul>
+                <p class="fonte-credito">Fonte: <a href="https://science.nasa.gov/" target="_blank" rel="noopener">NASA
+                    Science</a></p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <div class="speigazione-sito">
+      <h3 class="logo bangers-regular text-purple">Universum</h3>
+      <p class="siegazione-desc">
+        Universum è un piccolo progetto dedicato alla scoperta dello spazio e dell'universo. Qui si esplorano missioni
+        storiche, stelle, pianeti e tecnologie spaziali, con spiegazioni accessibili a tutti. Un viaggio tra scienza,
+        misteri cosmici e innovazione per chi ama guardare oltre la Terra.
+      </p>
+    </div>
+    <div class="link-utili">
+      <h3 class="bangers-regular">Esplora ancora!</h3>
+      <ul>
+        <li><a href="index.html" class="link">Home<span class="exclamation"></span></a></li>
+        <li><a href="esplorazioni-spaziali.html" class="link">Esplorazione spaziale<span class="exclamation"></span></a>
+        </li>
+        <li><a href="astromia-universo.html" class="link">Astronomia & universo<span class="exclamation"></span></a>
+        </li>
+        <li><a href="pianeti-corpi-celesti.html" class="link">Pianeti & corpi celesti<span
+              class="exclamation"></span></a></li>
+        <li><a href="tecnologie-spaziali.html" class="link">Tecnologie spaziali<span class="exclamation"></span></a>
+        </li>
+        <li><a href="vita-universo.html" class="link">Vita nell'universo<span class="exclamation"></span></a></li>
+      </ul>
+    </div>
+    <div class="fonti">
+      <h3 class="bangers-regular">Fonti e crediti</h3>
+      <ul>
+        <li><a href="https://www.nasa.gov/" target="_blank" rel="noopener">NASA (pubblico dominio)</a></li>
+        <li><a href="https://images.nasa.gov/" target="_blank" rel="noopener">NASA Image Library</a></li>
+        <li><a href="https://www.esa.int/" target="_blank" rel="noopener">ESA</a></li>
+        <li><a href="https://www.nationalgeographic.com/" target="_blank" rel="noopener">National Geographic</a></li>
+        <li><a href="https://www.wikipedia.org/" target="_blank" rel="noopener">Wikipedia</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <script src="sfondo.js" defer></script>
+
+
+</body>
+
+</html>

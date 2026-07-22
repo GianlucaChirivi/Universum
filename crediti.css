@@ -1,0 +1,20 @@
+
+
+.credit {
+  position: absolute;
+bottom: 10px;
+  right: 80px;        /* margine a destra */
+  font-size: 0.75rem;
+  color: rgba(223, 218, 218, 0.8);
+  text-decoration: none;
+  background: rgba(0,0,0,0.4); /* leggero sfondo scuro per leggibilità */
+  padding: 2px 6px;
+  border-radius: 4px;
+  transition: all 0.3s ease;
+  z-index: 2;
+}
+
+.credit:hover {
+  color: #fff;
+  background: rgba(0,0,0,0.7);
+}
